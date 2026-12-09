@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>อีซูซุ ตั้งเซียฮวด (ISUZU TSH) | ตัวแทนจำหน่ายรถยนต์อีซูซุ นครปฐม–ราชบุรี 5 สาขา</title>
+  <meta name="description" content="บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด (ISUZU TSH) ตัวแทนจำหน่ายรถยนต์อีซูซุและศูนย์บริการครบวงจร 5 สาขา นครปฐม–ราชบุรี โทร 098-289-6888 LINE @ISUZUTSH" />
+
+  <!-- Google Fonts: Kanit, Noto Sans Thai, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kanit:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN with DESIGN.md theme tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: "#E11D24",
+              "red-bright": "#ED1C24",
+              "red-hover": "#C4161D",
+              "red-deep": "#9E1117",
+              "red-tint": "#FEF2F2",
+              navy: "#0F2440",
+              "navy-light": "#1B365D",
+              "navy-surface": "#F0F4F9",
+              gold: "#C69B4B",
+              "gold-muted": "#A88035",
+              "gold-tint": "#FBF7EE",
+              line: "#06C755",
+              "line-hover": "#05B04C",
+            },
+            surface: {
+              white: "#FFFFFF",
+              canvas: "#F7F7F8",
+              muted: "#EFEFF1",
+              obsidian: "#111318",
+              graphite: "#1A1D24",
+              charcoal: "#262A34",
+            },
+            ink: {
+              primary: "#111318",
+              secondary: "#474D59",
+              muted: "#6B7280",
+              inverse: "#F8F9FA",
+              "inverse-muted": "#B8C0CC",
+            },
+            line: {
+              subtle: "#E5E7EB",
+              strong: "#D1D5DB",
+              dark: "#2A2F3A",
+            },
+          },
+          fontFamily: {
+            heading: ["'Kanit'", "'Noto Sans Thai'", "sans-serif"],
+            body: ["'Noto Sans Thai'", "system-ui", "sans-serif"],
+            numeric: ["'Inter'", "'Noto Sans Thai'", "sans-serif"],
+          },
+          boxShadow: {
+            card: "0 1px 2px rgba(17, 19, 24, 0.04), 0 6px 20px rgba(17, 19, 24, 0.06)",
+            "card-hover": "0 4px 12px rgba(17, 19, 24, 0.08), 0 16px 36px rgba(17, 19, 24, 0.12)",
+            sticky: "0 -4px 20px rgba(17, 19, 24, 0.08)",
+            nav: "0 1px 0 rgba(17, 19, 24, 0.06), 0 4px 16px rgba(17, 19, 24, 0.04)",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --brand-red: #E11D24;
+      --brand-red-bright: #ED1C24;
+      --brand-navy: #0F2440;
+      --brand-gold: #C69B4B;
+      --surface-obsidian: #111318;
+      --surface-canvas: #F7F7F8;
+    }
+
+    html {
+      font-family: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+      color: #111318;
+      background-color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      caret-color: #E11D24;
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.65;
+      padding-bottom: 68px;
+    }
+
+    @media (min-width: 1024px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Kanit", "Noto Sans Thai", sans-serif;
+      text-wrap: balance;
+    }
+
+    ::selection {
+      background-color: rgba(225, 29, 36, 0.16);
+      color: #111318;
+    }
+
+    :focus-visible {
+      outline: 2px solid #E11D24;
+      outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f2f4; }
+    ::-webkit-scrollbar-thumb { background: #c5c9d1; border-radius: 9999px; border: 2px solid #f1f2f4; }
+    ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+    .tabular-price {
+      font-family: "Inter", "Noto Sans Thai", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .studio-backdrop {
+      background: radial-gradient(ellipse at 50% 62%, #eceef2 0%, #f6f7f9 52%, #ffffff 100%);
+    }
+
+    .studio-backdrop-dark {
+      background: radial-gradient(ellipse at 50% 65%, rgba(225, 29, 36, 0.14) 0%, rgba(15, 36, 64, 0.38) 45%, #111318 100%);
+    }
+
+    .hero-grid-bg {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    .modal-backdrop {
+      background-color: rgba(17, 19, 24, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-surface-white text-ink-primary">
+  <!-- 1. TOP UTILITY BAR -->
+  <div class="bg-surface-obsidian text-ink-inverse border-b border-line-dark text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="topbar-status" class="inline-flex items-center gap-1.5 font-medium truncate">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span>กำลังตรวจสอบเวลาทำการ...</span>
+        </span>
+        <span class="hidden md:inline text-white/25">|</span>
+        <a href="#branches" class="hidden md:inline text-ink-inverse-muted hover:text-white transition-colors truncate">
+          5 สาขา นครปฐม–ราชบุรี
+        </a>
+      </div>
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <a href="tel:0982896888" class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-brand-red-bright transition-colors tabular-price">
+          <svg class="w-3.5 h-3.5 text-brand-red-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          098-289-6888
+        </a>
+        <a href="https://line.me/R/ti/p/@isuzutsh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-[#3AE374] hover:text-white transition-colors">
+          <span>LINE @ISUZUTSH</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-line-subtle shadow-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-brand-red text-white font-heading font-bold text-sm tracking-tight shadow-sm">
+          TSH
+        </span>
+        <div class="leading-tight">
+          <div class="font-heading text-base sm:text-lg font-bold text-ink-primary group-hover:text-brand-red transition-colors">
+            อีซูซุ ตั้งเซียฮวด
+          </div>
+          <div class="text-[11px] font-medium text-ink-secondary">
+            ISUZU TSH • นครปฐม–ราชบุรี
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="เมนูหลัก" class="hidden xl:flex items-center gap-1">
+        <a href="#popular-models" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">รุ่นรถทั้งหมด</a>
+        <button type="button" onclick="openCompareModal()" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">เปรียบเทียบรุ่น</button>
+        <a href="#promotions" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">โปรโมชัน</a>
+        <a href="#calculator" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">คำนวณค่างวด</a>
+        <a href="#after-sales" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">ศูนย์บริการ</a>
+        <a href="#used-cars" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">รถมือสอง</a>
+        <a href="#branches" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">สาขาของเรา</a>
+      </nav>
+
+      <!-- Desktop Primary CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="openRegisterModal({ type: 'quote' })" class="hidden sm:inline-flex items-center justify-center min-h-[42px] px-4 py-2 rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold shadow-sm transition-colors">
+          รับข้อเสนอ / ทดลองขับ
+        </button>
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileDrawer()" aria-label="เปิดเมนู" class="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-line-strong text-ink-primary hover:bg-surface-canvas">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden xl:hidden border-t border-line-subtle bg-white px-4 py-4 space-y-2 shadow-lg">
+      <a href="#popular-models" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">รุ่นรถทั้งหมด</a>
+      <button type="button" onclick="toggleMobileDrawer(false); openCompareModal();" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">เปรียบเทียบรุ่นรถ (สูงสุด 3 รุ่น)</button>
+      <a href="#promotions" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">โปรโมชันประจำเดือน</a>
+      <a href="#calculator" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">คำนวณค่างวด</a>
+      <a href="#after-sales" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">บริการหลังการขาย</a>
+      <a href="#used-cars" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">รถมือสองคัดสภาพ</a>
+      <a href="#branches" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">แผนที่และ 5 สาขา</a>
+      <div class="pt-2 border-t border-line-subtle grid grid-cols-2 gap-2">
+        <button type="button" onclick="toggleMobileDrawer(false); openRegisterModal({ type: 'quote' });" class="min-h-[44px] rounded-lg bg-brand-red text-white text-sm font-semibold">ขอใบเสนอราคา</button>
+        <button type="button" onclick="toggleMobileDrawer(false); openServiceModal();" class="min-h-[44px] rounded-lg bg-brand-navy text-white text-sm font-semibold">นัดหมายเข้าศูนย์</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: HERO SLIDER -->
+    <section id="hero" aria-label="ไฮไลต์รุ่นรถและข้อเสนอพิเศษ" class="relative overflow-hidden bg-surface-obsidian text-ink-inverse studio-backdrop-dark border-b border-line-dark">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 hero-grid-bg"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div id="hero-slide-content" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[460px]"></div>
+
+        <!-- Hero Controls -->
+        <div class="mt-8 pt-6 border-t border-white/10 flex items-center justify-between gap-4">
+          <div id="hero-dots" class="flex items-center gap-2" role="tablist" aria-label="เลือกสไลด์"></div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="heroPrev()" aria-label="สไลด์ก่อนหน้า" class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/15 bg-surface-graphite text-white hover:bg-white/10 transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" onclick="heroNext()" aria-label="สไลด์ถัดไป" class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/15 bg-surface-graphite text-white hover:bg-white/10 transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: QUICK FINDER -->
+    <section id="quick-finder" aria-label="ค้นหารถอีซูซุใน 3 ขั้นตอน" class="bg-surface-canvas py-14 lg:py-20 border-b border-line-subtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
+              ค้นหารถอีซูซุที่ใช่ใน 3 ขั้นตอน
+            </h2>
+            <p class="text-sm sm:text-base text-ink-secondary">
+              เลือกประเภทรถ รุ่นที่สนใจ และงบประมาณ ระบบจะคัดกรองรุ่นรถพร้อมราคาเริ่มต้นให้ทันที
+            </p>
+          </div>
+          <button type="button" id="qf-reset-btn" onclick="resetQuickFinder()" class="hidden items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-muted self-start md:self-auto">
+            ล้างตัวกรอง
+          </button>
+        </div>
+
+        <div class="mt-8 rounded-2xl border border-line-subtle bg-white p-5 sm:p-6 shadow-card">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+            <div class="space-y-2">
+              <label for="qf-type" class="flex items-center gap-2 text-sm font-semibold text-ink-primary">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-navy text-white text-xs tabular-price">1</span>
+                ประเภทรถ
+              </label>
+              <select id="qf-type" onchange="onQfTypeChange()" class="w-full min-h-[46px] rounded-lg border border-line-strong bg-white px-3.5 py-2.5 text-sm text-ink-primary">
+                <option value="all">ทุกประเภท</option>
+                <option value="pickup">ปิกอัพ (ISUZU D-MAX)</option>
+                <option value="suv">รถอเนกประสงค์ SUV (ISUZU MU-X)</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label for="qf-model" class="flex items-center gap-2 text-sm font-semibold text-ink-primary">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-navy text-white text-xs tabular-price">2</span>
+                รุ่นรถ
+              </label>
+              <select id="qf-model" onchange="renderQuickFinder()" class="w-full min-h-[46px] rounded-lg border border-line-strong bg-white px-3.5 py-2.5 text-sm text-ink-primary"></select>
+            </div>
+            <div class="space-y-2">
+              <label for="qf-budget" class="flex items-center gap-2 text-sm font-semibold text-ink-primary">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-navy text-white text-xs tabular-price">3</span>
+                งบประมาณ
+              </label>
+              <select id="qf-budget" onchange="renderQuickFinder()" class="w-full min-h-[46px] rounded-lg border border-line-strong bg-white px-3.5 py-2.5 text-sm text-ink-primary">
+                <option value="all">ทุกช่วงงบประมาณ</option>
+                <option value="under-750k">ไม่เกิน 750,000 บาท</option>
+                <option value="750k-1m">750,000 – 1,000,000 บาท</option>
+                <option value="over-1m">1,000,000 บาทขึ้นไป</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-line-subtle flex flex-wrap items-center justify-between gap-3">
+            <div id="qf-pills" class="flex flex-wrap gap-2"></div>
+            <p class="text-xs sm:text-sm text-ink-secondary">
+              พบ <span id="qf-count" class="tabular-price font-semibold text-ink-primary">0</span> รุ่นที่ตรงกับเงื่อนไข
+            </p>
+          </div>
+        </div>
+
+        <div id="qf-results" class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <p class="mt-5 text-xs text-ink-muted">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: POPULAR MODELS (D-MAX / MU-X TABS) -->
+    <section id="popular-models" aria-label="รุ่นรถยอดนิยม" class="bg-white py-16 lg:py-24 border-b border-line-subtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
+              รุ่นรถยอดนิยม
+            </h2>
+            <p class="text-sm sm:text-base text-ink-secondary">
+              เลือกรุ่นรถกระบะ ISUZU D-MAX และรถอเนกประสงค์ 7 ที่นั่ง THE NEW MU-X พร้อมราคาเริ่มต้น สเปกเด่น และโบรชัวร์ PDF
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <div class="inline-flex rounded-xl border border-line-subtle bg-surface-canvas p-1" role="tablist">
+              <button type="button" id="tab-dmax" onclick="setPopularTab('dmax')" class="min-h-[40px] rounded-lg px-5 py-2 text-sm font-semibold transition-colors">D-MAX</button>
+              <button type="button" id="tab-mux" onclick="setPopularTab('mux')" class="min-h-[40px] rounded-lg px-5 py-2 text-sm font-semibold transition-colors">MU-X</button>
+            </div>
+            <button type="button" onclick="openCompareModal()" class="min-h-[42px] px-4 py-2 rounded-lg border border-line-strong text-sm font-semibold text-ink-primary hover:border-brand-navy hover:text-brand-navy transition-colors">
+              เปรียบเทียบรุ่นรถ
+            </button>
+          </div>
+        </div>
+
+        <div id="popular-models-grid" class="mt-10"></div>
+        <p class="mt-6 text-xs text-ink-muted">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MONTHLY PROMOTIONS -->
+    <section id="promotions" aria-label="โปรโมชันประจำเดือน" class="bg-surface-canvas py-16 lg:py-24 border-b border-line-subtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
+              โปรโมชันประจำเดือน
+            </h2>
+            <p class="text-sm sm:text-base text-ink-secondary">
+              ข้อเสนอพิเศษสำหรับลูกค้าออกรถใหม่และนัดหมายศูนย์บริการที่ อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา
+            </p>
+          </div>
+          <div id="promo-filter-bar" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="promotions-container" class="mt-10 space-y-6"></div>
+        <p class="mt-6 text-xs text-ink-muted">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE INSTALLMENT CALCULATOR -->
+    <section id="calculator" aria-label="เครื่องคำนวณค่างวด" class="bg-surface-obsidian text-ink-inverse py-16 lg:py-24 border-b border-line-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-white">
+            คำนวณค่างวดรถยนต์อีซูซุ
+          </h2>
+          <p class="text-sm sm:text-base text-ink-inverse-muted">
+            เลือกรุ่นรถ รุ่นย่อย สีตัวถัง เงินดาวน์ ระยะเวลาผ่อน และดอกเบี้ย เพื่อประมาณการค่างวดต่อเดือนทันที
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <!-- Left Controls -->
+          <div class="lg:col-span-7 rounded-2xl border border-line-dark bg-surface-graphite p-6 sm:p-8 space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <label for="calc-model" class="block text-sm font-medium text-ink-inverse">รุ่นรถ</label>
+                <select id="calc-model" onchange="onCalcModelChange()" class="w-full min-h-[46px] rounded-lg border border-white/15 bg-surface-obsidian px-3.5 py-2.5 text-sm text-white"></select>
+              </div>
+              <div class="space-y-2">
+                <label for="calc-trim" class="block text-sm font-medium text-ink-inverse">รุ่นย่อย</label>
+                <select id="calc-trim" onchange="onCalcTrimChange()" class="w-full min-h-[46px] rounded-lg border border-white/15 bg-surface-obsidian px-3.5 py-2.5 text-sm text-white"></select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <label for="calc-color" class="block text-sm font-medium text-ink-inverse">สีตัวถัง (รวมค่าสีพิเศษหากมี)</label>
+                <select id="calc-color" onchange="updateCalculator()" class="w-full min-h-[46px] rounded-lg border border-white/15 bg-surface-obsidian px-3.5 py-2.5 text-sm text-white"></select>
+              </div>
+              <div class="space-y-2">
+                <label for="calc-custom-price" class="block text-sm font-medium text-ink-inverse">หรือกำหนดราคารถเอง (บาท)</label>
+                <input id="calc-custom-price" type="number" min="0" step="1000" oninput="onCalcCustomPrice()" class="tabular-price w-full min-h-[46px] rounded-lg border border-white/15 bg-surface-obsidian px-3.5 py-2.5 text-sm font-semibold text-white" />
+              </div>
+            </div>
+
+            <!-- Down Payment -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm font-medium text-ink-inverse">เงินดาวน์</span>
+                <div class="inline-flex rounded-lg border border-white/15 bg-surface-obsidian p-0.5 text-xs">
+                  <button type="button" id="calc-mode-pct" onclick="setCalcDownMode('percent')" class="rounded-md px-3 py-1.5 font-medium">เปอร์เซ็นต์ (%)</button>
+                  <button type="button" id="calc-mode-thb" onclick="setCalcDownMode('thb')" class="rounded-md px-3 py-1.5 font-medium">จำนวนเงิน (บาท)</button>
+                </div>
+              </div>
+              <div id="calc-down-pct-wrap" class="space-y-2.5">
+                <div id="calc-down-presets" class="grid grid-cols-5 gap-2"></div>
+              </div>
+              <div id="calc-down-thb-wrap" class="hidden">
+                <input id="calc-down-thb" type="number" min="0" step="5000" oninput="updateCalculator()" class="tabular-price w-full min-h-[46px] rounded-lg border border-white/15 bg-surface-obsidian px-3.5 py-2.5 text-sm font-semibold text-white" placeholder="ระบุจำนวนเงินดาวน์ (บาท)" />
+              </div>
+            </div>
+
+            <!-- Term & Interest -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+              <div class="sm:col-span-8 space-y-2">
+                <span class="block text-sm font-medium text-ink-inverse">ระยะเวลาผ่อนชำระ</span>
+                <div id="calc-term-buttons" class="grid grid-cols-4 gap-2"></div>
+              </div>
+              <div class="sm:col-span-4 space-y-2">
+                <label for="calc-rate" class="block text-sm font-medium text-ink-inverse">ดอกเบี้ย (% ต่อปี)</label>
+                <input id="calc-rate" type="number" step="0.05" min="0" max="15" value="2.85" oninput="updateCalculator()" class="tabular-price w-full min-h-[44px] rounded-lg border border-white/15 bg-surface-obsidian px-3.5 py-2 text-sm font-semibold text-white" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Result Sheet -->
+          <div class="lg:col-span-5 rounded-2xl bg-white text-ink-primary p-6 sm:p-8 shadow-card-hover flex flex-col justify-between gap-6">
+            <div class="space-y-5">
+              <div class="space-y-1">
+                <p class="text-sm font-medium text-ink-secondary">ค่างวดประมาณการต่อเดือน</p>
+                <div class="flex items-baseline gap-2">
+                  <span id="calc-res-monthly" class="tabular-price font-heading text-4xl sm:text-5xl font-bold tracking-[-0.02em] text-brand-red">0</span>
+                  <span class="text-base font-medium text-ink-secondary">บาท / เดือน</span>
+                </div>
+              </div>
+
+              <dl class="divide-y divide-line-subtle border-y border-line-subtle text-sm">
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <dt class="text-ink-secondary">ราคารถรวมสี</dt>
+                  <dd id="calc-res-price" class="tabular-price font-semibold text-ink-primary">0 บาท</dd>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <dt id="calc-res-down-label" class="text-ink-secondary">เงินดาวน์</dt>
+                  <dd id="calc-res-down" class="tabular-price font-semibold text-ink-primary">0 บาท</dd>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <dt class="text-ink-secondary">ยอดจัดไฟแนนซ์</dt>
+                  <dd id="calc-res-loan" class="tabular-price font-semibold text-ink-primary">0 บาท</dd>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <dt id="calc-res-term-label" class="text-ink-secondary">ผ่อนชำระ</dt>
+                  <dd id="calc-res-interest" class="tabular-price font-semibold text-brand-navy">ดอกเบี้ยรวม 0 บ.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="space-y-3">
+              <button type="button" onclick="sendCalcToRegister()" class="w-full min-h-[50px] px-6 py-3 rounded-lg bg-brand-red hover:bg-brand-red-hover text-white font-semibold text-base shadow-sm transition-colors">
+                ส่งผลคำนวณให้ที่ปรึกษาการขาย
+              </button>
+              <a id="calc-line-share" href="https://line.me/R/ti/p/@isuzutsh" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-brand-line hover:bg-brand-line-hover text-white font-semibold text-sm transition-colors">
+                ปรึกษาไฟแนนซ์ทาง LINE @ISUZUTSH
+              </a>
+              <p class="text-xs text-ink-muted leading-relaxed">
+                *ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า ผลคำนวณเป็นการประมาณการเบื้องต้น เงื่อนไขจริงขึ้นอยู่กับการอนุมัติของสถาบันการเงิน
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: WHY TANG SIA HUAT -->
+    <section id="why-us" aria-label="ทำไมต้องซื้อกับ อีซูซุ ตั้งเซียฮวด" class="bg-white py-16 lg:py-24 border-b border-line-subtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-2.5">
+              <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
+                ทำไมต้องออกรถกับ อีซูซุ ตั้งเซียฮวด
+              </h2>
+              <p id="why-desc" class="text-sm sm:text-base text-ink-secondary leading-relaxed"></p>
+            </div>
+
+            <div class="inline-flex items-center gap-2 rounded-lg bg-brand-navy-surface px-3.5 py-2.5 text-xs sm:text-sm font-medium text-brand-navy">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>ตัวแทนจำหน่ายที่ได้รับการแต่งตั้งโดย บริษัท ตรีเพชรอีซูซุเซลส์ จำกัด</span>
+            </div>
+
+            <div id="why-values" class="divide-y divide-line-subtle border-y border-line-subtle"></div>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" onclick="openRegisterModal({ type: 'quote' })" class="min-h-[44px] px-5 py-2.5 rounded-lg bg-brand-navy hover:bg-brand-navy-light text-white text-sm font-semibold transition-colors">
+                ปรึกษาการออกรถฟรี
+              </button>
+              <a href="#branches" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg border border-line-strong text-sm font-semibold text-ink-primary hover:border-brand-navy hover:text-brand-navy transition-colors">
+                ดูที่ตั้งทั้ง 5 สาขา
+              </a>
+            </div>
+          </div>
+
+          <div id="why-highlights" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: SALES TEAM -->
+    <section id="sales-team" aria-label="ทีมที่ปรึกษาการขาย" class="bg-surface-canvas py-16 lg:py-24 border-b border-line-subtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
+            ทีมที่ปรึกษาการขาย
+          </h2>
+          <p class="text-sm sm:text-base text-ink-secondary">
+            พูดคุยกับทีมที่ปรึกษาการขายประจำสาขาของเราได้โดยตรง ทั้งสอบถามรุ่นรถ วางแผนไฟแนนซ์ และนัดทดลองขับ
+          </p>
+        </div>
+
+        <div id="sales-team-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: DELIVERY REVIEWS CAROUSEL -->
+    <section id="reviews" aria-label="รีวิวและภาพส่งมอบรถ" class="bg-white py-16 lg:py-24 border-b border-line-subtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
+              รีวิวและภาพส่งมอบรถ
+            </h2>
+            <p class="text-sm sm:text-base text-ink-secondary">
+              เสียงยืนยันจากลูกค้าที่ไว้วางใจออกรถใหม่และรับบริการกับ อีซูซุ ตั้งเซียฮวด
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="reviewPrev()" aria-label="รีวิวก่อนหน้า" class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-line-strong bg-white text-ink-primary hover:border-brand-navy">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" onclick="reviewNext()" aria-label="รีวิวถัดไป" class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-line-strong bg-white text-ink-primary hover:border-brand-navy">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="review-featured" class="mt-10 rounded-2xl border border-line-subtle bg-surface-canvas overflow-hidden shadow-card"></div>
+        <div id="review-tabs" class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: AFTER-SALES SERVICE -->
+    <section id="after-sales" aria-label="บริการหลังการขาย" class="bg-brand-navy text-ink-inverse py-16 lg:py-24 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-white">
+              บริการหลังการขายมาตรฐานศูนย์
+            </h2>
+            <p class="text-sm sm:text-base text-ink-inverse-muted">
+              ดูแลรถอีซูซุคู่ใจของคุณตลอดอายุการใช้งาน ด้วยทีมช่างที่ผ่านการอบรม เครื่องมือทันสมัย และอะไหล่แท้ทุกชิ้น
+            </p>
+          </div>
+          <button type="button" onclick="openServiceModal()" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-lg bg-brand-red hover:bg-brand-red-hover text-white font-semibold text-sm sm:text-base shadow-sm transition-colors self-start md:self-auto">
+            นัดหมายเข้าศูนย์บริการ
+          </button>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="rounded-2xl border border-white/15 bg-brand-navy-light/55 p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 text-brand-gold border border-white/15">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+              </span>
+              <h3 class="font-heading text-xl font-bold text-white">นัดเช็กระยะตามกำหนด</h3>
+              <p class="text-sm text-ink-inverse-muted leading-relaxed">เปลี่ยนถ่ายน้ำมันเครื่อง ไส้กรอง และตรวจเช็กความปลอดภัยรอบคันตามรอบไมล์ พร้อมจองคิวล่วงหน้าลดเวลารอคอย</p>
+            </div>
+            <ul class="space-y-2 pt-4 border-t border-white/10 text-xs sm:text-sm text-ink-inverse">
+              <li>• แจ้งประเมินค่าใช้จ่ายชัดเจนก่อนเริ่มงานทุกครั้ง</li>
+              <li>• บันทึกประวัติการดูแลรักษาครบถ้วนเพื่อคงสิทธิ์รับประกัน</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-white/15 bg-brand-navy-light/55 p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 text-brand-gold border border-white/15">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </span>
+              <h3 class="font-heading text-xl font-bold text-white">ซ่อมบำรุงทั่วไปและวิเคราะห์ระบบ</h3>
+              <p class="text-sm text-ink-inverse-muted leading-relaxed">ดูแลระบบเครื่องยนต์ ช่วงล่าง เบรก ระบบไฟฟ้า และปรับอากาศ โดยทีมช่างผู้เชี่ยวชาญและเครื่องมือวิเคราะห์มาตรฐานศูนย์</p>
+            </div>
+            <ul class="space-y-2 pt-4 border-t border-white/10 text-xs sm:text-sm text-ink-inverse">
+              <li>• ตรวจวิเคราะห์อาการแม่นยำ ตรงจุด ไม่บานปลาย</li>
+              <li>• ทดสอบความเรียบร้อยก่อนส่งมอบรถคืนทุกคัน</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-white/15 bg-brand-navy-light/55 p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 text-brand-gold border border-white/15">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <h3 class="font-heading text-xl font-bold text-white">อะไหล่แท้มาตรฐานศูนย์</h3>
+              <p class="text-sm text-ink-inverse-muted leading-relaxed">คลังอะไหล่แท้และอุปกรณ์ตกแต่งพร้อมให้บริการครบทุกรุ่น พร้อมศูนย์ซ่อมตัวถังและสีมาตรฐานครบจบในที่เดียว</p>
+            </div>
+            <ul class="space-y-2 pt-4 border-t border-white/10 text-xs sm:text-sm text-ink-inverse">
+              <li>• รับประกันคุณภาพงานซ่อมและอะไหล่แท้ตามเงื่อนไขศูนย์</li>
+              <li>• บริการศูนย์ซ่อมตัวถังและสีรองรับบริษัทประกันชั้นนำ</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BONUS SECTION: CERTIFIED USED CARS -->
+    <section id="used-cars" aria-label="รถมือสองคัดสภาพ" class="bg-white py-16 lg:py-20 border-b border-line-subtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
+            รถมือสองคัดสภาพโดยโชว์รูม
+          </h2>
+          <p class="text-sm sm:text-base text-ink-secondary">
+            ผ่านการตรวจเช็ก 150 จุด ประวัติศูนย์ชัดเจน พร้อมรับประกันเครื่องยนต์และเกียร์ 1 ปี
+          </p>
+        </div>
+        <div id="used-cars-grid" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        <p class="mt-5 text-xs text-ink-muted">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
+      </div>
+    </section>
+
+    <!-- SECTION 10: LATEST NEWS -->
+    <section id="news" aria-label="บทความและข่าวกิจกรรม" class="bg-surface-canvas py-16 lg:py-24 border-b border-line-subtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
+            บทความและข่าวกิจกรรม
+          </h2>
+          <p class="text-sm sm:text-base text-ink-secondary">
+            สาระน่ารู้การเตรียมเอกสารไฟแนนซ์ การดูแลรักษารถดีเซล และกิจกรรมโชว์รูมจาก อีซูซุ ตั้งเซียฮวด
+          </p>
+        </div>
+        <div id="news-grid" class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 items-start"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: 5-BRANCH INTERACTIVE MAP SWITCHER -->
+    <section id="branches" aria-label="แผนที่และสาขาใกล้คุณ" class="bg-white py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
+            แผนที่และสาขาใกล้คุณทั้ง 5 สาขา
+          </h2>
+          <p class="text-sm sm:text-base text-ink-secondary">
+            เลือกสาขาในจังหวัดนครปฐมและราชบุรีเพื่อตรวจสอบเวลาเปิด-ปิดแบบเรียลไทม์ เส้นทาง และเบอร์ติดต่อโดยตรง
+          </p>
+        </div>
+
+        <div id="branch-tabs" class="mt-8 flex flex-wrap gap-2.5" role="tablist"></div>
+        <div id="branch-detail-panel" class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-surface-obsidian text-ink-inverse border-t border-line-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-brand-red text-white font-heading font-bold text-sm">TSH</span>
+            <div>
+              <div class="font-heading text-lg font-bold text-white">อีซูซุ ตั้งเซียฮวด (ISUZU TSH)</div>
+              <div class="text-xs text-ink-inverse-muted">บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด</div>
+            </div>
+          </div>
+          <p class="text-sm text-ink-inverse-muted leading-relaxed">
+            โชว์รูมและศูนย์บริการมาตรฐานอีซูซุ ครอบคลุม 5 สาขาในจังหวัดนครปฐมและราชบุรี พร้อมดูแลตั้งแต่เลือกซื้อ ไฟแนนซ์ ไปจนถึงบริการหลังการขายครบวงจร
+          </p>
+          <p class="text-xs font-medium text-brand-gold">
+            ตัวแทนจำหน่ายที่ได้รับการแต่งตั้งโดย บริษัท ตรีเพชรอีซูซุเซลส์ จำกัด
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h3 class="font-heading text-base font-bold text-white">เมนูลัด</h3>
+          <ul class="space-y-2 text-sm text-ink-inverse-muted">
+            <li><a href="#popular-models" class="hover:text-white transition-colors">รุ่นรถ D-MAX &amp; MU-X</a></li>
+            <li><button type="button" onclick="openCompareModal()" class="hover:text-white transition-colors">เปรียบเทียบรุ่นรถ</button></li>
+            <li><a href="#promotions" class="hover:text-white transition-colors">โปรโมชันประจำเดือน</a></li>
+            <li><a href="#calculator" class="hover:text-white transition-colors">คำนวณค่างวด</a></li>
+            <li><button type="button" onclick="openServiceModal()" class="hover:text-white transition-colors">นัดหมายเข้าศูนย์บริการ</button></li>
+            <li><a href="#branches" class="hover:text-white transition-colors">ที่ตั้งทั้ง 5 สาขา</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="font-heading text-base font-bold text-white">ช่องทางติดต่อกลาง</h3>
+          <ul class="space-y-2 text-sm text-ink-inverse-muted">
+            <li>สายด่วน: <a href="tel:0982896888" class="tabular-price font-semibold text-white hover:text-brand-red-bright">098-289-6888</a> (กด 1–5 เลือกสาขา)</li>
+            <li>LINE Official: <a href="https://line.me/R/ti/p/@isuzutsh" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#3AE374] hover:underline">@ISUZUTSH</a></li>
+            <li>Facebook / YouTube / TikTok: <span class="text-white font-medium">ISUZUTSH</span></li>
+            <li>เวลาทำการ: จันทร์ – เสาร์ 08:00 – 17:00 น.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-ink-inverse-muted">
+        <p>© 2026 บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด — ตัวแทนจำหน่ายที่ได้รับการแต่งตั้งโดย บริษัท ตรีเพชรอีซูซุเซลส์ จำกัด</p>
+        <p>*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY BOTTOM BAR -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-line-subtle shadow-sticky grid grid-cols-3">
+    <a href="tel:0982896888" class="flex flex-col items-center justify-center py-2.5 text-xs font-semibold text-ink-primary active:bg-surface-canvas">
+      <svg class="w-4 h-4 mb-0.5 text-brand-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      โทรเลย
+    </a>
+    <a href="https://line.me/R/ti/p/@isuzutsh" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-2.5 text-xs font-semibold text-white bg-brand-line active:bg-brand-line-hover">
+      <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      LINE
+    </a>
+    <button type="button" onclick="openRegisterModal({ type: 'test-drive' })" class="flex flex-col items-center justify-center py-2.5 text-xs font-semibold text-white bg-brand-red active:bg-brand-red-hover">
+      <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      ขอใบเสนอราคา
+    </button>
+  </div>
+
+  <!-- DESKTOP FLOATING CONTACT WIDGETS -->
+  <div class="hidden lg:flex fixed right-5 bottom-6 z-40 flex-col gap-2.5">
+    <a href="https://line.me/R/ti/p/@isuzutsh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-brand-line hover:bg-brand-line-hover text-white px-4 py-3 text-sm font-semibold shadow-card-hover transition-transform hover:-translate-y-0.5">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      LINE @ISUZUTSH
+    </a>
+    <a href="tel:0982896888" class="inline-flex items-center gap-2 rounded-full bg-brand-navy hover:bg-brand-navy-light text-white px-4 py-3 text-sm font-semibold shadow-card-hover transition-transform hover:-translate-y-0.5 tabular-price">
+      <svg class="w-4 h-4 text-brand-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      098-289-6888
+    </a>
+  </div>
+
+  <!-- PDPA COOKIE CONSENT BANNER -->
+  <div id="cookie-banner" class="hidden fixed bottom-16 lg:bottom-5 left-4 right-4 lg:right-auto lg:max-w-lg z-50 rounded-2xl border border-line-dark bg-surface-obsidian text-ink-inverse p-5 shadow-card-hover">
+    <div class="space-y-3">
+      <h3 class="font-heading text-base font-bold text-white">การคุ้มครองข้อมูลส่วนบุคคล (PDPA) และคุกกี้</h3>
+      <p class="text-xs sm:text-sm text-ink-inverse-muted leading-relaxed">
+        เว็บไซต์ อีซูซุ ตั้งเซียฮวด ใช้คุกกี้เพื่อพัฒนาประสบการณ์การใช้งานและจดจำการตั้งค่าของคุณ การกดยอมรับถือว่าคุณยินยอมตามนโยบายความเป็นส่วนตัวของบริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="saveCookieConsent('accepted')" class="min-h-[38px] px-4 py-1.5 rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-xs sm:text-sm font-semibold">ยอมรับทั้งหมด</button>
+        <button type="button" onclick="saveCookieConsent('essential')" class="min-h-[38px] px-4 py-1.5 rounded-lg border border-white/20 text-white hover:bg-white/10 text-xs sm:text-sm font-medium">เฉพาะที่จำเป็น</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARED MODAL HOST -->
+  <div id="modal-root" class="hidden fixed inset-0 z-50 modal-backdrop overflow-y-auto p-4 sm:p-6 flex items-start sm:items-center justify-center" onclick="if(event.target===this) closeModal()">
+    <div id="modal-panel" class="relative w-full max-w-4xl rounded-2xl bg-white text-ink-primary shadow-card-hover overflow-hidden my-auto animate-fade"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // EMBEDDED DATA FROM src/data/*.json (100% file:// compatible, no fetch())
+    // =========================================================================
+    const DATA = {
+      company: {
+        brandNameTh: "อีซูซุ ตั้งเซียฮวด",
+        brandNameEn: "ISUZU TSH",
+        legalNameTh: "บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด",
+        taglineTh: "โชว์รูมและศูนย์บริการมาตรฐานอีซูซุ ครอบคลุม 5 สาขา นครปฐม–ราชบุรี",
+        shortDescriptionTh: "บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด (ISUZU TSH) ตัวแทนจำหน่ายรถยนต์อีซูซุและศูนย์บริการครบวงจร 5 สาขาในจังหวัดนครปฐมและราชบุรี พร้อมทีมที่ปรึกษาการขายและช่างผู้เชี่ยวชาญดูแลครบทุกขั้นตอน",
+        authorizedDealerText: "ตัวแทนจำหน่ายที่ได้รับการแต่งตั้งโดย บริษัท ตรีเพชรอีซูซุเซลส์ จำกัด",
+        priceDisclaimerText: "ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า",
+        yearsExperience: 38,
+        hotline: "098-289-6888",
+        hotlineHref: "tel:0982896888",
+        social: {
+          lineUrl: "https://line.me/R/ti/p/@isuzutsh",
+          lineId: "@ISUZUTSH"
+        },
+        highlights: [
+          { label: "สาขาให้บริการครบวงจร", value: "5 สาขา", detail: "ครอบคลุมพื้นที่จังหวัดนครปฐม 4 สาขา และจังหวัดราชบุรี 1 สาขา" },
+          { label: "ประสบการณ์ดูแลลูกค้า", value: "38+ ปี", detail: "เคียงข้างผู้ใช้รถอีซูซุ ธุรกิจขนส่ง และเกษตรกรในภูมิภาคอย่างต่อเนื่อง" },
+          { label: "ศูนย์บริการมาตรฐาน", value: "100%", detail: "อะไหล่แท้มาตรฐานศูนย์ พร้อมบริการเช็กระยะ ซ่อมทั่วไป และตัวถัง-สี" },
+          { label: "อนุมัติไฟแนนซ์รวดเร็ว", value: "1–3 วัน", detail: "ให้คำปรึกษาทุกอาชีพและวางแผนค่างวดให้เหมาะกับรายได้จริง" }
+        ],
+        values: [
+          { title: "โปร่งใสทุกเงื่อนไข", description: "แจ้งราคา เงินดาวน์ อัตราดอกเบี้ย และรายละเอียดข้อเสนออย่างชัดเจน ไม่มีค่าใช้จ่ายแอบแฝง" },
+          { title: "ดูแลหลังการขายจริงจัง", description: "ทีมช่างผ่านการอบรมมาตรฐาน พร้อมระบบนัดหมายล่วงหน้าทั้ง 5 สาขา เพื่อลดเวลารอคอย" },
+          { title: "เข้าใจทุกอาชีพในพื้นที่", description: "ออกแบบเงื่อนไขไฟแนนซ์ให้เหมาะทั้งพนักงานประจำ เจ้าของกิจการ เกษตรกร และงานขนส่ง" }
+        ]
+      },
+      branches: [
+        {
+          id: "srakathiam-hq",
+          nameTh: "อีซูซุ ตั้งเซียฮวด สาขาสระกะเทียม (สำนักงานใหญ่)",
+          shortNameTh: "สาขาสระกะเทียม (สนง.ใหญ่)",
+          isHeadquarters: true,
+          addressTh: "76 หมู่ที่ 1 ตำบลสระกะเทียม อำเภอเมืองนครปฐม จังหวัดนครปฐม 73000",
+          phone: "098-289-6888 กด 1",
+          phoneHref: "tel:0982896888",
+          lineUrl: "https://line.me/R/ti/p/@isuzutsh",
+          googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=อีซูซุตั้งเซียฮวด+สระกะเทียม+นครปฐม",
+          coordinates: { lat: 13.8024, lng: 100.0158 },
+          salesHours: { open: "08:00", close: "17:00", daysOpen: [1,2,3,4,5,6], displayTh: "จันทร์ – เสาร์ 08:00 – 17:00 น." },
+          serviceHours: { open: "08:00", close: "17:00", daysOpen: [1,2,3,4,5,6], displayTh: "จันทร์ – เสาร์ 08:00 – 17:00 น." },
+          services: ["โชว์รูมจำหน่ายรถใหม่ทุกรุ่น", "ศูนย์บริการเช็กระยะและซ่อมบำรุง", "ศูนย์ซ่อมตัวถังและสีมาตรฐาน", "คลังอะไหล่แท้และอุปกรณ์ตกแต่ง", "รถทดลองขับพร้อมให้บริการ"]
+        },
+        {
+          id: "banglen",
+          nameTh: "อีซูซุ ตั้งเซียฮวด สาขาบางเลน",
+          shortNameTh: "สาขาบางเลน",
+          isHeadquarters: false,
+          addressTh: "47 หมู่ที่ 11 ตำบลบางเลน อำเภอบางเลน จังหวัดนครปฐม 73130",
+          phone: "098-289-6888 กด 2",
+          phoneHref: "tel:0982896888",
+          lineUrl: "https://line.me/R/ti/p/@isuzutsh",
+          googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=อีซูซุตั้งเซียฮวด+บางเลน+นครปฐม",
+          coordinates: { lat: 14.0218, lng: 100.1654 },
+          salesHours: { open: "08:00", close: "17:00", daysOpen: [1,2,3,4,5,6], displayTh: "จันทร์ – เสาร์ 08:00 – 17:00 น." },
+          serviceHours: { open: "08:00", close: "17:00", daysOpen: [1,2,3,4,5,6], displayTh: "จันทร์ – เสาร์ 08:00 – 17:00 น." },
+          services: ["โชว์รูมจำหน่ายรถใหม่ทุกรุ่น", "ศูนย์บริการเช็กระยะและซ่อมบำรุง", "บริการประเมินเทิร์นรถเก่า", "รถทดลองขับพร้อมให้บริการ"]
+        },
+        {
+          id: "kamphaengsaen",
+          nameTh: "อีซูซุ ตั้งเซียฮวด สาขากำแพงแสน",
+          shortNameTh: "สาขากำแพงแสน",
+          isHeadquarters: false,
+          addressTh: "49 หมู่ที่ 10 ตำบลวังน้ำเขียว อำเภอกำแพงแสน จังหวัดนครปฐม 73140",
+          phone: "098-289-6888 กด 3",
+          phoneHref: "tel:0982896888",
+          lineUrl: "https://line.me/R/ti/p/@isuzutsh",
+          googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=อีซูซุตั้งเซียฮวด+กำแพงแสน+นครปฐม",
+          coordinates: { lat: 14.0065, lng: 99.9852 },
+          salesHours: { open: "08:00", close: "17:00", daysOpen: [1,2,3,4,5,6], displayTh: "จันทร์ – เสาร์ 08:00 – 17:00 น." },
+          serviceHours: { open: "08:00", close: "17:00", daysOpen: [1,2,3,4,5,6], displayTh: "จันทร์ – เสาร์ 08:00 – 17:00 น." },
+          services: ["โชว์รูมจำหน่ายรถใหม่ทุกรุ่น", "ศูนย์บริการเช็กระยะและซ่อมทั่วไป", "อะไหล่แท้มาตรฐานอีซูซุ", "รถทดลองขับพร้อมให้บริการ"]
+        },
+        {
+          id: "tsh-mall",
+          nameTh: "อีซูซุ ตั้งเซียฮวด สาขาศูนย์การค้าตั้งเซียฮวด",
+          shortNameTh: "สาขาศูนย์การค้าตั้งเซียฮวด",
+          isHeadquarters: false,
+          addressTh: "225 ถนนทวาราวดี ตำบลห้วยจรเข้ อำเภอเมืองนครปฐม จังหวัดนครปฐม 73000",
+          phone: "098-289-6888 กด 4",
+          phoneHref: "tel:0982896888",
+          lineUrl: "https://line.me/R/ti/p/@isuzutsh",
+          googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=อีซูซุตั้งเซียฮวด+ถนนทวาราวดี+นครปฐม",
+          coordinates: { lat: 13.8141, lng: 100.0605 },
+          salesHours: { open: "08:00", close: "17:00", daysOpen: [1,2,3,4,5,6], displayTh: "จันทร์ – เสาร์ 08:00 – 17:00 น." },
+          serviceHours: { open: "08:00", close: "17:00", daysOpen: [1,2,3,4,5,6], displayTh: "จันทร์ – เสาร์ 08:00 – 17:00 น." },
+          services: ["โชว์รูมใจกลางเมืองนครปฐม", "ให้คำปรึกษาสินเชื่อและข้อเสนอพิเศษ", "บริการประเมินเทิร์นรถเก่า", "รถทดลองขับพร้อมให้บริการ"]
+        },
+        {
+          id: "ratchaburi",
+          nameTh: "อีซูซุ ตั้งเซียฮวด สาขาราชบุรี",
+          shortNameTh: "สาขาราชบุรี",
+          isHeadquarters: false,
+          addressTh: "79 หมู่ที่ 5 ตำบลโคกหม้อ อำเภอเมืองราชบุรี จังหวัดราชบุรี 70000",
+          phone: "098-289-6888 กด 5",
+          phoneHref: "tel:0982896888",
+          lineUrl: "https://line.me/R/ti/p/@isuzutsh",
+          googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=อีซูซุตั้งเซียฮวด+ราชบุรี+โคกหม้อ",
+          coordinates: { lat: 13.5282, lng: 99.8321 },
+          salesHours: { open: "08:00", close: "17:00", daysOpen: [1,2,3,4,5,6], displayTh: "จันทร์ – เสาร์ 08:00 – 17:00 น." },
+          serviceHours: { open: "08:00", close: "17:00", daysOpen: [1,2,3,4,5,6], displayTh: "จันทร์ – เสาร์ 08:00 – 17:00 น." },
+          services: ["โชว์รูมจำหน่ายรถใหม่ทุกรุ่น", "ศูนย์บริการเช็กระยะและซ่อมบำรุง", "ศูนย์ซ่อมตัวถังและสีมาตรฐาน", "รถทดลองขับพร้อมให้บริการ"]
+        }
+      ],
+      models: [
+        {
+          id: "dmax-hi-lander-4door",
+          slug: "dmax-hi-lander-4-door",
+          name: "ISUZU D-MAX Hi-Lander 4-Door",
+          nameTh: "อีซูซุ ดีแมคซ์ ไฮแลนเดอร์ 4 ประตู",
+          category: "pickup-4door",
+          categoryLabelTh: "กระบะ 4 ประตูยกสูง",
+          taglineTh: "ปิกอัพ 4 ประตูยกสูง ลงตัวทั้งงานธุรกิจและวันพักผ่อนของครอบครัว",
+          descriptionTh: "ตอบโจทย์การใช้งานรอบด้านด้วยห้องโดยสารกว้างขวาง ช่วงล่างนุ่มนวลมั่นคง ขับขี่คล่องตัวทั้งในเมืองและทางไกล พร้อมขุมพลังดีเซล 2.2 Ddi MAXFORCE Biturbo และ 3.0 Ddi MAXFORCE ที่เน้นแรงบิดและการประหยัดน้ำมัน",
+          startingPrice: 865000,
+          monthlyEstimate: 10900,
+          badge: "รุ่นยอดนิยม",
+          image: "./public/assets/models/dmax-hilander-4d-white-front.png",
+          gallery: [
+            "./public/assets/models/dmax-hilander-4d-white-front.png",
+            "./public/assets/models/dmax-hilander-4d-gray-front.png",
+            "./public/assets/hero/dmax-lineup-city-banner.jpg"
+          ],
+          brochureUrl: "./public/assets/docs/dmax-4door-catalog.pdf",
+          specs: { engine: "ดีเซล 2.2 Ddi MAXFORCE Biturbo / 3.0", maxPower: "163 – 190 แรงม้า", maxTorque: "400 – 450 นิวตัน-เมตร", transmission: "เกียร์ธรรมดา 6 สปีด / อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อยกสูง", warranty: "รับประกัน 3 ปี หรือ 100,000 กม." },
+          keyFeatures: ["ห้องโดยสาร 4 ประตู กว้างสบาย รองรับผู้โดยสารเต็มคัน", "ความสูงใต้ท้องรถเหมาะกับทุกสภาพถนนและเส้นทางน้ำท่วมขัง", "หน้าจอระบบความบันเทิงรองรับการเชื่อมต่อสมาร์ตโฟน", "ระบบความปลอดภัยมาตรฐานรอบคันพร้อมกล้องมองหลัง"],
+          colors: [
+            { nameTh: "ขาวมุกโดโลไมท์", hex: "#F4F5F7", extraPrice: 7000 },
+            { nameTh: "เทาเอลบรัส โอเพค", hex: "#7D838B" },
+            { nameTh: "เงินโบฮีเมียน เมทัลลิก", hex: "#B5BAC2" },
+            { nameTh: "ดำบาวาเรียน ไมก้า", hex: "#1B1E24" }
+          ],
+          trims: [
+            { id: "hl-4d-l", name: "Hi-Lander 4 ประตู L", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์ธรรมดา 6 สปีด", drivetrain: "ขับเคลื่อน 2 ล้อยกสูง", price: 865000 },
+            { id: "hl-4d-z", name: "Hi-Lander 4 ประตู Z", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อยกสูง", price: 952000, isPopular: true },
+            { id: "hl-4d-m", name: "Hi-Lander 4 ประตู M", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อยกสูง", price: 1035000 },
+            { id: "hl-4d-m-biturbo", name: "Hi-Lander 4 ประตู M Biturbo", engine: "ดีเซล 2.2 Ddi MAXFORCE Biturbo", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อยกสูง", price: 1089000 }
+          ]
+        },
+        {
+          id: "dmax-cab4",
+          slug: "dmax-cab-4",
+          name: "ISUZU D-MAX Cab 4",
+          nameTh: "อีซูซุ ดีแมคซ์ แค็บโฟร์ 4 ประตู",
+          category: "pickup-4door",
+          categoryLabelTh: "กระบะ 4 ประตูตัวเตี้ย",
+          taglineTh: "กระบะ 4 ประตูขึ้น-ลงสะดวก คล่องตัวทุกเส้นทางในเมืองและงานประจำวัน",
+          descriptionTh: "ผสานความสะดวกสบายของห้องโดยสาร 4 ประตูเข้ากับความสูงตัวถังที่ขึ้น-ลงง่ายและบรรทุกสัมภาระสะดวก ประหยัดน้ำมันและคุ้มค่าในทุกการใช้งาน",
+          startingPrice: 731000,
+          monthlyEstimate: 9200,
+          badge: "คล่องตัวคุ้มค่า",
+          image: "./public/assets/models/dmax-cab4-white-front.png",
+          gallery: [
+            "./public/assets/models/dmax-cab4-white-front.png",
+            "./public/assets/hero/dmax-lineup-city-banner.jpg"
+          ],
+          brochureUrl: "./public/assets/docs/dmax-4door-catalog.pdf",
+          specs: { engine: "ดีเซล 2.2 Ddi MAXFORCE", maxPower: "163 แรงม้า", maxTorque: "400 นิวตัน-เมตร", transmission: "เกียร์ธรรมดา 6 สปีด / อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อ", warranty: "รับประกัน 3 ปี หรือ 100,000 กม." },
+          keyFeatures: ["ตัวถังระดับมาตรฐาน ขึ้น-ลงห้องโดยสารสะดวกสำหรับทุกคนในครอบครัว", "พื้นที่กระบะท้ายใช้งานได้จริง ควบคู่ห้องโดยสาร 4 ประตูเต็มรูปแบบ", "ดูแลรักษาง่าย ค่าบำรุงรักษาระยะยาวประหยัด"],
+          colors: [
+            { nameTh: "ขาวไซบีเรียน", hex: "#F7F7F7" },
+            { nameTh: "เงินโบฮีเมียน เมทัลลิก", hex: "#B5BAC2" },
+            { nameTh: "ดำบาวาเรียน ไมก้า", hex: "#1B1E24" }
+          ],
+          trims: [
+            { id: "cab4-s", name: "Cab 4 S", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์ธรรมดา 6 สปีด", drivetrain: "ขับเคลื่อน 2 ล้อ", price: 731000 },
+            { id: "cab4-l", name: "Cab 4 L", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์ธรรมดา 6 สปีด", drivetrain: "ขับเคลื่อน 2 ล้อ", price: 798000, isPopular: true },
+            { id: "cab4-z", name: "Cab 4 Z", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อ", price: 869000 }
+          ]
+        },
+        {
+          id: "dmax-spacecab",
+          slug: "dmax-spacecab",
+          name: "ISUZU D-MAX Spacecab",
+          nameTh: "อีซูซุ ดีแมคซ์ สเปซแค็บ",
+          category: "pickup-2door",
+          categoryLabelTh: "กระบะ 2 ประตูแค็บเปิดได้",
+          taglineTh: "คุ้มค่าทุกงานบรรทุก คล่องตัวทุกการเดินทาง พร้อมแค็บเปิดกว้าง",
+          descriptionTh: "ออกแบบเพื่อผู้ประกอบการและผู้ใช้รถที่ต้องการพื้นที่กระบะท้ายขนาดใหญ่ ควบคู่กับพื้นที่แค็บเปิดกว้างสำหรับเก็บสัมภาระหรืออุปกรณ์ทำงานได้อย่างสะดวก",
+          startingPrice: 650000,
+          monthlyEstimate: 8200,
+          badge: "คุ้มค่าใช้งาน",
+          image: "./public/assets/models/dmax-spacecab-white-front.png",
+          gallery: [
+            "./public/assets/models/dmax-spacecab-white-front.png",
+            "./public/assets/models/dmax-hilander-2d-silver-side.png",
+            "./public/assets/hero/spacecab-hilander-banner.jpg"
+          ],
+          brochureUrl: "./public/assets/docs/dmax-2door-catalog.pdf",
+          specs: { engine: "ดีเซล 2.2 Ddi MAXFORCE / 3.0", maxPower: "163 – 190 แรงม้า", maxTorque: "400 – 450 นิวตัน-เมตร", transmission: "เกียร์ธรรมดา 6 สปีด / อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อ / ยกสูง", warranty: "รับประกัน 3 ปี หรือ 100,000 กม." },
+          keyFeatures: ["บานประตูแค็บเปิดกว้าง ขึ้น-ลงและขนย้ายสัมภาระสะดวก", "กระบะท้ายแข็งแรง รองรับการติดตั้งคอกหรือตู้บรรทุก", "อัตราสิ้นเปลืองน้ำมันประหยัด เหมาะสำหรับวิ่งงานประจำวัน", "มีรุ่น Hi-Lander 2 ประตูยกสูงให้เลือกตามสไตล์การใช้งาน"],
+          colors: [
+            { nameTh: "ขาวไซบีเรียน", hex: "#F7F7F7" },
+            { nameTh: "เงินโบฮีเมียน เมทัลลิก", hex: "#B5BAC2" },
+            { nameTh: "ดำบาวาเรียน ไมก้า", hex: "#1B1E24" }
+          ],
+          trims: [
+            { id: "sc-s", name: "Spacecab S", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์ธรรมดา 6 สปีด", drivetrain: "ขับเคลื่อน 2 ล้อ", price: 650000 },
+            { id: "sc-l", name: "Spacecab L", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์ธรรมดา 6 สปีด", drivetrain: "ขับเคลื่อน 2 ล้อ", price: 715000, isPopular: true },
+            { id: "hl-2d-z", name: "Hi-Lander 2 ประตู Z", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อยกสูง", price: 845000 }
+          ]
+        },
+        {
+          id: "dmax-spark",
+          slug: "dmax-spark",
+          name: "ISUZU D-MAX Spark",
+          nameTh: "อีซูซุ ดีแมคซ์ สปาร์ค ตอนเดียว",
+          category: "pickup-single",
+          categoryLabelTh: "กระบะตอนเดียวเพื่อการพาณิชย์",
+          taglineTh: "แกร่งพร้อมลุยงานหนัก ขนส่งคุ้มทุนทุกเที่ยววิ่ง",
+          descriptionTh: "กระบะตอนเดียวคู่ใจธุรกิจขนส่ง เกษตรกรรม และงานรับเหมา โครงสร้างแชสซีส์แข็งแรงพิเศษ พร้อมพื้นที่กระบะบรรทุกเต็มพิกัดและตัวเลือกขับเคลื่อน 2 ล้อและ 4 ล้อ",
+          startingPrice: 558000,
+          monthlyEstimate: 6900,
+          badge: "สายลุยงานหนัก",
+          image: "./public/assets/models/dmax-spark-white-front.png",
+          gallery: [
+            "./public/assets/models/dmax-spark-white-front.png",
+            "./public/assets/hero/isuzu-full-lineup-banner.jpg"
+          ],
+          brochureUrl: "./public/assets/docs/dmax-spark-catalog.pdf",
+          specs: { engine: "ดีเซล 2.2 Ddi MAXFORCE / 3.0", maxPower: "163 – 190 แรงม้า", maxTorque: "400 – 450 นิวตัน-เมตร", transmission: "เกียร์ธรรมดา 6 สปีด", drivetrain: "ขับเคลื่อน 2 ล้อ / 4 ล้อ", warranty: "รับประกัน 3 ปี หรือ 100,000 กม." },
+          keyFeatures: ["โครงสร้างแชสซีส์เหล็กกล้า รองรับน้ำหนักบรรทุกหนักอย่างมั่นใจ", "มีรุ่น B Cab & Chassis สำหรับต่อตู้แห้ง ตู้เย็น หรือคอกเกษตรโดยเฉพาะ", "ตัวเลือกเครื่องยนต์ 3.0 ลิตร แรงบิดสูงและรุ่นขับเคลื่อน 4 ล้อ", "ประหยัดน้ำมันและดูแลรักษาง่าย ลดต้นทุนธุรกิจต่อเที่ยว"],
+          colors: [
+            { nameTh: "ขาวไซบีเรียน", hex: "#F7F7F7" },
+            { nameTh: "เงินโบฮีเมียน เมทัลลิก", hex: "#B5BAC2" }
+          ],
+          trims: [
+            { id: "sp-b-cab-chassis", name: "Spark B (Cab & Chassis)", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์ธรรมดา 6 สปีด", drivetrain: "ขับเคลื่อน 2 ล้อ", price: 558000 },
+            { id: "sp-s", name: "Spark S", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์ธรรมดา 6 สปีด", drivetrain: "ขับเคลื่อน 2 ล้อ", price: 592000, isPopular: true },
+            { id: "sp-30-4x4", name: "Spark 3.0 4x4", engine: "ดีเซล 3.0 Ddi MAXFORCE", transmission: "เกียร์ธรรมดา 6 สปีด", drivetrain: "ขับเคลื่อน 4 ล้อ", price: 740000 }
+          ]
+        },
+        {
+          id: "dmax-vcross-4x4",
+          slug: "dmax-vcross-4x4",
+          name: "ISUZU V-CROSS 4x4",
+          nameTh: "อีซูซุ วี-ครอส 4x4",
+          category: "pickup-4x4",
+          categoryLabelTh: "กระบะขับเคลื่อน 4 ล้อ",
+          taglineTh: "สมรรถนะขับเคลื่อน 4 ล้อ เต็มกำลังสำหรับทุกเส้นทางท้าทาย",
+          descriptionTh: "ผสานพละกำลังเครื่องยนต์ดีเซล 2.2 Ddi MAXFORCE Biturbo และ 3.0 Ddi MAXFORCE กับระบบขับเคลื่อน 4 ล้อที่ควบคุมได้อย่างแม่นยำ พร้อมดีไซน์ดุดันและอุปกรณ์อำนวยความสะดวกครบครันระดับพรีเมียม",
+          startingPrice: 917000,
+          monthlyEstimate: 11600,
+          badge: "4x4 เต็มสมรรถนะ",
+          image: "./public/assets/models/dmax-vcross-gray-front.png",
+          gallery: [
+            "./public/assets/models/dmax-vcross-gray-front.png",
+            "./public/assets/models/dmax-vcross-white-front.png",
+            "./public/assets/hero/dmax-vcross-banner.jpg"
+          ],
+          brochureUrl: "./public/assets/docs/dmax-vcross-catalog.pdf",
+          specs: { engine: "ดีเซล 2.2 Ddi MAXFORCE Biturbo / 3.0", maxPower: "163 – 190 แรงม้า", maxTorque: "400 – 450 นิวตัน-เมตร", transmission: "เกียร์ธรรมดา 6 สปีด / อัตโนมัติ", drivetrain: "ขับเคลื่อน 4 ล้อ", warranty: "รับประกัน 3 ปี หรือ 100,000 กม." },
+          keyFeatures: ["ระบบขับเคลื่อน 4 ล้อปรับเปลี่ยนโหมดได้รวดเร็วตามสภาพพื้นผิว", "ระบบช่วยควบคุมการขับขี่บนทางลาดชันและพื้นผิวขรุขระ", "ดีไซน์ภายนอกสปอร์ตแกร่งพร้อมชุดแต่งรอบคันจากโรงงาน", "เบาะนั่งโอบกระชับและระบบช่วยเตือนความปลอดภัยรอบคัน"],
+          colors: [
+            { nameTh: "เทาไอนิชช์มอร์ เมทัลลิก", hex: "#5E636B" },
+            { nameTh: "ขาวมุกโดโลไมท์", hex: "#F4F5F7", extraPrice: 7000 },
+            { nameTh: "ดำบาวาเรียน ไมก้า", hex: "#1B1E24" }
+          ],
+          trims: [
+            { id: "vc-2d-z", name: "V-Cross 2 ประตู Z", engine: "ดีเซล 3.0 Ddi MAXFORCE", transmission: "เกียร์ธรรมดา 6 สปีด", drivetrain: "ขับเคลื่อน 4 ล้อ", price: 917000 },
+            { id: "vc-4d-z-biturbo", name: "V-Cross 4 ประตู Z Biturbo", engine: "ดีเซล 2.2 Ddi MAXFORCE Biturbo", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 4 ล้อ", price: 1157000, isPopular: true },
+            { id: "vc-4d-m-biturbo", name: "V-Cross 4 ประตู M Biturbo", engine: "ดีเซล 2.2 Ddi MAXFORCE Biturbo", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 4 ล้อ", price: 1257000 }
+          ]
+        },
+        {
+          id: "mux-the-new",
+          slug: "isuzu-mu-x",
+          name: "THE NEW ISUZU MU-X",
+          nameTh: "อีซูซุ มิว-เอ็กซ์ 7 ที่นั่ง",
+          category: "ppv",
+          categoryLabelTh: "รถอเนกประสงค์ PPV 7 ที่นั่ง",
+          taglineTh: "ความหรูหราและนุ่มนวลสำหรับครอบครัว พร้อมเทคโนโลยีความปลอดภัยเต็มระบบ",
+          descriptionTh: "รถอเนกประสงค์ 7 ที่นั่งที่ออกแบบเพื่อความสบายตลอดการเดินทางของทุกคนในครอบครัว ห้องโดยสารเงียบสงบ วัสดุตกแต่งประณีต มีให้เลือกครบทั้งรุ่น Elegant, Ultimate และสปอร์ตพรีเมียม RS 4WD",
+          startingPrice: 1184000,
+          monthlyEstimate: 14900,
+          badge: "ครอบครัวพรีเมียม",
+          image: "./public/assets/hero/mux-uncharted-banner.jpg",
+          gallery: [
+            "./public/assets/hero/mux-uncharted-banner.jpg",
+            "./public/assets/models/mux-rs-4wd-interior-01.jpg",
+            "./public/assets/models/mux-ultimate-4wd-interior-01.jpg"
+          ],
+          brochureUrl: "",
+          specs: { engine: "ดีเซล 2.2 Ddi MAXFORCE / 3.0", maxPower: "163 – 190 แรงม้า", maxTorque: "400 – 450 นิวตัน-เมตร", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อ / 4WD", warranty: "รับประกัน 3 ปี หรือ 100,000 กม." },
+          keyFeatures: ["ห้องโดยสาร 7 ที่นั่ง กว้างสบายทั้ง 3 แถว พร้อมช่องแอร์ครบทุกตำแหน่ง", "ประตูท้ายเปิด-ปิดด้วยไฟฟ้า เพิ่มความสะดวกขณะถือสัมภาระ", "เทคโนโลยีช่วยขับขี่และเตือนการชนรอบคันเพิ่มความมั่นใจทุกเส้นทาง", "ช่วงล่างคอยล์สปริง 5-Link นุ่มนวลและยึดเกาะถนนดีเยี่ยม"],
+          colors: [
+            { nameTh: "ขาวมุกโดโลไมท์", hex: "#F4F5F7", extraPrice: 12000 },
+            { nameTh: "เทาเอลบรัส โอเพค", hex: "#7D838B" },
+            { nameTh: "ดำบาวาเรียน ไมก้า", hex: "#1B1E24" },
+            { nameTh: "เงินโบฮีเมียน เมทัลลิก", hex: "#B5BAC2" }
+          ],
+          trims: [
+            { id: "mux-elegant-4x2", name: "MU-X Elegant 4x2", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อ", price: 1419000, isPopular: true },
+            { id: "mux-ultimate-4x2", name: "MU-X Ultimate 4x2", engine: "ดีเซล 3.0 Ddi MAXFORCE", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อ", price: 1594000 },
+            { id: "mux-rs-4x2", name: "MU-X RS 4x2", engine: "ดีเซล 3.0 Ddi MAXFORCE", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อ", price: 1659000 },
+            { id: "mux-rs-4wd", name: "MU-X RS 4WD", engine: "ดีเซล 3.0 Ddi MAXFORCE", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 4 ล้อ", price: 1759000 }
+          ]
+        }
+      ],
+      promotions: [
+        {
+          id: "promo-motor-expo-deal",
+          title: "ดีลสุดคุ้ม ข้อเสนอพิเศษเดียวกับงาน Motor Expo ที่ อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา",
+          subtitle: "รับเงื่อนไขพิเศษไม่ต้องเดินทางไกล จองและรับรถได้ที่โชว์รูมใกล้บ้านในนครปฐมและราชบุรี",
+          category: "general",
+          categoryLabelTh: "โปรโมชันพิเศษประจำเดือน",
+          highlightValue: "ข้อเสนอพิเศษ 5 สาขา",
+          highlightLabel: "ดาวน์เริ่มต้นสบาย หรือเลือกดอกเบี้ยพิเศษ",
+          description: "ลูกค้า อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา (สระกะเทียม บางเลน กำแพงแสน ศูนย์การค้าตั้งเซียฮวด และราชบุรี) รับข้อเสนอพิเศษเทียบเท่างานใหญ่ พร้อมบริการจัดไฟแนนซ์ถึงที่",
+          conditions: ["เงื่อนไขเป็นไปตามการอนุมัติของสถาบันการเงินที่ร่วมรายการ", "สำหรับลูกค้าที่จองกับ บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด"],
+          validUntil: "2026-12-31",
+          image: "./public/assets/hero/tsh-cover.png",
+          ctaLabel: "รับข้อเสนอพิเศษนี้"
+        },
+        {
+          id: "promo-vcross-master",
+          title: "ข้อเสนอพิเศษ อีซูซุ วี-ครอส 4x4 สายลุย พร้อมแพ็กเกจดูแลวันออกรถ",
+          subtitle: "สัมผัสสมรรถนะขับเคลื่อน 4 ล้อเต็มกำลัง พร้อมวางแผนค่างวดและประเมินเทิร์นรถเก่าให้ราคาดี",
+          category: "pickup",
+          categoryLabelTh: "โปรโมชันรถกระบะ 4x4",
+          highlightValue: "ดอกเบี้ยพิเศษ",
+          highlightLabel: "พร้อมประเมินเทิร์นรถเก่าทุกยี่ห้อ",
+          description: "ออกรถ ISUZU V-CROSS 4x4 กับ อีซูซุ ตั้งเซียฮวด เลือกผ่อนได้สูงสุด 84 งวด พร้อมรถทดลองขับให้บริการที่โชว์รูม",
+          conditions: ["อัตราดอกเบี้ยขึ้นอยู่กับเงินดาวน์และระยะเวลาผ่อนชำระ"],
+          validUntil: "2026-12-31",
+          image: "./public/assets/promotions/promo-vcross-master.jpg",
+          ctaLabel: "ขอใบเสนอราคา V-Cross"
+        },
+        {
+          id: "promo-spacecab-deever",
+          title: "โปรคุ้มค่า อีซูซุ ดีแมคซ์ สเปซแค็บ ออกรถง่าย ผ่อนสบายทุกอาชีพ",
+          subtitle: "เหมาะทั้งงานค้าขาย เกษตรกรรม และใช้งานประจำวัน พร้อมบริการประสานงานต่อตู้หรือคอกครบจบ",
+          category: "pickup",
+          categoryLabelTh: "โปรโมชันรถกระบะ",
+          highlightValue: "ผ่อนเริ่ม 8,200 บ./ด.",
+          highlightLabel: "ปรึกษาสินเชื่อเกษตรกรและเจ้าของกิจการฟรี",
+          description: "เป็นเจ้าของ ISUZU D-MAX Spacecab ได้ง่ายขึ้นที่ อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา ทีมขายช่วยดูแลเอกสารไฟแนนซ์ทุกขั้นตอน",
+          conditions: ["ค่างวดเป็นการคำนวณเบื้องต้นตามเงื่อนไขดาวน์มาตรฐาน"],
+          validUntil: "2026-12-31",
+          image: "./public/assets/promotions/promo-spacecab-deever.jpg",
+          ctaLabel: "สอบถามโปร Spacecab"
+        },
+        {
+          id: "promo-mux-family",
+          title: "ข้อเสนอพิเศษ THE NEW MU-X รถอเนกประสงค์ 7 ที่นั่งสำหรับครอบครัว",
+          subtitle: "อัตราดอกเบี้ยพิเศษพร้อมบริการนำรถทดลองขับให้สัมผัสความนุ่มนวลถึงที่",
+          category: "ppv",
+          categoryLabelTh: "โปรโมชัน MU-X",
+          highlightValue: "ดอกเบี้ยพิเศษ",
+          highlightLabel: "พร้อมประกันภัยชั้น 1 และชุดแต่งมาตรฐาน",
+          description: "เลือกรับเงื่อนไขผ่อนชำระที่ลงตัวสำหรับ THE NEW MU-X ทุกรุ่นย่อย (Elegant, Ultimate, RS 4WD) ที่ อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา",
+          conditions: ["รายละเอียดของแถมขึ้นอยู่กับรุ่นย่อยที่เลือก"],
+          validUntil: "2026-12-31",
+          image: "./public/assets/hero/mux-uncharted-banner.jpg",
+          ctaLabel: "สอบถามเงื่อนไข MU-X"
+        },
+        {
+          id: "promo-service-checkup",
+          title: "นัดหมายเช็กระยะล่วงหน้ากับศูนย์บริการ อีซูซุ ตั้งเซียฮวด ลดเวลารอคอย",
+          subtitle: "ตรวจเช็กความปลอดภัยเบื้องต้นโดยช่างผู้เชี่ยวชาญ พร้อมอะไหล่แท้มาตรฐานศูนย์ทุกสาขา",
+          category: "service",
+          categoryLabelTh: "โปรโมชันศูนย์บริการ",
+          highlightValue: "ตรวจเช็กฟรี 30 รายการ",
+          highlightLabel: "เมื่อนัดหมายเข้าศูนย์ล่วงหน้า",
+          description: "จองคิวเข้าศูนย์บริการ อีซูซุ ตั้งเซียฮวด ล่วงหน้าได้ทั้งสาขาสระกะเทียม บางเลน กำแพงแสน และราชบุรี",
+          conditions: ["กรุณานัดหมายล่วงหน้าอย่างน้อย 1 วันทำการ"],
+          validUntil: "2026-12-31",
+          image: "./public/assets/promotions/promo-xseries-maibad.jpg",
+          ctaLabel: "จองคิวศูนย์บริการ"
+        }
+      ],
+      team: [
+        { id: "sales-01", nameTh: "คุณสมชาย วัฒนากิจ", nicknameTh: "ต้น", roleTh: "ที่ปรึกษาการขายอาวุโส", branchNameTh: "สาขาสระกะเทียม (สนง.ใหญ่)", experienceYears: 11, phone: "098-289-6888 กด 1", phoneHref: "tel:0982896888", lineUrl: "https://line.me/R/ti/p/@isuzutsh", specialtyTh: "เชี่ยวชาญวางแผนไฟแนนซ์กระบะ D-MAX และรถต่อตู้เพื่อธุรกิจ", photo: "./public/assets/placeholders/team-avatar.svg" },
+        { id: "sales-02", nameTh: "คุณพิมพ์ชนก ศรีสุวรรณ", nicknameTh: "มิ้นท์", roleTh: "ที่ปรึกษาการขาย", branchNameTh: "สาขาศูนย์การค้าตั้งเซียฮวด", experienceYears: 7, phone: "098-289-6888 กด 4", phoneHref: "tel:0982896888", lineUrl: "https://line.me/R/ti/p/@isuzutsh", specialtyTh: "ดูแลลูกค้ารถครอบครัว MU-X และประเมินเทิร์นรถเก่า", photo: "./public/assets/placeholders/team-avatar.svg" },
+        { id: "sales-03", nameTh: "คุณณัฐพล รัตนโชติ", nicknameTh: "บอย", roleTh: "ที่ปรึกษาการขาย", branchNameTh: "สาขากำแพงแสน", experienceYears: 9, phone: "098-289-6888 กด 3", phoneHref: "tel:0982896888", lineUrl: "https://line.me/R/ti/p/@isuzutsh", specialtyTh: "ให้คำปรึกษาสินเชื่อเกษตรกร รถทำกิน และฟลีทรถบริษัท", photo: "./public/assets/placeholders/team-avatar.svg" },
+        { id: "sales-04", nameTh: "คุณกนกวรรณ แสงทอง", nicknameTh: "แนน", roleTh: "ที่ปรึกษาการขาย", branchNameTh: "สาขาราชบุรี", experienceYears: 6, phone: "098-289-6888 กด 5", phoneHref: "tel:0982896888", lineUrl: "https://line.me/R/ti/p/@isuzutsh", specialtyTh: "ดูแลลูกค้าพื้นที่ราชบุรี อนุมัติไฟแนนซ์ไวและส่งมอบถึงบ้าน", photo: "./public/assets/placeholders/team-avatar.svg" }
+      ],
+      reviews: [
+        { id: "rev-01", customerName: "คุณวิชัย ก.", occupation: "เจ้าของกิจการค้าส่ง นครปฐม", modelPurchased: "ISUZU D-MAX Hi-Lander 4 ประตู Z", branchNameTh: "สาขาสระกะเทียม (สนง.ใหญ่)", rating: 5, quote: "ทีมขายอธิบายเงื่อนไขเงินดาวน์และค่างวดชัดเจนมาก ไม่มีบวกเพิ่มทีหลัง ไฟแนนซ์ผ่านไวใน 2 วัน และส่งมอบรถเรียบร้อยประทับใจครับ", deliveryDate: "2026-02-14", photo: "./public/assets/hero/dmax-lineup-city-banner.jpg" },
+        { id: "rev-02", customerName: "ครอบครัวคุณสุภาพร", occupation: "ข้าราชการ เมืองนครปฐม", modelPurchased: "THE NEW ISUZU MU-X Elegant 4x2", branchNameTh: "สาขาศูนย์การค้าตั้งเซียฮวด", rating: 5, quote: "มาทดลองขับที่โชว์รูมแล้วชอบความนุ่มนวลของ MU-X มากค่ะ พนักงานให้คำแนะนำเรื่องอุปกรณ์และประกันภัยละเอียด ดูแลตั้งแต่วันจองจนวันรับรถเลยค่ะ", deliveryDate: "2026-01-28", photo: "./public/assets/hero/mux-uncharted-banner.jpg" },
+        { id: "rev-03", customerName: "คุณประเสริฐ ท.", occupation: "เกษตรกรและขนส่งผลผลิต กำแพงแสน", modelPurchased: "ISUZU D-MAX Spark S", branchNameTh: "สาขากำแพงแสน", rating: 5, quote: "ออกรถทำกินคันที่ 2 กับอีซูซุ ตั้งเซียฮวดแล้วครับ ช่วยประสานงานต่อคอกให้เสร็จพร้อมวิ่งงานเลย เข้าเช็กระยะศูนย์นี้ช่างก็ดูแลดีมาก", deliveryDate: "2026-01-12", photo: "./public/assets/hero/spacecab-hilander-banner.jpg" }
+      ],
+      news: [
+        { id: "news-01", title: "เตรียมเอกสารจัดไฟแนนซ์ออกรถอีซูซุอย่างไรให้อนุมัติไวใน 1–3 วัน", excerpt: "สรุปรายการเอกสารสำคัญสำหรับพนักงานประจำ เจ้าของกิจการ และเกษตรกร เพื่อลดขั้นตอนและรับรถได้ทันใจ", categoryLabelTh: "สาระน่ารู้คนออกรถ", publishedAt: "2026-02-20", image: "./public/assets/hero/tsh-cover.png", content: ["การเตรียมเอกสารให้ครบถ้วนตั้งแต่วันยื่นคำขอสินเชื่อคือหัวใจสำคัญที่ช่วยให้สถาบันการเงินพิจารณาอนุมัติได้รวดเร็วขึ้น โดยไม่เสียเวลาขอเอกสารเพิ่มเติมหลายรอบ", "สำหรับพนักงานประจำ ควรเตรียมบัตรประชาชน ทะเบียนบ้าน สลิปเงินเดือนย้อนหลัง 3–6 เดือน หรือหนังสือรับรองเงินเดือน และรายการเดินบัญชีย้อนหลัง 6 เดือน", "สำหรับเจ้าของกิจการและเกษตรกร สามารถใช้ทะเบียนการค้า ใบเสร็จรับซื้อ-ขาย สมุดทะเบียนเกษตรกร หรือหลักฐานรายรับประกอบการเดินบัญชี โดยทีมที่ปรึกษาการขายของ อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา พร้อมช่วยตรวจเช็กเอกสารล่วงหน้าก่อนยื่นจริงทุกเคส"] },
+        { id: "news-02", title: "เช็กระยะรถกระบะดีเซลทุก 10,000 กม. ตรวจอะไรบ้างและช่วยประหยัดอย่างไร", excerpt: "การดูแลตามระยะด้วยอะไหล่แท้ช่วยยืดอายุเครื่องยนต์ ประหยัดน้ำมัน และลดความเสี่ยงค่าซ่อมใหญ่ในระยะยาว", categoryLabelTh: "ดูแลรักษารถ", publishedAt: "2026-02-05", image: "./public/assets/hero/isuzu-full-lineup-banner.jpg", content: ["เครื่องยนต์ดีเซลอีซูซุขึ้นชื่อเรื่องความทนทานและประหยัดน้ำมัน แต่การเปลี่ยนถ่ายน้ำมันเครื่อง ไส้กรองน้ำมันเครื่อง และตรวจเช็กระบบเบรกตามระยะทุก 10,000 กิโลเมตร หรือ 6 เดือน จะช่วยให้สมรรถนะคงที่เหมือนรถใหม่", "ที่ศูนย์บริการ อีซูซุ ตั้งเซียฮวด ลูกค้าสามารถนัดหมายล่วงหน้าเพื่อลดเวลารอคอย พร้อมรับใบประเมินค่าใช้จ่ายอย่างโปร่งใสก่อนเริ่มงานซ่อมทุกครั้ง"] },
+        { id: "news-03", title: "กิจกรรมทดลองขับ ณ โชว์รูม อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา นครปฐม–ราชบุรี", excerpt: "เชิญสัมผัสรถยนต์อีซูซุทุกรุ่นทั้ง D-MAX 2.2 Biturbo และ THE NEW MU-X พร้อมรับคำปรึกษาค่างวดแบบส่วนตัว", categoryLabelTh: "กิจกรรมโชว์รูม", publishedAt: "2026-01-18", image: "./public/assets/hero/dmax-vcross-banner.jpg", content: ["อีซูซุ ตั้งเซียฮวด เปิดบ้านต้อนรับลูกค้าทุกท่านร่วมกิจกรรมทดลองขับรถยนต์อีซูซุรุ่นยอดนิยม ทั้งกระบะ Hi-Lander, V-Cross 4x4 และรถอเนกประสงค์ 7 ที่นั่ง MU-X", "ผู้ร่วมงานสามารถทดลองขับบนเส้นทางจริง พร้อมรับการประเมินค่างวดและตรวจสอบสิทธิ์โปรโมชันประจำเดือนได้ทันทีที่โชว์รูมทั้ง 5 สาขา"] }
+      ],
+      usedCars: [
+        { id: "used-01", title: "ISUZU D-MAX Hi-Lander 4 ประตู 1.9 Z AT ปี 2023", year: 2023, mileageKm: 28500, transmission: "เกียร์อัตโนมัติ", colorTh: "ขาวมุกโดโลไมท์", price: 699000, monthlyEstimate: 10800, branchNameTh: "สาขาสระกะเทียม (สนง.ใหญ่)", image: "./public/assets/models/dmax-hilander-4d-white-front.png" },
+        { id: "used-02", title: "ISUZU MU-X Elegant 1.9 AT ปี 2022", year: 2022, mileageKm: 41200, transmission: "เกียร์อัตโนมัติ", colorTh: "เงินเมทัลลิก", price: 989000, monthlyEstimate: 15200, branchNameTh: "สาขาสระกะเทียม (สนง.ใหญ่)", image: "./public/assets/hero/mux-uncharted-banner.jpg" },
+        { id: "used-03", title: "ISUZU D-MAX Spacecab 1.9 S MT ปี 2023", year: 2023, mileageKm: 34000, transmission: "เกียร์ธรรมดา", colorTh: "ขาวไซบีเรียน", price: 479000, monthlyEstimate: 7600, branchNameTh: "สาขาราชบุรี", image: "./public/assets/models/dmax-spacecab-white-front.png" }
+      ]
+    };
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function formatBaht(n) {
+      return new Intl.NumberFormat("th-TH").format(Math.round(n || 0));
+    }
+
+    function formatThaiDate(iso) {
+      const d = new Date(iso + "T00:00:00+07:00");
+      if (isNaN(d.getTime())) return iso;
+      return new Intl.DateTimeFormat("th-TH", { day: "numeric", month: "short", year: "numeric" }).format(d);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getBangkokOpenStatus(hours) {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Bangkok",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(now);
+      const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const weekday = dayMap[parts.find((p) => p.type === "weekday")?.value || "Mon"] ?? 1;
+      const hour = Number(parts.find((p) => p.type === "hour")?.value || 8) % 24;
+      const minute = Number(parts.find((p) => p.type === "minute")?.value || 0);
+      const curMin = hour * 60 + minute;
+      const [oh, om] = hours.open.split(":").map(Number);
+      const [ch, cm] = hours.close.split(":").map(Number);
+      const isOpen = hours.daysOpen.includes(weekday) && curMin >= oh * 60 + om && curMin < ch * 60 + cm;
+      return {
+        isOpen,
+        labelTh: isOpen ? "เปิดให้บริการอยู่" : "ปิดให้บริการขณะนี้",
+        detailTh: isOpen ? `วันนี้เปิดถึง ${hours.close} น.` : `เปิดทำการ ${hours.displayTh}`
+      };
+    }
+
+    function toggleMobileDrawer(force) {
+      const el = document.getElementById("mobile-drawer");
+      if (typeof force === "boolean") {
+        el.classList.toggle("hidden", !force);
+      } else {
+        el.classList.toggle("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 1. HERO SLIDER
+    // =========================================================================
+    const HERO_SLIDES = [
+      {
+        id: "hero-tsh",
+        tag: "ISUZU TSH • 5 สาขา นครปฐม–ราชบุรี",
+        title: "อีซูซุ ดีแมคซ์ 2.2 Ddi MAXFORCE Biturbo",
+        subtitle: "ขุมพลังดีเซลใหม่ แกร่ง ประหยัด พร้อมข้อเสนอพิเศษเดียวกับงาน Motor Expo ที่ อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา",
+        image: "./public/assets/hero/tsh-cover.png",
+        metrics: [
+          { label: "ราคาเริ่มต้น", value: "865,000 บาท" },
+          { label: "ผ่อนเริ่มต้น", value: "10,900 บ./ด." },
+          { label: "อนุมัติไฟแนนซ์", value: "1–3 วันทำการ" }
+        ],
+        modelSlug: "dmax-hi-lander-4-door",
+        hasPrice: true
+      },
+      {
+        id: "hero-mux",
+        tag: "ครอบครัวพรีเมียม 7 ที่นั่ง",
+        title: "THE NEW ISUZU MU-X",
+        subtitle: "ความหรูหราและนุ่มนวลสำหรับครอบครัว พร้อมระบบช่วยขับขี่ครบครัน มีให้เลือกทั้ง Elegant, Ultimate และ RS 4WD",
+        image: "./public/assets/hero/mux-uncharted-banner.jpg",
+        metrics: [
+          { label: "ราคาเริ่มต้น", value: "1,184,000 บาท" },
+          { label: "ผ่อนเริ่มต้น", value: "14,900 บ./ด." },
+          { label: "ระบบขับเคลื่อน", value: "4x2 / 4WD" }
+        ],
+        modelSlug: "isuzu-mu-x",
+        hasPrice: true
+      },
+      {
+        id: "hero-vcross",
+        tag: "4x4 เต็มสมรรถนะ",
+        title: "ISUZU V-CROSS 4x4",
+        subtitle: "สมรรถนะขับเคลื่อน 4 ล้อ เต็มกำลังสำหรับทุกเส้นทางท้าทาย พร้อมโปรโมชันดอกเบี้ยพิเศษและประเมินเทิร์นรถเก่า",
+        image: "./public/assets/hero/dmax-vcross-banner.jpg",
+        metrics: [
+          { label: "ราคาเริ่มต้น", value: "917,000 บาท" },
+          { label: "แรงบิดสูงสุด", value: "450 นิวตัน-เมตร" },
+          { label: "ผ่อนสูงสุด", value: "84 งวด" }
+        ],
+        modelSlug: "dmax-vcross-4x4",
+        hasPrice: true
+      },
+      {
+        id: "hero-lineup",
+        tag: "ประสบการณ์กว่า 38 ปี",
+        title: "โชว์รูมและศูนย์บริการ อีซูซุ ตั้งเซียฮวด",
+        subtitle: "ดูแลครบวงจรทั้ง 5 สาขา สระกะเทียม (สนง.ใหญ่) บางเลน กำแพงแสน ศูนย์การค้าตั้งเซียฮวด และราชบุรี",
+        image: "./public/assets/hero/isuzu-full-lineup-banner.jpg",
+        metrics: [
+          { label: "สาขาให้บริการ", value: "5 สาขา" },
+          { label: "สายด่วน", value: "098-289-6888" },
+          { label: "LINE OA", value: "@ISUZUTSH" }
+        ],
+        modelSlug: null,
+        hasPrice: false
+      }
+    ];
+
+    let heroIdx = 0;
+    let heroTimer = null;
+
+    function renderHero() {
+      const slide = HERO_SLIDES[heroIdx];
+      const container = document.getElementById("hero-slide-content");
+      container.innerHTML = `
+        <div class="lg:col-span-6 order-2 lg:order-1 space-y-6 animate-fade">
+          <h1 class="font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.025em] leading-[1.15] text-white">
+            ${esc(slide.title)}
+          </h1>
+          <p class="text-base sm:text-lg text-ink-inverse-muted leading-relaxed max-w-xl">
+            ${esc(slide.subtitle)}
+          </p>
+          <div class="grid grid-cols-3 gap-4 pt-3 border-t border-white/10">
+            ${slide.metrics.map((m) => `
+              <div class="space-y-0.5">
+                <div class="text-xs text-ink-inverse-muted">${esc(m.label)}</div>
+                <div class="tabular-price text-sm sm:text-lg font-semibold text-white">${esc(m.value)}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="openRegisterModal({ type: 'quote', model: '${slide.modelSlug || ""}' })" class="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3 rounded-lg bg-brand-red hover:bg-brand-red-hover text-white font-semibold text-base shadow-sm transition-colors">
+              ขอใบเสนอราคา
+            </button>
+            ${slide.modelSlug
+              ? `<button type="button" onclick="openModelModal('${slide.modelSlug}')" class="inline-flex items-center justify-center min-h-[50px] px-6 py-3 rounded-lg border border-white/25 text-white hover:bg-white/10 font-semibold text-base transition-colors">ดูรายละเอียด</button>`
+              : `<a href="#branches" class="inline-flex items-center justify-center min-h-[50px] px-6 py-3 rounded-lg border border-white/25 text-white hover:bg-white/10 font-semibold text-base transition-colors">ดูแผนที่ 5 สาขา</a>`
+            }
+          </div>
+          ${slide.hasPrice ? `<p class="text-xs text-ink-inverse-muted/80">*${esc(DATA.company.priceDisclaimerText)}</p>` : ""}
+        </div>
+        <div class="lg:col-span-6 order-1 lg:order-2 animate-fade">
+          <div class="rounded-2xl border border-white/10 bg-surface-graphite/80 p-4 sm:p-6 overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-ink-inverse">${esc(slide.tag)}</span>
+              <span class="tabular-price text-xs text-ink-inverse-muted">${String(heroIdx + 1).padStart(2, "0")} / ${String(HERO_SLIDES.length).padStart(2, "0")}</span>
+            </div>
+            <div class="aspect-[16/10] w-full rounded-xl overflow-hidden bg-surface-obsidian flex items-center justify-center">
+              <img src="${slide.image}" alt="${esc(slide.title)}" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("hero-dots").innerHTML = HERO_SLIDES.map((s, i) => `
+        <button type="button" role="tab" aria-selected="${i === heroIdx}" aria-label="สไลด์ ${i + 1}" onclick="heroGo(${i})"
+          class="h-2 rounded-full transition-all duration-300 ${i === heroIdx ? "w-10 bg-brand-red" : "w-2.5 bg-white/25 hover:bg-white/45"}"></button>
+      `).join("");
+    }
+
+    function heroGo(i) { heroIdx = (i + HERO_SLIDES.length) % HERO_SLIDES.length; renderHero(); }
+    function heroNext() { heroGo(heroIdx + 1); }
+    function heroPrev() { heroGo(heroIdx - 1); }
+
+    function startHeroAutoplay() {
+      stopHeroAutoplay();
+      heroTimer = setInterval(heroNext, 6500);
+    }
+    function stopHeroAutoplay() {
+      if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+    }
+
+    // =========================================================================
+    // 2. QUICK FINDER
+    // =========================================================================
+    function matchBodyType(m, type) {
+      if (type === "all") return true;
+      if (type === "pickup") return m.category.startsWith("pickup-");
+      if (type === "suv") return m.category === "ppv";
+      return true;
+    }
+
+    function matchBudget(m, b) {
+      if (b === "all") return true;
+      const minP = m.startingPrice;
+      const maxP = m.trims.reduce((mx, t) => Math.max(mx, t.price), minP);
+      if (b === "under-750k") return minP <= 750000;
+      if (b === "750k-1m") return maxP >= 750000 && minP <= 1000000;
+      if (b === "over-1m") return maxP >= 1000000;
+      return true;
+    }
+
+    function onQfTypeChange() {
+      const type = document.getElementById("qf-type").value;
+      const modelSel = document.getElementById("qf-model");
+      const list = DATA.models.filter((m) => matchBodyType(m, type));
+      modelSel.innerHTML = `<option value="all">ทุกรุ่นในประเภทนี้ (${list.length} รุ่น)</option>` +
+        list.map((m) => `<option value="${m.slug}">${esc(m.nameTh)}</option>`).join("");
+      renderQuickFinder();
+    }
+
+    function resetQuickFinder() {
+      document.getElementById("qf-type").value = "all";
+      document.getElementById("qf-budget").value = "all";
+      onQfTypeChange();
+    }
+
+    function renderQuickFinder() {
+      const type = document.getElementById("qf-type").value;
+      const slug = document.getElementById("qf-model").value;
+      const budget = document.getElementById("qf-budget").value;
+
+      const pills = [
+        { v: "all", l: "ทุกประเภท" },
+        { v: "pickup", l: "ปิกอัพ (D-MAX)" },
+        { v: "suv", l: "รถอเนกประสงค์ SUV (MU-X)" }
+      ];
+      document.getElementById("qf-pills").innerHTML = pills.map((p) => `
+        <button type="button" onclick="document.getElementById('qf-type').value='${p.v}'; onQfTypeChange();"
+          class="min-h-[36px] rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${type === p.v ? "bg-brand-red text-white" : "bg-surface-canvas text-ink-secondary hover:bg-surface-muted"}">
+          ${p.l}
+        </button>
+      `).join("");
+
+      const hasFilter = type !== "all" || slug !== "all" || budget !== "all";
+      const resetBtn = document.getElementById("qf-reset-btn");
+      resetBtn.classList.toggle("hidden", !hasFilter);
+      resetBtn.classList.toggle("inline-flex", hasFilter);
+
+      const matches = DATA.models.filter((m) => matchBodyType(m, type) && (slug === "all" || m.slug === slug) && matchBudget(m, budget));
+      document.getElementById("qf-count").textContent = matches.length;
+
+      const wrap = document.getElementById("qf-results");
+      if (matches.length === 0) {
+        wrap.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-line-subtle bg-white p-10 text-center space-y-3">
+            <h3 class="font-heading text-lg font-bold text-ink-primary">ไม่พบรุ่นรถที่ตรงกับช่วงงบประมาณที่เลือก</h3>
+            <p class="text-sm text-ink-secondary">ลองปรับช่วงงบประมาณหรือล้างตัวกรองเพื่อดูรุ่นรถอีซูซุทั้งหมด</p>
+            <button type="button" onclick="resetQuickFinder()" class="min-h-[42px] px-5 py-2 rounded-lg border border-line-strong text-sm font-semibold hover:border-brand-navy">แสดงรุ่นรถทั้งหมด</button>
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = matches.map((m) => `
+        <article class="group rounded-2xl border border-line-subtle bg-white overflow-hidden shadow-card hover:shadow-card-hover transition-shadow flex flex-col">
+          <div onclick="openModelModal('${m.slug}')" class="cursor-pointer relative studio-backdrop aspect-[16/10] p-4 overflow-hidden flex items-center justify-center">
+            <span class="absolute top-3 left-3 z-10 inline-flex items-center rounded-full border border-brand-navy/15 bg-brand-navy-surface text-brand-navy px-3 py-1 text-xs font-semibold">${esc(m.categoryLabelTh)}</span>
+            <img src="${m.image}" alt="${esc(m.nameTh)}" class="w-full h-full ${m.category === "ppv" ? "object-cover rounded-lg" : "object-contain"} transition-transform duration-300 group-hover:scale-[1.03]" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <button type="button" onclick="openModelModal('${m.slug}')" class="text-left font-heading text-lg font-bold text-ink-primary group-hover:text-brand-red transition-colors">${esc(m.nameTh)}</button>
+              <p class="text-sm text-ink-secondary line-clamp-2">${esc(m.taglineTh)}</p>
+            </div>
+            <div class="space-y-3.5">
+              <div class="flex items-end justify-between pt-3 border-t border-line-subtle">
+                <div>
+                  <span class="block text-xs text-ink-secondary">ราคาเริ่มต้น</span>
+                  <span class="tabular-price text-xl font-bold text-ink-primary">${formatBaht(m.startingPrice)} <span class="text-sm font-medium text-ink-secondary">บาท</span></span>
+                </div>
+                <div class="text-right">
+                  <span class="block text-xs text-ink-secondary">ผ่อนเริ่มต้น</span>
+                  <span class="tabular-price text-sm font-semibold text-brand-red">${formatBaht(m.monthlyEstimate)} บ./ด.</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="openModelModal('${m.slug}')" class="min-h-[38px] rounded-lg bg-brand-navy hover:bg-brand-navy-light text-white text-xs sm:text-sm font-semibold transition-colors">ดูรายละเอียด</button>
+                <button type="button" onclick="jumpToCalculator('${m.slug}')" class="min-h-[38px] rounded-lg border border-line-strong hover:border-brand-navy text-ink-primary text-xs sm:text-sm font-semibold transition-colors">คำนวณค่างวด</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 3. POPULAR MODELS (D-MAX / MU-X TABS)
+    // =========================================================================
+    let popularTab = "dmax";
+    function setPopularTab(tab) {
+      popularTab = tab;
+      const dBtn = document.getElementById("tab-dmax");
+      const mBtn = document.getElementById("tab-mux");
+      dBtn.className = "min-h-[40px] rounded-lg px-5 py-2 text-sm font-semibold transition-colors " + (tab === "dmax" ? "bg-brand-red text-white shadow-sm" : "text-ink-secondary hover:text-ink-primary");
+      mBtn.className = "min-h-[40px] rounded-lg px-5 py-2 text-sm font-semibold transition-colors " + (tab === "mux" ? "bg-brand-red text-white shadow-sm" : "text-ink-secondary hover:text-ink-primary");
+
+      const container = document.getElementById("popular-models-grid");
+      if (tab === "dmax") {
+        const list = DATA.models.filter((m) => m.category.startsWith("pickup-"));
+        container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">` + list.map((m) => `
+          <article class="group rounded-2xl border border-line-subtle bg-white shadow-card hover:shadow-card-hover transition-shadow overflow-hidden flex flex-col">
+            <div onclick="openModelModal('${m.slug}')" class="cursor-pointer relative studio-backdrop aspect-[16/10] p-5 flex items-center justify-center">
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="inline-flex rounded-full border border-brand-red/20 bg-brand-red-tint text-brand-red px-2.5 py-1 text-xs font-semibold">${esc(m.badge)}</span>
+                <span class="inline-flex rounded-full border border-line-subtle bg-surface-muted text-ink-secondary px-2.5 py-1 text-xs font-semibold">${esc(m.categoryLabelTh)}</span>
+              </div>
+              <img src="${m.image}" alt="${esc(m.nameTh)}" class="w-full h-full object-contain pt-5 transition-transform duration-300 group-hover:scale-[1.03]" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <h3 class="font-heading text-xl font-bold text-ink-primary">${esc(m.nameTh)}</h3>
+                <p class="text-sm text-ink-secondary">${esc(m.taglineTh)}</p>
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-line-subtle text-xs">
+                  <div><span class="text-ink-muted block">กำลังสูงสุด</span><span class="font-semibold text-ink-primary">${esc(m.specs.maxPower)}</span></div>
+                  <div><span class="text-ink-muted block">แรงบิดสูงสุด</span><span class="font-semibold text-ink-primary">${esc(m.specs.maxTorque)}</span></div>
+                </div>
+                <div class="flex items-center gap-1.5 pt-1">
+                  <span class="text-xs text-ink-muted mr-1">สี:</span>
+                  ${m.colors.map((c) => `<span title="${esc(c.nameTh)}" class="w-4 h-4 rounded-full border border-line-strong" style="background:${c.hex}"></span>`).join("")}
+                </div>
+              </div>
+              <div class="space-y-3 pt-3 border-t border-line-subtle">
+                <div class="flex items-baseline justify-between">
+                  <div><span class="text-xs text-ink-secondary block">ราคาเริ่มต้น</span><span class="tabular-price text-2xl font-bold text-ink-primary">${formatBaht(m.startingPrice)} <span class="text-sm font-medium text-ink-secondary">บาท</span></span></div>
+                  <div class="text-right"><span class="text-xs text-ink-secondary block">ผ่อนเริ่ม</span><span class="tabular-price text-sm font-semibold text-brand-red">${formatBaht(m.monthlyEstimate)} บ./ด.</span></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="openModelModal('${m.slug}')" class="min-h-[42px] rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold">ดูรายละเอียด</button>
+                  <button type="button" onclick="jumpToCalculator('${m.slug}')" class="min-h-[42px] rounded-lg border border-line-strong hover:border-brand-navy text-ink-primary text-sm font-semibold">คำนวณค่างวด</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `).join("") + `</div>`;
+      } else {
+        const mux = DATA.models.find((m) => m.category === "ppv");
+        if (!mux) return;
+        container.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden flex flex-col">
+              <div onclick="openModelModal('${mux.slug}')" class="cursor-pointer relative aspect-[16/10] bg-surface-obsidian overflow-hidden">
+                <span class="absolute top-4 left-4 z-10 inline-flex rounded-full bg-brand-red text-white px-3 py-1 text-xs font-semibold">${esc(mux.badge)}</span>
+                <img src="${mux.image}" alt="${esc(mux.nameTh)}" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-5">
+                <div class="space-y-3">
+                  <h3 class="font-heading text-2xl sm:text-3xl font-bold text-ink-primary">${esc(mux.nameTh)}</h3>
+                  <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">${esc(mux.descriptionTh)}</p>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-sm text-ink-primary">
+                    ${mux.keyFeatures.map((f) => `<li>• ${esc(f)}</li>`).join("")}
+                  </ul>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line-subtle">
+                  <div>
+                    <span class="text-xs text-ink-secondary block">ราคาเริ่มต้น</span>
+                    <span class="tabular-price text-3xl font-bold text-ink-primary">${formatBaht(mux.startingPrice)} <span class="text-base font-medium text-ink-secondary">บาท</span></span>
+                  </div>
+                  <div class="flex flex-wrap gap-2.5">
+                    <button type="button" onclick="openModelModal('${mux.slug}')" class="min-h-[44px] px-5 rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold">ดูรายละเอียด</button>
+                    <button type="button" onclick="jumpToCalculator('${mux.slug}')" class="min-h-[44px] px-5 rounded-lg border border-line-strong hover:border-brand-navy text-ink-primary text-sm font-semibold">คำนวณค่างวด</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 rounded-2xl border border-line-subtle bg-surface-canvas p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div>
+                <h3 class="font-heading text-xl font-bold text-ink-primary">รุ่นย่อยและราคา ${esc(mux.name)}</h3>
+                <p class="mt-1 text-sm text-ink-secondary">เลือกรุ่นย่อยเพื่อคำนวณค่างวดหรือขอใบเสนอราคาได้ทันที</p>
+                <div class="mt-5 divide-y divide-line-subtle">
+                  ${mux.trims.map((t) => `
+                    <div class="py-4 flex items-center justify-between gap-3">
+                      <div>
+                        <div class="font-semibold text-sm sm:text-base text-ink-primary">${esc(t.name)} ${t.isPopular ? '<span class="ml-1 inline-flex rounded-full bg-brand-gold-tint text-brand-gold-muted border border-brand-gold/30 px-2 py-0.5 text-[11px]">ยอดนิยม</span>' : ""}</div>
+                        <div class="text-xs text-ink-secondary">${esc(t.engine)} • ${esc(t.drivetrain)}</div>
+                      </div>
+                      <div class="text-right shrink-0">
+                        <div class="tabular-price font-bold text-ink-primary">${formatBaht(t.price)} บ.</div>
+                        <button type="button" onclick="jumpToCalculator('${mux.slug}','${t.id}')" class="text-xs font-semibold text-brand-red hover:underline">คำนวณรุ่นนี้</button>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+              <button type="button" onclick="openRegisterModal({ type: 'test-drive', model: '${mux.slug}' })" class="w-full min-h-[46px] rounded-lg bg-brand-navy hover:bg-brand-navy-light text-white text-sm font-semibold">
+                นัดทดลองขับ THE NEW MU-X
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 4. MONTHLY PROMOTIONS
+    // =========================================================================
+    let promoCat = "all";
+    function setPromoCat(c) {
+      promoCat = c;
+      renderPromotions();
+    }
+
+    function renderPromotions() {
+      const cats = [
+        { v: "all", l: "ทั้งหมด" },
+        { v: "general", l: "โปรพิเศษ" },
+        { v: "pickup", l: "รถกระบะ" },
+        { v: "ppv", l: "MU-X" },
+        { v: "service", l: "ศูนย์บริการ" }
+      ];
+      document.getElementById("promo-filter-bar").innerHTML = cats.map((c) => `
+        <button type="button" onclick="setPromoCat('${c.v}')" class="min-h-[36px] rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-colors ${promoCat === c.v ? "bg-brand-red text-white" : "bg-white border border-line-subtle text-ink-secondary hover:text-ink-primary"}">
+          ${c.l}
+        </button>
+      `).join("");
+
+      const filtered = promoCat === "all" ? DATA.promotions : DATA.promotions.filter((p) => p.category === promoCat);
+      const [hero, ...rest] = filtered;
+      const wrap = document.getElementById("promotions-container");
+      if (!hero) { wrap.innerHTML = ""; return; }
+
+      const heroHtml = `
+        <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-5 relative bg-surface-obsidian min-h-[240px] flex items-center justify-center overflow-hidden">
+            <img src="${hero.image}" alt="${esc(hero.title)}" class="w-full h-full object-cover" />
+            <div class="absolute top-3 left-3 flex flex-wrap gap-2">
+              <span class="inline-flex rounded-full bg-brand-red text-white px-3 py-1 text-xs font-semibold">${esc(hero.categoryLabelTh)}</span>
+              <span class="inline-flex rounded-full bg-white/95 text-ink-primary px-3 py-1 text-xs font-semibold">ถึง ${formatThaiDate(hero.validUntil)}</span>
+            </div>
+          </div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span class="tabular-price font-heading text-2xl sm:text-3xl font-bold text-brand-red">${esc(hero.highlightValue)}</span>
+                <span class="text-sm sm:text-base font-medium text-brand-navy">${esc(hero.highlightLabel)}</span>
+              </div>
+              <h3 class="font-heading text-xl sm:text-2xl font-bold text-ink-primary leading-snug">${esc(hero.title)}</h3>
+              <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">${esc(hero.description)}</p>
+              <ul class="space-y-1 text-xs sm:text-sm text-ink-secondary">
+                ${hero.conditions.map((c) => `<li>• ${esc(c)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="pt-4 border-t border-line-subtle">
+              <button type="button" onclick="${hero.category === "service" ? "openServiceModal()" : `openRegisterModal({ type: 'quote', note: '${esc(hero.title)}' })`}" class="min-h-[44px] px-5 py-2.5 rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold">
+                ${esc(hero.ctaLabel)}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+
+      const restHtml = rest.length ? `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">` + rest.map((p) => `
+        <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden flex flex-col">
+          <div class="relative aspect-[16/10] bg-surface-obsidian overflow-hidden">
+            <img src="${p.image}" alt="${esc(p.title)}" class="w-full h-full object-cover" />
+            <span class="absolute top-2.5 left-2.5 inline-flex rounded-full bg-brand-navy/90 text-white px-2.5 py-1 text-[11px] font-semibold">ถึง ${formatThaiDate(p.validUntil)}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="tabular-price font-heading text-lg font-bold text-brand-red">${esc(p.highlightValue)}</div>
+              <h3 class="font-heading text-base font-bold text-ink-primary leading-snug">${esc(p.title)}</h3>
+              <p class="text-xs sm:text-sm text-ink-secondary line-clamp-2">${esc(p.subtitle)}</p>
+            </div>
+            <button type="button" onclick="${p.category === "service" ? "openServiceModal()" : `openRegisterModal({ type: 'quote', note: '${esc(p.title)}' })`}" class="w-full min-h-[40px] rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold">
+              ${esc(p.ctaLabel)}
+            </button>
+          </div>
+        </article>
+      `).join("") + `</div>` : "";
+
+      wrap.innerHTML = heroHtml + restHtml;
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE INSTALLMENT CALCULATOR
+    // =========================================================================
+    let calcDownMode = "percent";
+    let calcDownPct = 20;
+    let calcTerm = 72;
+    let calcUsingCustomPrice = false;
+
+    function initCalculator() {
+      const mSel = document.getElementById("calc-model");
+      mSel.innerHTML = DATA.models.map((m) => `<option value="${m.slug}">${esc(m.nameTh)}</option>`).join("");
+      onCalcModelChange();
+      renderCalcDownPresets();
+      renderCalcTermButtons();
+      setCalcDownMode("percent");
+    }
+
+    function onCalcModelChange() {
+      calcUsingCustomPrice = false;
+      const slug = document.getElementById("calc-model").value;
+      const m = DATA.models.find((x) => x.slug === slug) || DATA.models[0];
+      const tSel = document.getElementById("calc-trim");
+      tSel.innerHTML = m.trims.map((t) => `<option value="${t.id}">${esc(t.name)} (${formatBaht(t.price)} บ.)</option>`).join("");
+      const cSel = document.getElementById("calc-color");
+      cSel.innerHTML = m.colors.map((c, idx) => `<option value="${idx}">${esc(c.nameTh)}${c.extraPrice ? ` (+${formatBaht(c.extraPrice)} บ.)` : ""}</option>`).join("");
+      onCalcTrimChange();
+    }
+
+    function onCalcTrimChange() {
+      calcUsingCustomPrice = false;
+      updateCalculator();
+    }
+
+    function onCalcCustomPrice() {
+      calcUsingCustomPrice = true;
+      updateCalculator();
+    }
+
+    function setCalcDownMode(mode) {
+      calcDownMode = mode;
+      document.getElementById("calc-mode-pct").className = "rounded-md px-3 py-1.5 font-medium " + (mode === "percent" ? "bg-brand-red text-white" : "text-ink-inverse-muted hover:text-white");
+      document.getElementById("calc-mode-thb").className = "rounded-md px-3 py-1.5 font-medium " + (mode === "thb" ? "bg-brand-red text-white" : "text-ink-inverse-muted hover:text-white");
+      document.getElementById("calc-down-pct-wrap").classList.toggle("hidden", mode !== "percent");
+      document.getElementById("calc-down-thb-wrap").classList.toggle("hidden", mode !== "thb");
+      if (mode === "thb") {
+        const price = getCalcEffectivePrice();
+        document.getElementById("calc-down-thb").value = Math.round(price * calcDownPct / 100);
+      }
+      updateCalculator();
+    }
+
+    function renderCalcDownPresets() {
+      const presets = [10, 15, 20, 25, 30];
+      document.getElementById("calc-down-presets").innerHTML = presets.map((p) => `
+        <button type="button" onclick="calcDownPct=${p}; renderCalcDownPresets(); updateCalculator();"
+          class="tabular-price min-h-[42px] rounded-lg border text-sm font-semibold transition-colors ${calcDownPct === p ? "border-brand-red bg-brand-red text-white" : "border-white/15 bg-surface-obsidian text-ink-inverse hover:border-white/35"}">
+          ${p}%
+        </button>
+      `).join("");
+    }
+
+    function renderCalcTermButtons() {
+      const terms = [48, 60, 72, 84];
+      document.getElementById("calc-term-buttons").innerHTML = terms.map((t) => `
+        <button type="button" onclick="calcTerm=${t}; renderCalcTermButtons(); updateCalculator();"
+          class="tabular-price min-h-[44px] rounded-lg border text-sm font-semibold transition-colors ${calcTerm === t ? "border-brand-red bg-brand-red text-white" : "border-white/15 bg-surface-obsidian text-ink-inverse hover:border-white/35"}">
+          ${t} งวด
+        </button>
+      `).join("");
+    }
+
+    function getCalcEffectivePrice() {
+      if (calcUsingCustomPrice) {
+        return Math.max(0, Number(document.getElementById("calc-custom-price").value) || 0);
+      }
+      const slug = document.getElementById("calc-model").value;
+      const trimId = document.getElementById("calc-trim").value;
+      const colorIdx = Number(document.getElementById("calc-color").value) || 0;
+      const m = DATA.models.find((x) => x.slug === slug) || DATA.models[0];
+      const trim = m.trims.find((t) => t.id === trimId) || m.trims[0];
+      const color = m.colors[colorIdx] || m.colors[0];
+      const total = trim.price + (color?.extraPrice || 0);
+      document.getElementById("calc-custom-price").value = total;
+      return total;
+    }
+
+    function getCalcSummary() {
+      const price = getCalcEffectivePrice();
+      const downThb = calcDownMode === "percent"
+        ? Math.round(price * calcDownPct / 100)
+        : Math.min(price, Math.max(0, Number(document.getElementById("calc-down-thb").value) || 0));
+      const downPct = price > 0 ? Math.round((downThb / price) * 1000) / 10 : 0;
+      const loan = Math.max(0, price - downThb);
+      const rate = Math.max(0, Math.min(20, parseFloat(document.getElementById("calc-rate").value) || 0));
+      const interest = loan * (rate / 100) * (calcTerm / 12);
+      const monthly = calcTerm > 0 ? Math.round((loan + interest) / calcTerm) : 0;
+      return { price, downThb, downPct, loan, rate, interest, monthly };
+    }
+
+    function updateCalculator() {
+      const s = getCalcSummary();
+      document.getElementById("calc-res-monthly").textContent = formatBaht(s.monthly);
+      document.getElementById("calc-res-price").textContent = `${formatBaht(s.price)} บาท`;
+      document.getElementById("calc-res-down-label").textContent = `เงินดาวน์ (${s.downPct}%)`;
+      document.getElementById("calc-res-down").textContent = `${formatBaht(s.downThb)} บาท`;
+      document.getElementById("calc-res-loan").textContent = `${formatBaht(s.loan)} บาท`;
+      document.getElementById("calc-res-term-label").textContent = `ผ่อน ${calcTerm} งวด • ดอกเบี้ย ${s.rate}%/ปี`;
+      document.getElementById("calc-res-interest").textContent = `ดอกเบี้ยรวม ${formatBaht(s.interest)} บ.`;
+    }
+
+    function jumpToCalculator(slug, trimId) {
+      closeModal();
+      document.getElementById("calc-model").value = slug;
+      onCalcModelChange();
+      if (trimId) {
+        document.getElementById("calc-trim").value = trimId;
+        onCalcTrimChange();
+      }
+      document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function sendCalcToRegister() {
+      const slug = document.getElementById("calc-model").value;
+      const m = DATA.models.find((x) => x.slug === slug);
+      const tSel = document.getElementById("calc-trim");
+      const trimText = tSel.options[tSel.selectedIndex]?.text || "";
+      const s = getCalcSummary();
+      const note = `${m ? m.nameTh : ""} ${trimText} | ราคารถ ${formatBaht(s.price)} บ. | ดาวน์ ${formatBaht(s.downThb)} บ. (${s.downPct}%) | ผ่อน ${calcTerm} งวด ดอกเบี้ย ${s.rate}% | ประมาณ ${formatBaht(s.monthly)} บ./ด.`;
+      openRegisterModal({ type: "quote", model: slug, note });
+    }
+
+    // =========================================================================
+    // 6–11. WHY US, TEAM, REVIEWS, USED CARS, NEWS, BRANCHES
+    // =========================================================================
+    function renderWhyUs() {
+      document.getElementById("why-desc").textContent = DATA.company.shortDescriptionTh;
+      document.getElementById("why-values").innerHTML = DATA.company.values.map((v) => `
+        <div class="py-4 space-y-1">
+          <h3 class="font-heading text-base sm:text-lg font-bold text-ink-primary">${esc(v.title)}</h3>
+          <p class="text-sm text-ink-secondary leading-relaxed">${esc(v.description)}</p>
+        </div>
+      `).join("");
+      document.getElementById("why-highlights").innerHTML = DATA.company.highlights.map((h) => `
+        <div class="rounded-2xl border border-line-subtle bg-surface-canvas p-6 sm:p-7 flex flex-col justify-between gap-4">
+          <span class="h-1.5 w-10 rounded-full bg-brand-gold/70"></span>
+          <div class="space-y-1.5">
+            <div class="tabular-price font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-brand-navy">${esc(h.value)}</div>
+            <h3 class="font-heading text-lg font-bold text-ink-primary">${esc(h.label)}</h3>
+            <p class="text-sm text-ink-secondary leading-relaxed">${esc(h.detail)}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderSalesTeam() {
+      document.getElementById("sales-team-grid").innerHTML = DATA.team.map((t) => `
+        <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] bg-brand-navy-surface overflow-hidden">
+            <img src="${t.photo}" alt="${esc(t.nameTh)}" class="w-full h-full object-cover object-top" />
+            <span class="absolute bottom-3 left-3 inline-flex rounded-full bg-brand-navy text-white px-2.5 py-1 text-[11px] font-semibold">${esc(t.branchNameTh)}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h3 class="font-heading text-lg font-bold text-ink-primary">${esc(t.nameTh)} <span class="text-sm font-medium text-ink-secondary">(${esc(t.nicknameTh)})</span></h3>
+              <p class="text-xs font-medium text-brand-navy">${esc(t.roleTh)} • ประสบการณ์ ${t.experienceYears} ปี</p>
+              <p class="text-xs sm:text-sm text-ink-secondary">${esc(t.specialtyTh)}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-line-subtle">
+              <a href="${t.phoneHref}" class="inline-flex items-center justify-center min-h-[38px] rounded-lg border border-line-strong hover:border-brand-navy text-xs font-semibold text-ink-primary">โทร ${esc(t.phone.split(" ")[0])}</a>
+              <a href="${t.lineUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[38px] rounded-lg bg-brand-line hover:bg-brand-line-hover text-xs font-semibold text-white">แชท LINE</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    let reviewIdx = 0;
+    function renderReviews() {
+      const r = DATA.reviews[reviewIdx];
+      document.getElementById("review-featured").innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 animate-fade">
+          <div class="lg:col-span-6 relative bg-surface-obsidian aspect-[16/10] lg:aspect-auto lg:min-h-[340px] overflow-hidden">
+            <img src="${r.photo}" alt="${esc(r.modelPurchased)}" class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 inline-flex rounded-full bg-emerald-600 text-white px-3 py-1 text-xs font-semibold">ส่งมอบจริง</span>
+          </div>
+          <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 bg-white flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex items-center gap-1 text-brand-gold" aria-label="5 ดาว">
+                ${Array(5).fill('<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>').join("")}
+              </div>
+              <blockquote class="text-base sm:text-lg font-medium text-ink-primary leading-relaxed">“${esc(r.quote)}”</blockquote>
+            </div>
+            <div class="pt-5 border-t border-line-subtle space-y-2">
+              <div class="font-heading text-lg font-bold text-ink-primary">${esc(r.customerName)}</div>
+              <div class="text-sm text-ink-secondary">${esc(r.occupation)}</div>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm text-ink-secondary">
+                <span class="font-semibold text-brand-navy">${esc(r.modelPurchased)}</span>
+                <span>${esc(r.branchNameTh)}</span>
+                <span>${formatThaiDate(r.deliveryDate)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("review-tabs").innerHTML = DATA.reviews.map((rev, i) => `
+        <button type="button" onclick="reviewIdx=${i}; renderReviews();" class="text-left rounded-xl border p-4 transition-colors ${i === reviewIdx ? "border-brand-navy bg-brand-navy-surface/60" : "border-line-subtle bg-white hover:border-line-strong"}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-heading text-sm font-bold text-ink-primary truncate">${esc(rev.customerName)}</span>
+            <span class="text-xs text-ink-muted shrink-0">${esc(rev.branchNameTh)}</span>
+          </div>
+          <p class="mt-1 text-xs text-ink-secondary truncate">${esc(rev.modelPurchased)}</p>
+        </button>
+      `).join("");
+    }
+    function reviewNext() { reviewIdx = (reviewIdx + 1) % DATA.reviews.length; renderReviews(); }
+    function reviewPrev() { reviewIdx = (reviewIdx - 1 + DATA.reviews.length) % DATA.reviews.length; renderReviews(); }
+
+    function renderUsedCars() {
+      document.getElementById("used-cars-grid").innerHTML = DATA.usedCars.map((u) => `
+        <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden flex flex-col">
+          <div class="relative studio-backdrop aspect-[16/10] p-4 flex items-center justify-center overflow-hidden">
+            <span class="absolute top-3 left-3 inline-flex rounded-full bg-brand-navy text-white px-2.5 py-1 text-xs font-semibold">ปี ${u.year} • ไมล์ ${formatBaht(u.mileageKm)} กม.</span>
+            <img src="${u.image}" alt="${esc(u.title)}" class="w-full h-full ${u.image.endsWith(".jpg") ? "object-cover rounded-lg" : "object-contain pt-5"}" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h3 class="font-heading text-lg font-bold text-ink-primary">${esc(u.title)}</h3>
+              <p class="text-xs text-ink-secondary">${esc(u.transmission)} • สี${esc(u.colorTh)} • ${esc(u.branchNameTh)}</p>
+            </div>
+            <div class="space-y-3 pt-3 border-t border-line-subtle">
+              <div class="flex items-baseline justify-between">
+                <span class="tabular-price text-xl font-bold text-ink-primary">${formatBaht(u.price)} <span class="text-xs font-medium text-ink-secondary">บาท</span></span>
+                <span class="tabular-price text-xs font-semibold text-brand-red">ผ่อนเริ่ม ${formatBaht(u.monthlyEstimate)} บ./ด.</span>
+              </div>
+              <button type="button" onclick="openRegisterModal({ type: 'quote', note: 'สนใจรถมือสอง: ${esc(u.title)} ราคา ${formatBaht(u.price)} บาท' })" class="w-full min-h-[40px] rounded-lg bg-brand-navy hover:bg-brand-navy-light text-white text-sm font-semibold">
+                สอบถามรถมือสองคันนี้
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    let expandedNewsId = null;
+    function renderNews() {
+      document.getElementById("news-grid").innerHTML = DATA.news.map((n) => {
+        const isOpen = expandedNewsId === n.id;
+        return `
+          <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] bg-surface-muted overflow-hidden">
+              <img src="${n.image}" alt="${esc(n.title)}" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 inline-flex rounded-full bg-brand-navy text-white px-2.5 py-1 text-xs font-semibold">${esc(n.categoryLabelTh)}</span>
+            </div>
+            <div class="p-5 sm:p-6 space-y-3">
+              <div class="text-xs text-ink-muted">${formatThaiDate(n.publishedAt)}</div>
+              <h3 class="font-heading text-lg font-bold text-ink-primary leading-snug">${esc(n.title)}</h3>
+              <p class="text-sm text-ink-secondary leading-relaxed">${esc(n.excerpt)}</p>
+              ${isOpen ? `<div class="pt-3 border-t border-line-subtle space-y-2 text-sm text-ink-secondary leading-relaxed">${n.content.map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
+              <div class="pt-3 border-t border-line-subtle">
+                <button type="button" onclick="expandedNewsId = (expandedNewsId==='${n.id}' ? null : '${n.id}'); renderNews();" class="text-sm font-semibold text-brand-red hover:underline">
+                  ${isOpen ? "ย่อบทความ ▲" : "อ่านเพิ่มเติม ▼"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    let activeBranchId = DATA.branches[0].id;
+    function renderBranches() {
+      const b = DATA.branches.find((x) => x.id === activeBranchId) || DATA.branches[0];
+      const status = getBangkokOpenStatus(b.salesHours);
+
+      document.getElementById("branch-tabs").innerHTML = DATA.branches.map((br) => `
+        <button type="button" onclick="activeBranchId='${br.id}'; renderBranches();"
+          class="min-h-[44px] rounded-xl border px-4 py-2 text-sm font-semibold transition-colors ${br.id === b.id ? "border-brand-navy bg-brand-navy text-white shadow-sm" : "border-line-strong bg-white text-ink-primary hover:border-brand-navy"}">
+          ${esc(br.shortNameTh)}
+        </button>
+      `).join("");
+
+      const mapUrl = `https://maps.google.com/maps?q=${b.coordinates.lat},${b.coordinates.lng}&z=15&output=embed`;
+      document.getElementById("branch-detail-panel").innerHTML = `
+        <div class="lg:col-span-5 rounded-2xl border border-line-subtle bg-surface-canvas p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${status.isOpen ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-surface-muted text-ink-secondary border border-line-subtle"}">
+                <span class="w-2 h-2 rounded-full ${status.isOpen ? "bg-emerald-500" : "bg-ink-muted"}"></span>
+                ${status.labelTh}
+              </span>
+              <span class="text-xs text-ink-secondary">${status.detailTh}</span>
+            </div>
+            <h3 class="font-heading text-xl sm:text-2xl font-bold text-ink-primary">${esc(b.nameTh)}</h3>
+            <dl class="space-y-3 text-sm">
+              <div><dt class="font-semibold text-ink-primary">ที่อยู่</dt><dd class="text-ink-secondary">${esc(b.addressTh)}</dd></div>
+              <div><dt class="font-semibold text-ink-primary">เวลาทำการ</dt><dd class="text-ink-secondary">ฝ่ายขายและศูนย์บริการ: ${esc(b.salesHours.displayTh)}</dd></div>
+              <div><dt class="font-semibold text-ink-primary">โทรศัพท์</dt><dd><a href="${b.phoneHref}" class="tabular-price font-semibold text-brand-navy hover:text-brand-red">${esc(b.phone)}</a></dd></div>
+              <div>
+                <dt class="font-semibold text-ink-primary mb-1.5">บริการประจำสาขา</dt>
+                <dd class="flex flex-wrap gap-1.5">${b.services.map((s) => `<span class="rounded-md border border-line-subtle bg-white px-2.5 py-1 text-xs text-ink-secondary">${esc(s)}</span>`).join("")}</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-4 border-t border-line-subtle">
+            <a href="${b.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[42px] rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold">นำทาง</a>
+            <a href="${b.phoneHref}" class="inline-flex items-center justify-center min-h-[42px] rounded-lg bg-brand-navy hover:bg-brand-navy-light text-white text-sm font-semibold">โทรสาขา</a>
+            <a href="${b.lineUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[42px] rounded-lg bg-brand-line hover:bg-brand-line-hover text-white text-sm font-semibold">LINE</a>
+          </div>
+        </div>
+        <div class="lg:col-span-7 rounded-2xl border border-line-subtle bg-surface-muted overflow-hidden min-h-[340px] lg:min-h-[440px] shadow-card">
+          <iframe title="แผนที่ ${esc(b.nameTh)}" src="${mapUrl}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full min-h-[340px] lg:min-h-[440px] border-0" allowfullscreen></iframe>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MODALS (MODEL DETAIL, COMPARE, REGISTER/QUOTE, SERVICE BOOKING)
+    // =========================================================================
+    function openModal(html, maxWidthClass = "max-w-4xl") {
+      const root = document.getElementById("modal-root");
+      const panel = document.getElementById("modal-panel");
+      panel.className = `relative w-full ${maxWidthClass} rounded-2xl bg-white text-ink-primary shadow-card-hover overflow-hidden my-auto animate-fade`;
+      panel.innerHTML = html;
+      root.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("modal-root").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // --- Modal 1: Model Detail ---
+    let modalModelState = { slug: "", imgIdx: 0, colorIdx: 0 };
+    function openModelModal(slug) {
+      modalModelState = { slug, imgIdx: 0, colorIdx: 0 };
+      renderModelModal();
+    }
+
+    function renderModelModal() {
+      const m = DATA.models.find((x) => x.slug === modalModelState.slug) || DATA.models[0];
+      const color = m.colors[modalModelState.colorIdx] || m.colors[0];
+      const extra = color?.extraPrice || 0;
+      const activeImg = m.gallery[modalModelState.imgIdx] || m.image;
+
+      openModal(`
+        <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-line-subtle bg-surface-canvas">
+          <div>
+            <h3 class="font-heading text-xl font-bold text-ink-primary">${esc(m.nameTh)}</h3>
+            <p class="text-xs text-ink-secondary">${esc(m.name)} • ${esc(m.categoryLabelTh)}</p>
+          </div>
+          <button type="button" onclick="closeModal()" aria-label="ปิด" class="w-9 h-9 rounded-lg border border-line-strong bg-white text-ink-primary hover:bg-surface-muted font-bold">✕</button>
+        </div>
+        <div class="p-6 max-h-[82vh] overflow-y-auto space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 space-y-3">
+              <div class="studio-backdrop rounded-xl border border-line-subtle aspect-[16/10] p-4 flex items-center justify-center overflow-hidden">
+                <img src="${activeImg}" alt="${esc(m.nameTh)}" class="w-full h-full ${activeImg.endsWith(".jpg") ? "object-cover rounded-lg" : "object-contain"}" />
+              </div>
+              <div class="flex gap-2 overflow-x-auto">
+                ${m.gallery.map((g, i) => `
+                  <button type="button" onclick="modalModelState.imgIdx=${i}; renderModelModal();" class="w-20 h-14 rounded-lg border overflow-hidden shrink-0 ${i === modalModelState.imgIdx ? "border-brand-red ring-2 ring-brand-red/20" : "border-line-subtle"}">
+                    <img src="${g}" alt="มุมมอง ${i + 1}" class="w-full h-full object-cover" />
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+            <div class="lg:col-span-6 space-y-4">
+              <p class="text-sm text-ink-secondary leading-relaxed">${esc(m.descriptionTh)}</p>
+              <div class="rounded-xl bg-surface-canvas p-4 space-y-2">
+                <div class="text-xs text-ink-secondary">ราคาเริ่มต้น (รวมสี${esc(color.nameTh)})</div>
+                <div class="tabular-price font-heading text-3xl font-bold text-brand-red">${formatBaht(m.startingPrice + extra)} <span class="text-sm font-medium text-ink-secondary">บาท</span></div>
+                <div class="text-xs text-ink-muted">${extra > 0 ? `*รวมค่าสีพิเศษ +${formatBaht(extra)} บาท` : "สีมาตรฐานไม่มีค่าใช้จ่ายเพิ่ม"}</div>
+              </div>
+              <div class="space-y-2">
+                <div class="text-xs font-semibold text-ink-primary">เลือกสีตัวถัง: <span class="text-brand-navy">${esc(color.nameTh)}</span></div>
+                <div class="flex flex-wrap gap-2">
+                  ${m.colors.map((c, i) => `
+                    <button type="button" onclick="modalModelState.colorIdx=${i}; renderModelModal();" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${i === modalModelState.colorIdx ? "border-brand-red bg-brand-red-tint text-brand-red" : "border-line-subtle bg-white text-ink-secondary"}">
+                      <span class="w-3.5 h-3.5 rounded-full border border-line-strong" style="background:${c.hex}"></span>
+                      ${esc(c.nameTh)}${c.extraPrice ? ` (+${formatBaht(c.extraPrice)})` : ""}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="openRegisterModal({ type: 'quote', model: '${m.slug}' })" class="min-h-[42px] px-4 rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold">ขอใบเสนอราคา</button>
+                <button type="button" onclick="jumpToCalculator('${m.slug}')" class="min-h-[42px] px-4 rounded-lg bg-brand-navy hover:bg-brand-navy-light text-white text-sm font-semibold">คำนวณค่างวด</button>
+                ${m.brochureUrl ? `<a href="${m.brochureUrl}" target="_blank" class="inline-flex items-center min-h-[42px] px-4 rounded-lg border border-line-strong hover:border-brand-navy text-sm font-semibold text-ink-primary">ดาวน์โหลดโบรชัวร์ PDF</a>` : ""}
+              </div>
+            </div>
+          </div>
+
+          <!-- Trims Table -->
+          <div class="space-y-3">
+            <h4 class="font-heading text-lg font-bold text-ink-primary">ตารางรุ่นย่อยและราคา (รวมสีที่เลือก)</h4>
+            <div class="overflow-x-auto rounded-xl border border-line-subtle">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-surface-canvas text-xs text-ink-secondary">
+                  <tr>
+                    <th class="px-4 py-3">รุ่นย่อย</th>
+                    <th class="px-4 py-3">เครื่องยนต์ / เกียร์</th>
+                    <th class="px-4 py-3 text-right">ราคา (บาท)</th>
+                    <th class="px-4 py-3 text-right">ดำเนินการ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-line-subtle">
+                  ${m.trims.map((t) => `
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-ink-primary">${esc(t.name)}</td>
+                      <td class="px-4 py-3 text-xs text-ink-secondary">${esc(t.engine)} • ${esc(t.transmission)}</td>
+                      <td class="px-4 py-3 text-right tabular-price font-bold text-ink-primary">${formatBaht(t.price + extra)}</td>
+                      <td class="px-4 py-3 text-right">
+                        <button type="button" onclick="jumpToCalculator('${m.slug}','${t.id}')" class="text-xs font-semibold text-brand-red hover:underline">คำนวณค่างวด</button>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-ink-muted">*${esc(DATA.company.priceDisclaimerText)}</p>
+          </div>
+        </div>
+      `, "max-w-5xl");
+    }
+
+    // --- Modal 2: 3-Model Compare ---
+    let compareSlugs = ["dmax-hi-lander-4-door", "dmax-vcross-4x4", "isuzu-mu-x"];
+    let compareDiffOnly = false;
+
+    function openCompareModal() {
+      renderCompareModal();
+    }
+
+    function renderCompareModal() {
+      const selected = compareSlugs.map((s) => DATA.models.find((m) => m.slug === s) || DATA.models[0]);
+      const rows = [
+        { label: "ราคาเริ่มต้น", vals: selected.map((m) => `${formatBaht(m.startingPrice)} บาท`), numeric: true },
+        { label: "ผ่อนเริ่มต้น", vals: selected.map((m) => `${formatBaht(m.monthlyEstimate)} บ./ด.`), numeric: true },
+        { label: "ประเภทรถ", vals: selected.map((m) => m.categoryLabelTh) },
+        { label: "เครื่องยนต์", vals: selected.map((m) => m.specs.engine) },
+        { label: "กำลังสูงสุด", vals: selected.map((m) => m.specs.maxPower) },
+        { label: "แรงบิดสูงสุด", vals: selected.map((m) => m.specs.maxTorque) },
+        { label: "ระบบเกียร์", vals: selected.map((m) => m.specs.transmission) },
+        { label: "ระบบขับเคลื่อน", vals: selected.map((m) => m.specs.drivetrain) },
+        { label: "การรับประกัน", vals: selected.map((m) => m.specs.warranty) }
+      ].filter((r) => !compareDiffOnly || new Set(r.vals).size > 1);
+
+      openModal(`
+        <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-line-subtle bg-surface-canvas">
+          <div>
+            <h3 class="font-heading text-xl font-bold text-ink-primary">เปรียบเทียบรุ่นรถอีซูซุ (สูงสุด 3 รุ่น)</h3>
+            <p class="text-xs text-ink-secondary">เลือกรุ่นที่ต้องการเทียบสเปกและราคาเริ่มต้นแบบเคียงข้างกัน</p>
+          </div>
+          <button type="button" onclick="closeModal()" aria-label="ปิด" class="w-9 h-9 rounded-lg border border-line-strong bg-white text-ink-primary font-bold">✕</button>
+        </div>
+        <div class="p-6 max-h-[82vh] overflow-y-auto space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-ink-primary cursor-pointer">
+              <input type="checkbox" ${compareDiffOnly ? "checked" : ""} onchange="compareDiffOnly=this.checked; renderCompareModal();" class="w-4 h-4 accent-brand-red" />
+              แสดงเฉพาะจุดที่ต่างกัน
+            </label>
+            <span class="text-xs text-ink-muted">*${esc(DATA.company.priceDisclaimerText)}</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-line-subtle">
+            <table class="w-full text-sm text-left min-w-[640px]">
+              <thead class="bg-surface-canvas">
+                <tr>
+                  <th class="p-4 w-36 text-xs text-ink-secondary align-top">รุ่นรถ</th>
+                  ${selected.map((m, idx) => `
+                    <th class="p-4 align-top space-y-2">
+                      <select onchange="compareSlugs[${idx}]=this.value; renderCompareModal();" class="w-full rounded-lg border border-line-strong bg-white px-2.5 py-1.5 text-xs font-semibold text-ink-primary">
+                        ${DATA.models.map((opt) => `<option value="${opt.slug}" ${opt.slug === m.slug ? "selected" : ""}>${esc(opt.nameTh)}</option>`).join("")}
+                      </select>
+                      <div class="studio-backdrop rounded-lg h-24 p-2 flex items-center justify-center">
+                        <img src="${m.image}" alt="${esc(m.nameTh)}" class="max-h-full object-contain" />
+                      </div>
+                    </th>
+                  `).join("")}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line-subtle">
+                ${rows.map((r) => `
+                  <tr>
+                    <td class="p-3.5 font-semibold text-ink-secondary bg-surface-canvas/50">${r.label}</td>
+                    ${r.vals.map((v) => `<td class="p-3.5 ${r.numeric ? "tabular-price font-bold text-ink-primary" : "text-ink-primary"}">${esc(v)}</td>`).join("")}
+                  </tr>
+                `).join("")}
+                <tr>
+                  <td class="p-3.5 bg-surface-canvas/50"></td>
+                  ${selected.map((m) => `
+                    <td class="p-3.5">
+                      <div class="flex flex-col gap-1.5">
+                        <button type="button" onclick="jumpToCalculator('${m.slug}')" class="min-h-[36px] rounded-lg bg-brand-navy text-white text-xs font-semibold">คำนวณค่างวด</button>
+                        <button type="button" onclick="openRegisterModal({ type: 'quote', model: '${m.slug}' })" class="min-h-[36px] rounded-lg bg-brand-red text-white text-xs font-semibold">ขอใบเสนอราคา</button>
+                      </div>
+                    </td>
+                  `).join("")}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `, "max-w-5xl");
+    }
+
+    // --- Modal 3: Register / Quote / Test Drive ---
+    function openRegisterModal(opts = {}) {
+      const type = opts.type || "quote";
+      const model = opts.model || DATA.models[0].slug;
+      const note = opts.note || "";
+
+      openModal(`
+        <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-line-subtle bg-surface-canvas">
+          <div>
+            <h3 class="font-heading text-xl font-bold text-ink-primary">ขอใบเสนอราคา / จองทดลองขับ</h3>
+            <p class="text-xs text-ink-secondary">ทีมที่ปรึกษาการขาย อีซูซุ ตั้งเซียฮวด จะติดต่อกลับโดยเร็วที่สุด</p>
+          </div>
+          <button type="button" onclick="closeModal()" aria-label="ปิด" class="w-9 h-9 rounded-lg border border-line-strong bg-white text-ink-primary font-bold">✕</button>
+        </div>
+        <form id="lead-form" onsubmit="submitLeadForm(event)" class="p-6 max-h-[82vh] overflow-y-auto space-y-4">
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer flex items-center justify-center gap-2 min-h-[44px] rounded-lg border border-line-strong has-[:checked]:border-brand-red has-[:checked]:bg-brand-red-tint has-[:checked]:text-brand-red text-sm font-semibold">
+              <input type="radio" name="type" value="quote" ${type === "quote" ? "checked" : ""} class="sr-only" /> ขอใบเสนอราคา
+            </label>
+            <label class="cursor-pointer flex items-center justify-center gap-2 min-h-[44px] rounded-lg border border-line-strong has-[:checked]:border-brand-red has-[:checked]:bg-brand-red-tint has-[:checked]:text-brand-red text-sm font-semibold">
+              <input type="radio" name="type" value="test-drive" ${type === "test-drive" ? "checked" : ""} class="sr-only" /> จองทดลองขับ
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-ink-primary">ชื่อ-นามสกุล *</label>
+              <input name="fullName" required placeholder="เช่น คุณสมชาย ใจดี" class="w-full min-h-[44px] rounded-lg border border-line-strong px-3.5 text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-ink-primary">เบอร์โทรศัพท์ *</label>
+              <input name="phone" required pattern="^0[0-9\\-\\s]{8,11}$" placeholder="เช่น 081-234-5678" class="tabular-price w-full min-h-[44px] rounded-lg border border-line-strong px-3.5 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-ink-primary">รุ่นรถที่สนใจ *</label>
+              <select name="model" class="w-full min-h-[44px] rounded-lg border border-line-strong px-3.5 text-sm bg-white">
+                ${DATA.models.map((m) => `<option value="${esc(m.nameTh)}" ${m.slug === model ? "selected" : ""}>${esc(m.nameTh)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-ink-primary">สาขาที่สะดวก *</label>
+              <select name="branch" class="w-full min-h-[44px] rounded-lg border border-line-strong px-3.5 text-sm bg-white">
+                ${DATA.branches.map((b) => `<option value="${esc(b.shortNameTh)}">${esc(b.shortNameTh)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-ink-primary">หมายเหตุเพิ่มเติม (เช่น เงินดาวน์ที่ต้องการ / วันสะดวก)</label>
+            <textarea name="note" rows="3" class="w-full rounded-lg border border-line-strong p-3 text-sm">${esc(note)}</textarea>
+          </div>
+
+          <label class="flex items-start gap-2.5 text-xs text-ink-secondary cursor-pointer">
+            <input type="checkbox" name="pdpa" required class="mt-0.5 w-4 h-4 accent-brand-red shrink-0" />
+            <span>ข้าพเจ้ายินยอมให้ บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด เก็บรวบรวมและใช้ข้อมูลส่วนบุคคลเพื่อติดต่อกลับให้ข้อมูลผลิตภัณฑ์และข้อเสนอพิเศษตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)</span>
+          </label>
+
+          <button type="submit" class="w-full min-h-[48px] rounded-lg bg-brand-red hover:bg-brand-red-hover text-white font-semibold text-base shadow-sm">
+            ยืนยันส่งข้อมูล
+          </button>
+        </form>
+      `, "max-w-xl");
+    }
+
+    function submitLeadForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const isTest = fd.get("type") === "test-drive";
+      const ref = (isTest ? "TD" : "QT") + "-" + Date.now().toString().slice(-6);
+      const consentAt = new Date().toISOString();
+      openModal(`
+        <div class="p-8 text-center space-y-4">
+          <div class="mx-auto w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-2xl">✓</div>
+          <h3 class="font-heading text-2xl font-bold text-ink-primary">ได้รับข้อมูลของคุณเรียบร้อยแล้ว</h3>
+          <p class="text-sm text-ink-secondary">
+            หมายเลขอ้างอิง: <strong class="tabular-price text-brand-navy">${ref}</strong><br/>
+            สาขาที่เลือก: ${esc(fd.get("branch"))} • รุ่นรถ: ${esc(fd.get("model"))}<br/>
+            <span class="text-xs text-ink-muted">บันทึกความยินยอม PDPA เมื่อ ${consentAt}</span>
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <a href="https://line.me/R/ti/p/@isuzutsh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] px-5 rounded-lg bg-brand-line text-white text-sm font-semibold">ติดต่อด่วนทาง LINE @ISUZUTSH</a>
+            <button type="button" onclick="closeModal()" class="min-h-[44px] px-5 rounded-lg border border-line-strong text-sm font-semibold">ปิดหน้าต่าง</button>
+          </div>
+        </div>
+      `, "max-w-lg");
+    }
+
+    // --- Modal 4: Service Booking ---
+    function openServiceModal() {
+      openModal(`
+        <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-line-subtle bg-surface-canvas">
+          <div>
+            <h3 class="font-heading text-xl font-bold text-ink-primary">นัดหมายเข้าศูนย์บริการ</h3>
+            <p class="text-xs text-ink-secondary">จองคิวล่วงหน้าเพื่อลดเวลารอคอยที่ศูนย์บริการ อีซูซุ ตั้งเซียฮวด</p>
+          </div>
+          <button type="button" onclick="closeModal()" aria-label="ปิด" class="w-9 h-9 rounded-lg border border-line-strong bg-white text-ink-primary font-bold">✕</button>
+        </div>
+        <form onsubmit="submitServiceForm(event)" class="p-6 max-h-[82vh] overflow-y-auto space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-ink-primary">ชื่อ-นามสกุล *</label>
+              <input name="fullName" required placeholder="เช่น คุณสมหญิง รักดี" class="w-full min-h-[44px] rounded-lg border border-line-strong px-3.5 text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-ink-primary">เบอร์โทรศัพท์ *</label>
+              <input name="phone" required pattern="^0[0-9\\-\\s]{8,11}$" placeholder="เช่น 089-123-4567" class="tabular-price w-full min-h-[44px] rounded-lg border border-line-strong px-3.5 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-ink-primary">เลือกสาขาศูนย์บริการ *</label>
+              <select name="branch" class="w-full min-h-[44px] rounded-lg border border-line-strong px-3.5 text-sm bg-white">
+                ${DATA.branches.map((b) => `<option value="${esc(b.shortNameTh)}">${esc(b.shortNameTh)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-ink-primary">ประเภทบริการ *</label>
+              <select name="serviceType" class="w-full min-h-[44px] rounded-lg border border-line-strong px-3.5 text-sm bg-white">
+                <option>เช็กระยะตามกำหนด</option>
+                <option>ซ่อมบำรุงทั่วไป</option>
+                <option>เคลมสีและตัวถัง</option>
+                <option>ตรวจเช็กก่อนเดินทางไกล</option>
+                <option>อื่นๆ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-ink-primary">ทะเบียนรถ *</label>
+              <input name="plate" required placeholder="เช่น กข 1234 นครปฐม" class="w-full min-h-[44px] rounded-lg border border-line-strong px-3.5 text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-ink-primary">เลขไมล์ (กม.)</label>
+              <input name="mileage" type="number" min="0" placeholder="เช่น 30000" class="tabular-price w-full min-h-[44px] rounded-lg border border-line-strong px-3.5 text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-ink-primary">วันที่สะดวก *</label>
+              <input name="date" type="date" required class="w-full min-h-[44px] rounded-lg border border-line-strong px-3.5 text-sm" />
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2.5 text-xs text-ink-secondary cursor-pointer">
+            <input type="checkbox" name="pdpa" required class="mt-0.5 w-4 h-4 accent-brand-red shrink-0" />
+            <span>ยินยอมให้ บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด ติดต่อกลับเพื่อยืนยันนัดหมายเข้าศูนย์บริการตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)</span>
+          </label>
+
+          <button type="submit" class="w-full min-h-[48px] rounded-lg bg-brand-red hover:bg-brand-red-hover text-white font-semibold text-base shadow-sm">
+            ยืนยันนัดหมายเข้าศูนย์บริการ
+          </button>
+        </form>
+      `, "max-w-xl");
+    }
+
+    function submitServiceForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const ref = "SV-" + Date.now().toString().slice(-6);
+      const consentAt = new Date().toISOString();
+      openModal(`
+        <div class="p-8 text-center space-y-4">
+          <div class="mx-auto w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-2xl">✓</div>
+          <h3 class="font-heading text-2xl font-bold text-ink-primary">บันทึกคำขอนัดหมายเข้าศูนย์แล้ว</h3>
+          <p class="text-sm text-ink-secondary">
+            หมายเลขอ้างอิง: <strong class="tabular-price text-brand-navy">${ref}</strong><br/>
+            สาขา: ${esc(fd.get("branch"))} • บริการ: ${esc(fd.get("serviceType"))}<br/>
+            ทะเบียนรถ: ${esc(fd.get("plate"))} • วันที่: ${esc(fd.get("date"))}<br/>
+            <span class="text-xs text-ink-muted">บันทึกความยินยอม PDPA เมื่อ ${consentAt}</span>
+          </p>
+          <button type="button" onclick="closeModal()" class="min-h-[44px] px-6 rounded-lg bg-brand-navy text-white text-sm font-semibold">ปิดหน้าต่าง</button>
+        </div>
+      `, "max-w-lg");
+    }
+
+    // =========================================================================
+    // TOPBAR LIVE STATUS & PDPA COOKIE BANNER
+    // =========================================================================
+    function updateTopbarStatus() {
+      const hq = DATA.branches[0];
+      const st = getBangkokOpenStatus(hq.salesHours);
+      document.getElementById("topbar-status").innerHTML = `
+        <span class="w-2 h-2 rounded-full ${st.isOpen ? "bg-emerald-400" : "bg-amber-400"} shrink-0"></span>
+        <span>${st.labelTh} (${st.detailTh})</span>
+      `;
+    }
+
+    function initCookieBanner() {
+      try {
+        if (!localStorage.getItem("tsh_cookie_consent")) {
+          document.getElementById("cookie-banner").classList.remove("hidden");
+        }
+      } catch (_) {
+        document.getElementById("cookie-banner").classList.remove("hidden");
+      }
+    }
+
+    function saveCookieConsent(choice) {
+      try {
+        localStorage.setItem("tsh_cookie_consent", JSON.stringify({ choice, timestamp: new Date().toISOString() }));
+      } catch (_) {}
+      document.getElementById("cookie-banner").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // BOOTSTRAP ALL SECTIONS
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      updateTopbarStatus();
+      setInterval(updateTopbarStatus, 60000);
+      initCookieBanner();
+
+      renderHero();
+      startHeroAutoplay();
+      const heroEl = document.getElementById("hero");
+      heroEl.addEventListener("mouseenter", stopHeroAutoplay);
+      heroEl.addEventListener("mouseleave", startHeroAutoplay);
+
+      onQfTypeChange();
+      setPopularTab("dmax");
+      renderPromotions();
+      initCalculator();
+      renderWhyUs();
+      renderSalesTeam();
+      renderReviews();
+      renderUsedCars();
+      renderNews();
+      renderBranches();
+    });
+  </script>
+</body>
+</html>
