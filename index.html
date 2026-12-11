@@ -204,7 +204,6 @@
         <a href="#promotions" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">โปรโมชัน</a>
         <a href="#calculator" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">คำนวณค่างวด</a>
         <a href="#after-sales" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">ศูนย์บริการ</a>
-        <a href="#used-cars" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">รถมือสอง</a>
         <a href="#branches" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">สาขาของเรา</a>
       </nav>
 
@@ -226,7 +225,6 @@
       <a href="#promotions" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">โปรโมชันประจำเดือน</a>
       <a href="#calculator" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">คำนวณค่างวด</a>
       <a href="#after-sales" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">บริการหลังการขาย</a>
-      <a href="#used-cars" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">รถมือสองคัดสภาพ</a>
       <a href="#branches" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">แผนที่และ 5 สาขา</a>
       <div class="pt-2 border-t border-line-subtle grid grid-cols-2 gap-2">
         <button type="button" onclick="toggleMobileDrawer(false); openRegisterModal({ type: 'quote' });" class="min-h-[44px] rounded-lg bg-brand-red text-white text-sm font-semibold">ขอใบเสนอราคา</button>
@@ -620,22 +618,6 @@
             </ul>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- BONUS SECTION: CERTIFIED USED CARS -->
-    <section id="used-cars" aria-label="รถมือสองคัดสภาพ" class="bg-white py-16 lg:py-20 border-b border-line-subtle">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="space-y-2 max-w-2xl">
-          <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
-            รถมือสองคัดสภาพโดยโชว์รูม
-          </h2>
-          <p class="text-sm sm:text-base text-ink-secondary">
-            ผ่านการตรวจเช็ก 150 จุด ประวัติศูนย์ชัดเจน พร้อมรับประกันเครื่องยนต์และเกียร์ 1 ปี
-          </p>
-        </div>
-        <div id="used-cars-grid" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-        <p class="mt-5 text-xs text-ink-muted">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
       </div>
     </section>
 
@@ -1160,11 +1142,6 @@
         { id: "news-01", title: "เตรียมเอกสารจัดไฟแนนซ์ออกรถอีซูซุอย่างไรให้อนุมัติไวใน 1–3 วัน", excerpt: "สรุปรายการเอกสารสำคัญสำหรับพนักงานประจำ เจ้าของกิจการ และเกษตรกร เพื่อลดขั้นตอนและรับรถได้ทันใจ", categoryLabelTh: "สาระน่ารู้คนออกรถ", publishedAt: "2026-02-20", image: "./public/assets/hero/tsh-cover.png", content: ["การเตรียมเอกสารให้ครบถ้วนตั้งแต่วันยื่นคำขอสินเชื่อคือหัวใจสำคัญที่ช่วยให้สถาบันการเงินพิจารณาอนุมัติได้รวดเร็วขึ้น โดยไม่เสียเวลาขอเอกสารเพิ่มเติมหลายรอบ", "สำหรับพนักงานประจำ ควรเตรียมบัตรประชาชน ทะเบียนบ้าน สลิปเงินเดือนย้อนหลัง 3–6 เดือน หรือหนังสือรับรองเงินเดือน และรายการเดินบัญชีย้อนหลัง 6 เดือน", "สำหรับเจ้าของกิจการและเกษตรกร สามารถใช้ทะเบียนการค้า ใบเสร็จรับซื้อ-ขาย สมุดทะเบียนเกษตรกร หรือหลักฐานรายรับประกอบการเดินบัญชี โดยทีมที่ปรึกษาการขายของ อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา พร้อมช่วยตรวจเช็กเอกสารล่วงหน้าก่อนยื่นจริงทุกเคส"] },
         { id: "news-02", title: "เช็กระยะรถกระบะดีเซลทุก 10,000 กม. ตรวจอะไรบ้างและช่วยประหยัดอย่างไร", excerpt: "การดูแลตามระยะด้วยอะไหล่แท้ช่วยยืดอายุเครื่องยนต์ ประหยัดน้ำมัน และลดความเสี่ยงค่าซ่อมใหญ่ในระยะยาว", categoryLabelTh: "ดูแลรักษารถ", publishedAt: "2026-02-05", image: "./public/assets/hero/isuzu-full-lineup-banner.jpg", content: ["เครื่องยนต์ดีเซลอีซูซุขึ้นชื่อเรื่องความทนทานและประหยัดน้ำมัน แต่การเปลี่ยนถ่ายน้ำมันเครื่อง ไส้กรองน้ำมันเครื่อง และตรวจเช็กระบบเบรกตามระยะทุก 10,000 กิโลเมตร หรือ 6 เดือน จะช่วยให้สมรรถนะคงที่เหมือนรถใหม่", "ที่ศูนย์บริการ อีซูซุ ตั้งเซียฮวด ลูกค้าสามารถนัดหมายล่วงหน้าเพื่อลดเวลารอคอย พร้อมรับใบประเมินค่าใช้จ่ายอย่างโปร่งใสก่อนเริ่มงานซ่อมทุกครั้ง"] },
         { id: "news-03", title: "กิจกรรมทดลองขับ ณ โชว์รูม อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา นครปฐม–ราชบุรี", excerpt: "เชิญสัมผัสรถยนต์อีซูซุทุกรุ่นทั้ง D-MAX 2.2 Biturbo และ THE NEW MU-X พร้อมรับคำปรึกษาค่างวดแบบส่วนตัว", categoryLabelTh: "กิจกรรมโชว์รูม", publishedAt: "2026-01-18", image: "./public/assets/hero/dmax-vcross-banner.jpg", content: ["อีซูซุ ตั้งเซียฮวด เปิดบ้านต้อนรับลูกค้าทุกท่านร่วมกิจกรรมทดลองขับรถยนต์อีซูซุรุ่นยอดนิยม ทั้งกระบะ Hi-Lander, V-Cross 4x4 และรถอเนกประสงค์ 7 ที่นั่ง MU-X", "ผู้ร่วมงานสามารถทดลองขับบนเส้นทางจริง พร้อมรับการประเมินค่างวดและตรวจสอบสิทธิ์โปรโมชันประจำเดือนได้ทันทีที่โชว์รูมทั้ง 5 สาขา"] }
-      ],
-      usedCars: [
-        { id: "used-01", title: "ISUZU D-MAX Hi-Lander 4 ประตู 1.9 Z AT ปี 2023", year: 2023, mileageKm: 28500, transmission: "เกียร์อัตโนมัติ", colorTh: "ขาวมุกโดโลไมท์", price: 699000, monthlyEstimate: 10800, branchNameTh: "สาขาสระกะเทียม (สนง.ใหญ่)", image: "./public/assets/models/dmax-hilander-4d-white-front.png" },
-        { id: "used-02", title: "ISUZU MU-X Elegant 1.9 AT ปี 2022", year: 2022, mileageKm: 41200, transmission: "เกียร์อัตโนมัติ", colorTh: "เงินเมทัลลิก", price: 989000, monthlyEstimate: 15200, branchNameTh: "สาขาสระกะเทียม (สนง.ใหญ่)", image: "./public/assets/hero/mux-uncharted-banner.jpg" },
-        { id: "used-03", title: "ISUZU D-MAX Spacecab 1.9 S MT ปี 2023", year: 2023, mileageKm: 34000, transmission: "เกียร์ธรรมดา", colorTh: "ขาวไซบีเรียน", price: 479000, monthlyEstimate: 7600, branchNameTh: "สาขาราชบุรี", image: "./public/assets/models/dmax-spacecab-white-front.png" }
       ]
     };
 
@@ -1771,7 +1748,7 @@
     }
 
     // =========================================================================
-    // 6–11. WHY US, TEAM, REVIEWS, USED CARS, NEWS, BRANCHES
+    // 6–11. WHY US, TEAM, REVIEWS, NEWS, BRANCHES
     // =========================================================================
     function renderWhyUs() {
       document.getElementById("why-desc").textContent = DATA.company.shortDescriptionTh;
@@ -1855,32 +1832,6 @@
     }
     function reviewNext() { reviewIdx = (reviewIdx + 1) % DATA.reviews.length; renderReviews(); }
     function reviewPrev() { reviewIdx = (reviewIdx - 1 + DATA.reviews.length) % DATA.reviews.length; renderReviews(); }
-
-    function renderUsedCars() {
-      document.getElementById("used-cars-grid").innerHTML = DATA.usedCars.map((u) => `
-        <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden flex flex-col">
-          <div class="relative studio-backdrop aspect-[16/10] p-4 flex items-center justify-center overflow-hidden">
-            <span class="absolute top-3 left-3 inline-flex rounded-full bg-brand-navy text-white px-2.5 py-1 text-xs font-semibold">ปี ${u.year} • ไมล์ ${formatBaht(u.mileageKm)} กม.</span>
-            <img src="${u.image}" alt="${esc(u.title)}" class="w-full h-full ${u.image.endsWith(".jpg") ? "object-cover rounded-lg" : "object-contain pt-5"}" />
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-            <div class="space-y-1.5">
-              <h3 class="font-heading text-lg font-bold text-ink-primary">${esc(u.title)}</h3>
-              <p class="text-xs text-ink-secondary">${esc(u.transmission)} • สี${esc(u.colorTh)} • ${esc(u.branchNameTh)}</p>
-            </div>
-            <div class="space-y-3 pt-3 border-t border-line-subtle">
-              <div class="flex items-baseline justify-between">
-                <span class="tabular-price text-xl font-bold text-ink-primary">${formatBaht(u.price)} <span class="text-xs font-medium text-ink-secondary">บาท</span></span>
-                <span class="tabular-price text-xs font-semibold text-brand-red">ผ่อนเริ่ม ${formatBaht(u.monthlyEstimate)} บ./ด.</span>
-              </div>
-              <button type="button" onclick="openRegisterModal({ type: 'quote', note: 'สนใจรถมือสอง: ${esc(u.title)} ราคา ${formatBaht(u.price)} บาท' })" class="w-full min-h-[40px] rounded-lg bg-brand-navy hover:bg-brand-navy-light text-white text-sm font-semibold">
-                สอบถามรถมือสองคันนี้
-              </button>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
 
     let expandedNewsId = null;
     function renderNews() {
@@ -2378,7 +2329,6 @@
       renderWhyUs();
       renderSalesTeam();
       renderReviews();
-      renderUsedCars();
       renderNews();
       renderBranches();
     });
