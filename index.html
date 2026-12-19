@@ -1035,8 +1035,18 @@
           image: "./public/assets/hero/mux-uncharted-banner.jpg",
           gallery: [
             "./public/assets/hero/mux-uncharted-banner.jpg",
+            "./public/assets/models/mux-active-white.jpg",
+            "./public/assets/models/mux-elegant-black.jpg",
+            "./public/assets/models/mux-ultimate-white.jpg",
+            "./public/assets/models/mux-rs-biturbo-blue.jpg",
             "./public/assets/models/mux-rs-4wd-interior-01.jpg",
             "./public/assets/models/mux-ultimate-4wd-interior-01.jpg"
+          ],
+          collection: [
+            { title: "THE NEW MU-X ACTIVE", subtitle: "รุ่นเริ่มต้นคุ้มค่า", image: "./public/assets/models/mux-active-white.jpg", galleryIdx: 1 },
+            { title: "THE NEW MU-X ELEGANT", subtitle: "หรูหราลงตัวสำหรับครอบครัว", image: "./public/assets/models/mux-elegant-black.jpg", galleryIdx: 2 },
+            { title: "THE NEW MU-X ULTIMATE", subtitle: "ฟังก์ชันและเทคโนโลยีครบครัน", image: "./public/assets/models/mux-ultimate-white.jpg", galleryIdx: 3 },
+            { title: "THE NEW MU-X 2.2 BITURBO", subtitle: "ดีไซน์สปอร์ตพรีเมียม RS", image: "./public/assets/models/mux-rs-biturbo-blue.jpg", galleryIdx: 4 }
           ],
           brochureUrl: "",
           specs: { engine: "ดีเซล 2.2 Ddi MAXFORCE / 3.0", maxPower: "163 – 190 แรงม้า", maxTorque: "400 – 450 นิวตัน-เมตร", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อ / 4WD", warranty: "รับประกัน 3 ปี หรือ 100,000 กม." },
@@ -1532,6 +1542,29 @@
               </button>
             </div>
           </div>
+          ${mux.collection ? `
+            <div class="mt-8">
+              <div class="flex items-end justify-between gap-4 mb-4">
+                <div>
+                  <h3 class="font-heading text-xl font-bold text-ink-primary">คอลเลกชัน THE NEW MU-X</h3>
+                  <p class="text-sm text-ink-secondary">ชมภาพแต่ละรุ่นย่อย คลิกเพื่อดูรายละเอียดและแกลเลอรี</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                ${mux.collection.map((item) => `
+                  <article onclick="openModelModal('${mux.slug}', ${item.galleryIdx})" class="group cursor-pointer rounded-2xl border border-line-subtle bg-white shadow-card hover:shadow-card-hover transition-all overflow-hidden flex flex-col">
+                    <div class="relative aspect-[4/3] bg-surface-canvas overflow-hidden">
+                      <img src="${item.image}" alt="${esc(item.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" />
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-1">
+                      <h4 class="font-heading text-base font-bold text-ink-primary group-hover:text-brand-red transition-colors">${esc(item.title)}</h4>
+                      <p class="text-xs text-ink-secondary">${esc(item.subtitle)}</p>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
         `;
       }
     }
@@ -1928,8 +1961,8 @@
 
     // --- Modal 1: Model Detail ---
     let modalModelState = { slug: "", imgIdx: 0, colorIdx: 0 };
-    function openModelModal(slug) {
-      modalModelState = { slug, imgIdx: 0, colorIdx: 0 };
+    function openModelModal(slug, imgIdx = 0) {
+      modalModelState = { slug, imgIdx, colorIdx: 0 };
       renderModelModal();
     }
 
