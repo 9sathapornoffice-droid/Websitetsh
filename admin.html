@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบจัดการหลังบ้าน (CMS) | อีซูซุ ตั้งเซียฮวด (ISUZU TSH)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kanit:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: "#E11D24",
+              "red-hover": "#C4161D",
+              navy: "#0F2440",
+              "navy-light": "#1B365D",
+              gold: "#C69B4B",
+              line: "#06C755",
+            },
+            surface: {
+              canvas: "#F5F6F8",
+              obsidian: "#111318",
+            },
+          },
+          fontFamily: {
+            heading: ["'Kanit'", "'Noto Sans Thai'", "sans-serif"],
+            body: ["'Noto Sans Thai'", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Noto Sans Thai', system-ui, sans-serif; background: #F5F6F8; color: #111318; }
+    .input { width: 100%; border: 1px solid #D1D5DB; border-radius: 0.5rem; padding: 0.5rem 0.75rem; font-size: 0.875rem; background: #fff; outline: none; transition: border-color 0.15s; }
+    .input:focus { border-color: #0F2440; box-shadow: 0 0 0 2px rgba(15,36,64,0.12); }
+    .label { display: block; font-size: 0.75rem; font-weight: 600; color: #374151; margin-bottom: 0.25rem; }
+    .card { background: #fff; border: 1px solid #E5E7EB; border-radius: 0.875rem; padding: 1.25rem; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600; padding: 0.5rem 1rem; transition: all 0.15s; cursor: pointer; }
+    .btn-primary { background: #E11D24; color: #fff; }
+    .btn-primary:hover { background: #C4161D; }
+    .btn-navy { background: #0F2440; color: #fff; }
+    .btn-navy:hover { background: #1B365D; }
+    .btn-outline { background: #fff; color: #1F2937; border: 1px solid #D1D5DB; }
+    .btn-outline:hover { background: #F9FAFB; border-color: #9CA3AF; }
+    .btn-danger { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+    .btn-danger:hover { background: #FEE2E2; }
+    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.75rem; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-surface-obsidian via-brand-navy to-surface-obsidian">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-red text-white font-heading font-bold text-xl shadow">TSH</div>
+        <h1 class="font-heading text-2xl font-bold text-gray-900">ระบบจัดการหลังบ้าน</h1>
+        <p class="text-sm text-gray-500">อีซูซุ ตั้งเซียฮวด (ISUZU TSH) CMS</p>
+      </div>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="label">รหัสผ่านผู้ดูแลระบบ</label>
+          <input id="login-password" type="password" class="input" placeholder="กรอกรหัสผ่าน" required autofocus />
+        </div>
+        <div id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
+        <button type="submit" class="btn btn-primary w-full py-2.5 text-base">เข้าสู่ระบบ</button>
+      </form>
+      <div class="text-center pt-2 border-t border-gray-100">
+        <a href="/" target="_blank" class="text-xs text-gray-500 hover:text-brand-red">← กลับไปหน้าเว็บไซต์หลัก</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="app-view" class="hidden min-h-screen flex flex-col">
+    <!-- TOPBAR -->
+    <header class="sticky top-0 z-30 bg-white border-b border-gray-200 px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleSidebar()" class="lg:hidden btn btn-outline btn-sm">☰</button>
+        <div class="w-9 h-9 rounded-lg bg-brand-red text-white font-heading font-bold flex items-center justify-center text-sm">TSH</div>
+        <div>
+          <div class="font-heading font-bold text-base leading-tight">ISUZU TSH Admin CMS</div>
+          <div class="text-[11px] text-gray-500">จัดการเนื้อหาเว็บไซต์ทั้งหมดแบบเรียลไทม์</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="dirty-badge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">มีการแก้ไขที่ยังไม่บันทึก</span>
+        <button type="button" id="save-all-btn" onclick="saveSiteData()" class="btn btn-primary">
+          บันทึกทั้งหมด
+        </button>
+        <a href="/" target="_blank" class="btn btn-outline hidden sm:inline-flex">ดูหน้าเว็บ ↗</a>
+        <button type="button" onclick="logout()" class="btn btn-outline text-gray-600">ออก</button>
+      </div>
+    </header>
+
+    <div class="flex-1 flex relative">
+      <!-- SIDEBAR -->
+      <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 top-16 z-20 w-64 bg-surface-obsidian text-gray-200 p-3 space-y-1 transform -translate-x-full lg:translate-x-0 transition-transform overflow-y-auto">
+        <nav id="sidebar-nav" class="space-y-1"></nav>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto overflow-x-hidden">
+        <div id="main-content"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ASSET PICKER MODAL -->
+  <div id="asset-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-heading font-bold text-lg">เลือกรูปภาพที่มีอยู่ในระบบ</h3>
+          <p class="text-xs text-gray-500">คลิกรูปที่ต้องการเพื่อนำไปใช้งานทันที</p>
+        </div>
+        <button type="button" onclick="closeAssetPicker()" class="btn btn-outline btn-sm">✕ ปิด</button>
+      </div>
+      <div id="asset-grid" class="p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-xl text-sm font-semibold text-white"></div>
+
+  <script>
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let siteData = null;
+    let leads = [];
+    let activeTab = "dashboard";
+    let dirty = false;
+    let assetPickerCallback = null;
+    let selectedModelIdx = 0;
+
+    const TABS = [
+      { id: "dashboard", label: "ภาพรวมระบบ", icon: "📊" },
+      { id: "leads", label: "ลูกค้าติดต่อ (Leads)", icon: "📩" },
+      { id: "company", label: "ข้อมูลบริษัท & โซเชียล", icon: "🏢" },
+      { id: "hero", label: "สไลด์หน้าแรก (Hero)", icon: "🖼️" },
+      { id: "models", label: "รุ่นรถทั้งหมด (D-MAX / MU-X)", icon: "🚘" },
+      { id: "promotions", label: "โปรโมชันประจำเดือน", icon: "🏷️" },
+      { id: "branches", label: "สาขาทั้ง 5 สาขา", icon: "📍" },
+      { id: "team", label: "ทีมที่ปรึกษาการขาย", icon: "👥" },
+      { id: "reviews", label: "รีวิวลูกค้า", icon: "⭐" },
+      { id: "news", label: "ข่าวและบทความ", icon: "📰" },
+      { id: "settings", label: "ตั้งค่า & สำรองข้อมูล", icon: "⚙️" },
+    ];
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function markDirty() {
+      dirty = true;
+      document.getElementById("dirty-badge").classList.remove("hidden");
+    }
+
+    function clearDirty() {
+      dirty = false;
+      document.getElementById("dirty-badge").classList.add("hidden");
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = "success") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-xl text-sm font-semibold text-white " +
+        (type === "error" ? "bg-red-600" : type === "info" ? "bg-brand-navy" : "bg-emerald-600");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("-translate-x-full");
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+        ...opts,
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      return json;
+    }
+
+    // Deep path setter on siteData
+    function setByPath(pathStr, value) {
+      const parts = pathStr.split(".");
+      let cur = siteData;
+      for (let i = 0; i < parts.length - 1; i++) {
+        const k = /^\d+$/.test(parts[i]) ? Number(parts[i]) : parts[i];
+        cur = cur[k];
+      }
+      const last = /^\d+$/.test(parts[parts.length - 1]) ? Number(parts[parts.length - 1]) : parts[parts.length - 1];
+      cur[last] = value;
+      markDirty();
+    }
+
+    function getByPath(pathStr) {
+      const parts = pathStr.split(".");
+      let cur = siteData;
+      for (const p of parts) {
+        if (cur == null) return "";
+        cur = cur[/^\d+$/.test(p) ? Number(p) : p];
+      }
+      return cur;
+    }
+
+    // Reusable Image Field HTML
+    function imageFieldHtml(pathStr, labelText = "รูปภาพ") {
+      const val = getByPath(pathStr) || "";
+      const safeId = "img-" + pathStr.replace(/[^a-zA-Z0-9]/g, "_");
+      return `
+        <div class="space-y-1.5">
+          <label class="label">${esc(labelText)}</label>
+          <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+            <div class="w-28 h-20 rounded-lg border border-gray-200 bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+              ${val ? `<img src="${esc(val)}" alt="preview" class="w-full h-full object-cover" onerror="this.style.opacity=0.2" />` : `<span class="text-[11px] text-gray-400">ไม่มีรูป</span>`}
+            </div>
+            <div class="flex-1 w-full space-y-2">
+              <input type="text" class="input text-xs" value="${esc(val)}" onchange="setByPath('${pathStr}', this.value); renderTab();" placeholder="./public/assets/..." />
+              <div class="flex flex-wrap gap-2">
+                <label class="btn btn-navy btn-sm cursor-pointer">
+                  📤 อัปโหลดรูปใหม่
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadImageForPath('${pathStr}', this)" />
+                </label>
+                <button type="button" onclick="openAssetPicker('${pathStr}')" class="btn btn-outline btn-sm">🗂️ เลือกรูปที่มีอยู่</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function uploadImageForPath(pathStr, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          showToast("กำลังอัปโหลดรูปภาพ...", "info");
+          const res = await api("/api/upload", {
+            method: "POST",
+            body: JSON.stringify({ filename: file.name, dataUrl: reader.result }),
+          });
+          setByPath(pathStr, res.path);
+          renderTab();
+          showToast("อัปโหลดรูปภาพสำเร็จ (อย่าลืมกดบันทึกทั้งหมด)");
+        } catch (err) {
+          showToast("อัปโหลดไม่สำเร็จ: " + err.message, "error");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function openAssetPicker(pathStr) {
+      assetPickerCallback = (pickedPath) => {
+        setByPath(pathStr, pickedPath);
+        renderTab();
+      };
+      const modal = document.getElementById("asset-modal");
+      const grid = document.getElementById("asset-grid");
+      grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-gray-500">กำลังโหลดรายการรูปภาพ...</div>`;
+      modal.classList.remove("hidden");
+      try {
+        const { assets } = await api("/api/assets");
+        grid.innerHTML = assets.map((p) => `
+          <button type="button" onclick="pickAsset('${esc(p)}')" class="group border border-gray-200 hover:border-brand-red rounded-xl overflow-hidden text-left bg-gray-50 transition">
+            <div class="aspect-[4/3] bg-gray-100 overflow-hidden flex items-center justify-center">
+              <img src="${esc(p)}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition" />
+            </div>
+            <div class="p-2 text-[11px] text-gray-600 truncate" title="${esc(p)}">${esc(p.split("/").pop())}</div>
+          </button>
+        `).join("");
+      } catch (err) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-red-600">${esc(err.message)}</div>`;
+      }
+    }
+
+    function pickAsset(p) {
+      if (assetPickerCallback) assetPickerCallback(p);
+      closeAssetPicker();
+    }
+
+    function closeAssetPicker() {
+      document.getElementById("asset-modal").classList.add("hidden");
+      assetPickerCallback = null;
+    }
+
+    // =========================================================================
+    // AUTH & DATA LOADING
+    // =========================================================================
+    async function checkAuth() {
+      try {
+        const { authenticated } = await api("/api/auth/me");
+        if (authenticated) {
+          await enterApp();
+        } else {
+          document.getElementById("login-view").classList.remove("hidden");
+          document.getElementById("app-view").classList.add("hidden");
+        }
+      } catch (err) {
+        showToast("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", "error");
+      }
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pw = document.getElementById("login-password").value;
+      const errEl = document.getElementById("login-error");
+      errEl.classList.add("hidden");
+      try {
+        await api("/api/auth/login", { method: "POST", body: JSON.stringify({ password: pw }) });
+        document.getElementById("login-password").value = "";
+        await enterApp();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      }
+    });
+
+    async function logout() {
+      await api("/api/auth/logout", { method: "POST" });
+      location.reload();
+    }
+
+    async function enterApp() {
+      document.getElementById("login-view").classList.add("hidden");
+      document.getElementById("app-view").classList.remove("hidden");
+      await loadAllData();
+      renderSidebar();
+      renderTab();
+    }
+
+    async function loadAllData() {
+      const [sd, ld] = await Promise.all([api("/api/site-data"), api("/api/leads")]);
+      siteData = sd;
+      leads = ld.leads || [];
+      clearDirty();
+    }
+
+    async function saveSiteData() {
+      const btn = document.getElementById("save-all-btn");
+      btn.disabled = true;
+      btn.textContent = "กำลังบันทึก...";
+      try {
+        await api("/api/site-data", { method: "PUT", body: JSON.stringify(siteData) });
+        clearDirty();
+        showToast("บันทึกข้อมูลทั้งหมดเรียบร้อยแล้ว! หน้าเว็บอัปเดตทันที");
+      } catch (err) {
+        showToast("บันทึกไม่สำเร็จ: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "บันทึกทั้งหมด";
+      }
+    }
+
+    // =========================================================================
+    // SIDEBAR & NAVIGATION
+    // =========================================================================
+    function renderSidebar() {
+      const newLeadsCount = leads.filter((l) => l.status === "new").length;
+      document.getElementById("sidebar-nav").innerHTML = TABS.map((t) => `
+        <button type="button" onclick="switchTab('${t.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition ${activeTab === t.id ? "bg-brand-red text-white" : "text-gray-300 hover:bg-white/10 hover:text-white"}">
+          <span class="flex items-center gap-2.5"><span>${t.icon}</span><span>${t.label}</span></span>
+          ${t.id === "leads" && newLeadsCount > 0 ? `<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-black">${newLeadsCount}</span>` : ""}
+        </button>
+      `).join("");
+    }
+
+    function switchTab(id) {
+      activeTab = id;
+      renderSidebar();
+      renderTab();
+      document.getElementById("sidebar").classList.add("-translate-x-full");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // TAB RENDERERS
+    // =========================================================================
+    function renderTab() {
+      if (!siteData) return;
+      const el = document.getElementById("main-content");
+      switch (activeTab) {
+        case "dashboard": el.innerHTML = renderDashboard(); break;
+        case "leads": el.innerHTML = renderLeads(); break;
+        case "company": el.innerHTML = renderCompany(); break;
+        case "hero": el.innerHTML = renderHero(); break;
+        case "models": el.innerHTML = renderModels(); break;
+        case "promotions": el.innerHTML = renderPromotions(); break;
+        case "branches": el.innerHTML = renderBranches(); break;
+        case "team": el.innerHTML = renderTeam(); break;
+        case "reviews": el.innerHTML = renderReviews(); break;
+        case "news": el.innerHTML = renderNews(); break;
+        case "settings": el.innerHTML = renderSettings(); break;
+      }
+    }
+
+    // 1. DASHBOARD
+    function renderDashboard() {
+      const newLeads = leads.filter((l) => l.status === "new").length;
+      const stats = [
+        { label: "ลูกค้าติดต่อใหม่", value: newLeads, sub: `ทั้งหมด ${leads.length} รายการ`, tab: "leads", color: "text-brand-red" },
+        { label: "รุ่นรถทั้งหมด", value: siteData.models.length, sub: "D-MAX & MU-X", tab: "models", color: "text-brand-navy" },
+        { label: "โปรโมชัน", value: siteData.promotions.length, sub: "แคมเปญปัจจุบัน", tab: "promotions", color: "text-emerald-600" },
+        { label: "สาขาทั้งหมด", value: siteData.branches.length, sub: "นครปฐม–ราชบุรี", tab: "branches", color: "text-blue-600" },
+        { label: "ทีมที่ปรึกษาการขาย", value: siteData.salesTeam.length, sub: "แสดงหน้าเว็บ", tab: "team", color: "text-purple-600" },
+        { label: "ข่าวและรีวิว", value: siteData.news.length + siteData.reviews.length, sub: `${siteData.news.length} ข่าว • ${siteData.reviews.length} รีวิว`, tab: "news", color: "text-amber-600" },
+      ];
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-heading text-2xl font-bold">ภาพรวมระบบหลังบ้าน</h2>
+            <p class="text-sm text-gray-500">เลือกหมวดหมู่ด้านซ้ายเพื่อแก้ไขข้อมูลทุกส่วนของเว็บไซต์ เมื่อแก้ไขเสร็จให้กดปุ่ม "บันทึกทั้งหมด" ด้านบนขวา</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${stats.map((s) => `
+              <button type="button" onclick="switchTab('${s.tab}')" class="card text-left hover:border-brand-red transition">
+                <div class="text-xs font-semibold text-gray-500">${s.label}</div>
+                <div class="font-heading text-3xl font-bold mt-1 ${s.color}">${s.value}</div>
+                <div class="text-xs text-gray-400 mt-1">${s.sub}</div>
+              </button>
+            `).join("")}
+          </div>
+          <div class="card space-y-3">
+            <h3 class="font-heading font-bold text-lg">ทางลัดจัดการด่วน</h3>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="switchTab('models')" class="btn btn-navy">🚘 แก้ไขราคารุ่นรถ / รูปภาพ</button>
+              <button type="button" onclick="switchTab('promotions')" class="btn btn-outline">🏷️ เพิ่มโปรโมชันใหม่</button>
+              <button type="button" onclick="switchTab('hero')" class="btn btn-outline">🖼️ เปลี่ยนสไลด์หน้าแรก</button>
+              <button type="button" onclick="switchTab('company')" class="btn btn-outline">🏢 แก้เบอร์โทร / LINE / Facebook / TikTok</button>
+              <a href="/" target="_blank" class="btn btn-primary">เปิดดูหน้าเว็บจริง ↗</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. LEADS
+    async function updateLeadStatus(id, status) {
+      try {
+        await api(`/api/leads/${id}`, { method: "PATCH", body: JSON.stringify({ status }) });
+        const item = leads.find((l) => l.id === id);
+        if (item) item.status = status;
+        renderSidebar();
+        renderTab();
+        showToast("อัปเดตสถานะลูกค้าแล้ว");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    async function updateLeadNote(id, adminNote) {
+      try {
+        await api(`/api/leads/${id}`, { method: "PATCH", body: JSON.stringify({ adminNote }) });
+        const item = leads.find((l) => l.id === id);
+        if (item) item.adminNote = adminNote;
+        showToast("บันทึกโน้ตแล้ว");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    async function deleteLead(id) {
+      if (!confirm("ต้องการลบรายการลูกค้านี้ใช่หรือไม่?")) return;
+      try {
+        await api(`/api/leads/${id}`, { method: "DELETE" });
+        leads = leads.filter((l) => l.id !== id);
+        renderSidebar();
+        renderTab();
+        showToast("ลบรายการแล้ว");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function exportLeadsCsv() {
+      const headers = ["วันที่", "สถานะ", "ประเภท", "ชื่อลูกค้า", "เบอร์โทร", "LINE", "สาขา", "รุ่นรถ/บริการ", "หมายเหตุลูกค้า", "โน้ตแอดมิน"];
+      const rows = leads.map((l) => [
+        new Date(l.createdAt).toLocaleString("th-TH"),
+        l.status, l.type, l.name, l.phone, l.lineId, l.branch, l.model || l.serviceType, l.note, l.adminNote
+      ].map((x) => `"${String(x ?? "").replace(/"/g, '""')}"`).join(","));
+      const blob = new Blob(["\uFEFF" + headers.join(",") + "\n" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `isuzu-tsh-leads-${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    function renderLeads() {
+      const statusLabels = { new: "ใหม่", contacted: "ติดต่อแล้ว", closed: "ปิดการขาย" };
+      const statusColors = { new: "bg-red-100 text-red-700", contacted: "bg-amber-100 text-amber-800", closed: "bg-emerald-100 text-emerald-700" };
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-2xl font-bold">รายชื่อลูกค้าติดต่อ (${leads.length})</h2>
+              <p class="text-sm text-gray-500">รายการจากฟอร์มขอใบเสนอราคา ทดลองขับ และนัดหมายศูนย์บริการบนหน้าเว็บ</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="loadAllData().then(()=>{renderSidebar();renderTab();showToast('รีเฟรชแล้ว');})" class="btn btn-outline btn-sm">🔄 รีเฟรช</button>
+              <button type="button" onclick="exportLeadsCsv()" class="btn btn-navy btn-sm">📥 ส่งออก CSV</button>
+            </div>
+          </div>
+          ${leads.length === 0 ? `<div class="card text-center py-12 text-gray-500">ยังไม่มีรายการลูกค้าติดต่อเข้ามา</div>` : `
+            <div class="space-y-3">
+              ${leads.map((l) => `
+                <div class="card space-y-3">
+                  <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${statusColors[l.status] || "bg-gray-100"}">${statusLabels[l.status] || l.status}</span>
+                        <span class="px-2 py-0.5 rounded bg-gray-100 text-xs font-semibold text-gray-700">${esc(l.type)}</span>
+                        <span class="text-xs text-gray-400">${new Date(l.createdAt).toLocaleString("th-TH")}</span>
+                      </div>
+                      <h3 class="font-heading font-bold text-lg mt-1">${esc(l.name || "ไม่ระบุชื่อ")} — <a href="tel:${esc(l.phone)}" class="text-brand-red hover:underline">${esc(l.phone)}</a></h3>
+                      <div class="text-xs text-gray-600 mt-1 space-x-3">
+                        ${l.branch ? `<span>📍 ${esc(l.branch)}</span>` : ""}
+                        ${l.model ? `<span>🚘 ${esc(l.model)}</span>` : ""}
+                        ${l.serviceType ? `<span>🔧 ${esc(l.serviceType)}</span>` : ""}
+                        ${l.preferredDate ? `<span>📅 ${esc(l.preferredDate)}</span>` : ""}
+                        ${l.lineId ? `<span>💬 LINE: ${esc(l.lineId)}</span>` : ""}
+                      </div>
+                      ${l.note ? `<p class="text-sm text-gray-700 mt-2 bg-gray-50 rounded-lg p-2.5 border border-gray-100">${esc(l.note)}</p>` : ""}
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <select class="input text-xs w-auto" onchange="updateLeadStatus('${esc(l.id)}', this.value)">
+                        <option value="new" ${l.status === "new" ? "selected" : ""}>สถานะ: ใหม่</option>
+                        <option value="contacted" ${l.status === "contacted" ? "selected" : ""}>สถานะ: ติดต่อแล้ว</option>
+                        <option value="closed" ${l.status === "closed" ? "selected" : ""}>สถานะ: ปิดการขาย</option>
+                      </select>
+                      <button type="button" onclick="deleteLead('${esc(l.id)}')" class="btn btn-danger btn-sm">ลบ</button>
+                    </div>
+                  </div>
+                  <div class="flex gap-2">
+                    <input type="text" class="input text-xs" value="${esc(l.adminNote || "")}" placeholder="บันทึกโน้ตสำหรับทีมขาย..." onchange="updateLeadNote('${esc(l.id)}', this.value)" />
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // 3. COMPANY & SOCIAL
+    function renderCompany() {
+      const c = siteData.company;
+      if (!c.social) c.social = {};
+      return `
+        <div class="space-y-6">
+          <h2 class="font-heading text-2xl font-bold">ข้อมูลบริษัท & ช่องทางโซเชียล</h2>
+          <div class="card grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><label class="label">ชื่อแบรนด์ (ไทย)</label><input class="input" value="${esc(c.brandNameTh)}" onchange="setByPath('company.brandNameTh', this.value)" /></div>
+            <div><label class="label">ชื่อแบรนด์ (อังกฤษ)</label><input class="input" value="${esc(c.brandNameEn)}" onchange="setByPath('company.brandNameEn', this.value)" /></div>
+            <div class="md:col-span-2"><label class="label">ชื่อนิติบุคคล</label><input class="input" value="${esc(c.legalNameTh)}" onchange="setByPath('company.legalNameTh', this.value)" /></div>
+            <div class="md:col-span-2"><label class="label">คำโปรย (Tagline)</label><input class="input" value="${esc(c.taglineTh)}" onchange="setByPath('company.taglineTh', this.value)" /></div>
+            <div class="md:col-span-2"><label class="label">คำอธิบายบริษัท</label><textarea rows="3" class="input" onchange="setByPath('company.shortDescriptionTh', this.value)">${esc(c.shortDescriptionTh)}</textarea></div>
+            <div><label class="label">เบอร์สายด่วน (แสดงผล)</label><input class="input" value="${esc(c.hotline)}" onchange="setByPath('company.hotline', this.value)" /></div>
+            <div><label class="label">ลิงก์โทรออก (tel:...)</label><input class="input" value="${esc(c.hotlineHref)}" onchange="setByPath('company.hotlineHref', this.value)" /></div>
+            <div><label class="label">ประสบการณ์ (ปี)</label><input type="number" class="input" value="${esc(c.yearsExperience)}" onchange="setByPath('company.yearsExperience', Number(this.value))" /></div>
+            <div><label class="label">ข้อความหมายเหตุราคา</label><input class="input" value="${esc(c.priceDisclaimerText)}" onchange="setByPath('company.priceDisclaimerText', this.value)" /></div>
+          </div>
+
+          <div class="card space-y-4">
+            <h3 class="font-heading font-bold text-lg">ช่องทางโซเชียลมีเดีย</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><label class="label">LINE Official ID</label><input class="input" value="${esc(c.social.lineId || "")}" onchange="setByPath('company.social.lineId', this.value)" /></div>
+              <div><label class="label">LINE URL</label><input class="input" value="${esc(c.social.lineUrl || "")}" onchange="setByPath('company.social.lineUrl', this.value)" /></div>
+              <div><label class="label">ชื่อ Facebook</label><input class="input" value="${esc(c.social.facebookName || "")}" onchange="setByPath('company.social.facebookName', this.value)" /></div>
+              <div><label class="label">Facebook URL</label><input class="input" value="${esc(c.social.facebookUrl || "")}" onchange="setByPath('company.social.facebookUrl', this.value)" /></div>
+              <div><label class="label">TikTok ID</label><input class="input" value="${esc(c.social.tiktokId || "")}" onchange="setByPath('company.social.tiktokId', this.value)" /></div>
+              <div><label class="label">TikTok URL</label><input class="input" value="${esc(c.social.tiktokUrl || "")}" onchange="setByPath('company.social.tiktokUrl', this.value)" /></div>
+            </div>
+          </div>
+
+          <div class="card space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-heading font-bold text-lg">จุดเด่นองค์กร (Highlights)</h3>
+              <button type="button" onclick="siteData.company.highlights.push({label:'หัวข้อใหม่',value:'100%',detail:''});markDirty();renderTab();" class="btn btn-navy btn-sm">+ เพิ่มจุดเด่น</button>
+            </div>
+            <div class="space-y-3">
+              ${(c.highlights || []).map((h, i) => `
+                <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                  <div class="md:col-span-3"><label class="label">ตัวเลข/ค่าเด่น</label><input class="input" value="${esc(h.value)}" onchange="setByPath('company.highlights.${i}.value', this.value)" /></div>
+                  <div class="md:col-span-4"><label class="label">หัวข้อ</label><input class="input" value="${esc(h.label)}" onchange="setByPath('company.highlights.${i}.label', this.value)" /></div>
+                  <div class="md:col-span-4"><label class="label">รายละเอียด</label><input class="input" value="${esc(h.detail)}" onchange="setByPath('company.highlights.${i}.detail', this.value)" /></div>
+                  <div class="md:col-span-1"><button type="button" onclick="siteData.company.highlights.splice(${i},1);markDirty();renderTab();" class="btn btn-danger btn-sm w-full">ลบ</button></div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="card space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-heading font-bold text-lg">ค่านิยม / ทำไมต้องเลือกเรา (Values)</h3>
+              <button type="button" onclick="siteData.company.values.push({title:'หัวข้อใหม่',description:''});markDirty();renderTab();" class="btn btn-navy btn-sm">+ เพิ่มรายการ</button>
+            </div>
+            <div class="space-y-3">
+              ${(c.values || []).map((v, i) => `
+                <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                  <div class="md:col-span-4"><label class="label">หัวข้อ</label><input class="input" value="${esc(v.title)}" onchange="setByPath('company.values.${i}.title', this.value)" /></div>
+                  <div class="md:col-span-7"><label class="label">คำอธิบาย</label><input class="input" value="${esc(v.description)}" onchange="setByPath('company.values.${i}.description', this.value)" /></div>
+                  <div class="md:col-span-1"><button type="button" onclick="siteData.company.values.splice(${i},1);markDirty();renderTab();" class="btn btn-danger btn-sm w-full">ลบ</button></div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. HERO SLIDES
+    function renderHero() {
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-heading text-2xl font-bold">สไลด์หน้าแรก (Hero Slides: ${siteData.heroSlides.length})</h2>
+            <button type="button" onclick="siteData.heroSlides.push({id:'hero-'+Date.now(),tag:'ไฮไลต์ใหม่',title:'หัวข้อสไลด์ใหม่',subtitle:'',image:'./public/assets/hero/tsh-cover.png',metrics:[{label:'ข้อมูล 1',value:'-'}],modelSlug:null,hasPrice:false});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มสไลด์ใหม่</button>
+          </div>
+          ${siteData.heroSlides.map((s, i) => `
+            <div class="card space-y-4">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <h3 class="font-heading font-bold text-lg">สไลด์ที่ ${i + 1}: ${esc(s.title)}</h3>
+                <div class="flex gap-2">
+                  ${i > 0 ? `<button type="button" onclick="const t=siteData.heroSlides[${i}];siteData.heroSlides.splice(${i},1);siteData.heroSlides.splice(${i-1},0,t);markDirty();renderTab();" class="btn btn-outline btn-sm">↑ ขึ้น</button>` : ""}
+                  ${i < siteData.heroSlides.length - 1 ? `<button type="button" onclick="const t=siteData.heroSlides[${i}];siteData.heroSlides.splice(${i},1);siteData.heroSlides.splice(${i+1},0,t);markDirty();renderTab();" class="btn btn-outline btn-sm">↓ ลง</button>` : ""}
+                  <button type="button" onclick="if(confirm('ลบสไลด์นี้?')){siteData.heroSlides.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบสไลด์</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div><label class="label">แท็กด้านบน (Tag)</label><input class="input" value="${esc(s.tag)}" onchange="setByPath('heroSlides.${i}.tag', this.value)" /></div>
+                <div><label class="label">ลิงก์รุ่นรถ (modelSlug หรือเว้นว่าง)</label><input class="input" value="${esc(s.modelSlug || "")}" onchange="setByPath('heroSlides.${i}.modelSlug', this.value || null)" placeholder="เช่น isuzu-mu-x" /></div>
+                <div class="md:col-span-2"><label class="label">หัวข้อหลัก (Title)</label><input class="input" value="${esc(s.title)}" onchange="setByPath('heroSlides.${i}.title', this.value)" /></div>
+                <div class="md:col-span-2"><label class="label">คำอธิบาย (Subtitle)</label><textarea rows="2" class="input" onchange="setByPath('heroSlides.${i}.subtitle', this.value)">${esc(s.subtitle)}</textarea></div>
+                <div class="md:col-span-2">${imageFieldHtml(`heroSlides.${i}.image`, "รูปสไลด์")}</div>
+              </div>
+              <div class="space-y-2 pt-2 border-t border-gray-100">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-gray-600">ตัวเลขสรุปด้านล่างสไลด์ (Metrics)</span>
+                  <button type="button" onclick="siteData.heroSlides[${i}].metrics.push({label:'หัวข้อ',value:'ค่า'});markDirty();renderTab();" class="btn btn-outline btn-sm">+ เพิ่มช่อง</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  ${(s.metrics || []).map((m, mi) => `
+                    <div class="p-2.5 rounded-lg border border-gray-200 bg-gray-50 space-y-1.5">
+                      <input class="input text-xs" value="${esc(m.label)}" onchange="setByPath('heroSlides.${i}.metrics.${mi}.label', this.value)" placeholder="ชื่อช่อง" />
+                      <div class="flex gap-1">
+                        <input class="input text-xs font-bold" value="${esc(m.value)}" onchange="setByPath('heroSlides.${i}.metrics.${mi}.value', this.value)" placeholder="ค่า" />
+                        <button type="button" onclick="siteData.heroSlides[${i}].metrics.splice(${mi},1);markDirty();renderTab();" class="btn btn-danger btn-sm">✕</button>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // 5. MODELS
+    function addNewModel() {
+      const id = "model-" + Date.now();
+      siteData.models.push({
+        id,
+        slug: id,
+        name: "ISUZU NEW MODEL",
+        nameTh: "รุ่นรถใหม่",
+        category: "pickup-4door",
+        categoryLabelTh: "กระบะ 4 ประตู",
+        taglineTh: "คำโปรยรุ่นรถ",
+        descriptionTh: "รายละเอียดรุ่นรถ",
+        startingPrice: 700000,
+        monthlyEstimate: 9000,
+        badge: "รุ่นใหม่",
+        image: "./public/assets/models/dmax-hilander-4d-white-front.png",
+        gallery: ["./public/assets/models/dmax-hilander-4d-white-front.png"],
+        brochureUrl: "",
+        specs: { engine: "ดีเซล 2.2 Ddi MAXFORCE", maxPower: "163 แรงม้า", maxTorque: "400 นิวตัน-เมตร", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อ", warranty: "รับประกัน 3 ปี หรือ 100,000 กม." },
+        keyFeatures: ["จุดเด่นที่ 1"],
+        colors: [{ nameTh: "ขาวไซบีเรียน", hex: "#F7F8FA" }],
+        trims: [{ id: id + "-t1", name: "รุ่นมาตรฐาน", engine: "ดีเซล 2.2 Ddi MAXFORCE", transmission: "เกียร์อัตโนมัติ", drivetrain: "ขับเคลื่อน 2 ล้อ", price: 700000 }]
+      });
+      selectedModelIdx = siteData.models.length - 1;
+      markDirty();
+      renderTab();
+    }
+
+    function renderModels() {
+      if (selectedModelIdx >= siteData.models.length) selectedModelIdx = Math.max(0, siteData.models.length - 1);
+      const m = siteData.models[selectedModelIdx];
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-heading text-2xl font-bold">รุ่นรถทั้งหมด (${siteData.models.length} รุ่น)</h2>
+            <button type="button" onclick="addNewModel()" class="btn btn-navy">+ เพิ่มรุ่นรถใหม่</button>
+          </div>
+
+          <!-- Model selector tabs -->
+          <div class="flex flex-wrap gap-2">
+            ${siteData.models.map((item, idx) => `
+              <button type="button" onclick="selectedModelIdx=${idx}; renderTab();" class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition ${idx === selectedModelIdx ? "bg-brand-red text-white border-brand-red" : "bg-white text-gray-700 border-gray-200 hover:border-brand-navy"}">
+                ${esc(item.nameTh)}
+              </button>
+            `).join("")}
+          </div>
+
+          ${!m ? `<div class="card text-center py-10 text-gray-500">ยังไม่มีรุ่นรถ</div>` : `
+            <div class="card space-y-5">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <h3 class="font-heading font-bold text-xl">${esc(m.nameTh)} (${esc(m.name)})</h3>
+                <button type="button" onclick="if(confirm('ลบรุ่นรถนี้?')){siteData.models.splice(${selectedModelIdx},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบรุ่นนี้</button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div><label class="label">ชื่อรุ่น (ไทย)</label><input class="input" value="${esc(m.nameTh)}" onchange="setByPath('models.${selectedModelIdx}.nameTh', this.value)" /></div>
+                <div><label class="label">ชื่อรุ่น (อังกฤษ)</label><input class="input" value="${esc(m.name)}" onchange="setByPath('models.${selectedModelIdx}.name', this.value)" /></div>
+                <div><label class="label">หมวดหมู่ (category)</label>
+                  <select class="input" onchange="setByPath('models.${selectedModelIdx}.category', this.value)">
+                    ${["pickup-single","pickup-2door","pickup-4door","pickup-offroad","ppv"].map((cat) => `<option value="${cat}" ${m.category === cat ? "selected" : ""}>${cat}</option>`).join("")}
+                  </select>
+                </div>
+                <div><label class="label">ชื่อหมวดหมู่ (ไทย)</label><input class="input" value="${esc(m.categoryLabelTh)}" onchange="setByPath('models.${selectedModelIdx}.categoryLabelTh', this.value)" /></div>
+                <div><label class="label">ป้ายกำกับ (Badge)</label><input class="input" value="${esc(m.badge)}" onchange="setByPath('models.${selectedModelIdx}.badge', this.value)" /></div>
+                <div><label class="label">Slug (URL ID)</label><input class="input" value="${esc(m.slug)}" onchange="setByPath('models.${selectedModelIdx}.slug', this.value)" /></div>
+                <div><label class="label">ราคาเริ่มต้น (บาท)</label><input type="number" class="input font-bold" value="${esc(m.startingPrice)}" onchange="setByPath('models.${selectedModelIdx}.startingPrice', Number(this.value))" /></div>
+                <div><label class="label">ผ่อนเริ่มต้น (บาท/เดือน)</label><input type="number" class="input" value="${esc(m.monthlyEstimate)}" onchange="setByPath('models.${selectedModelIdx}.monthlyEstimate', Number(this.value))" /></div>
+                <div><label class="label">ลิงก์โบรชัวร์ PDF</label><input class="input" value="${esc(m.brochureUrl || "")}" onchange="setByPath('models.${selectedModelIdx}.brochureUrl', this.value)" /></div>
+                <div class="md:col-span-2 lg:col-span-3"><label class="label">คำโปรยสั้น (Tagline)</label><input class="input" value="${esc(m.taglineTh)}" onchange="setByPath('models.${selectedModelIdx}.taglineTh', this.value)" /></div>
+                <div class="md:col-span-2 lg:col-span-3"><label class="label">คำอธิบายเต็ม</label><textarea rows="3" class="input" onchange="setByPath('models.${selectedModelIdx}.descriptionTh', this.value)">${esc(m.descriptionTh)}</textarea></div>
+                <div class="md:col-span-2 lg:col-span-3">${imageFieldHtml(`models.${selectedModelIdx}.image`, "รูปหลักของรุ่น")}</div>
+              </div>
+
+              <!-- Specs -->
+              <div class="pt-4 border-t border-gray-100 space-y-3">
+                <h4 class="font-heading font-bold text-base">สเปกเด่น (Specs)</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div><label class="label">เครื่องยนต์</label><input class="input" value="${esc(m.specs.engine)}" onchange="setByPath('models.${selectedModelIdx}.specs.engine', this.value)" /></div>
+                  <div><label class="label">กำลังสูงสุด</label><input class="input" value="${esc(m.specs.maxPower)}" onchange="setByPath('models.${selectedModelIdx}.specs.maxPower', this.value)" /></div>
+                  <div><label class="label">แรงบิดสูงสุด</label><input class="input" value="${esc(m.specs.maxTorque)}" onchange="setByPath('models.${selectedModelIdx}.specs.maxTorque', this.value)" /></div>
+                  <div><label class="label">ระบบเกียร์</label><input class="input" value="${esc(m.specs.transmission)}" onchange="setByPath('models.${selectedModelIdx}.specs.transmission', this.value)" /></div>
+                  <div><label class="label">ระบบขับเคลื่อน</label><input class="input" value="${esc(m.specs.drivetrain)}" onchange="setByPath('models.${selectedModelIdx}.specs.drivetrain', this.value)" /></div>
+                  <div><label class="label">การรับประกัน</label><input class="input" value="${esc(m.specs.warranty)}" onchange="setByPath('models.${selectedModelIdx}.specs.warranty', this.value)" /></div>
+                </div>
+              </div>
+
+              <!-- Key Features -->
+              <div class="pt-4 border-t border-gray-100 space-y-2">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-heading font-bold text-base">จุดเด่น (${(m.keyFeatures || []).length})</h4>
+                  <button type="button" onclick="siteData.models[${selectedModelIdx}].keyFeatures.push('จุดเด่นใหม่');markDirty();renderTab();" class="btn btn-outline btn-sm">+ เพิ่มจุดเด่น</button>
+                </div>
+                ${(m.keyFeatures || []).map((f, fi) => `
+                  <div class="flex gap-2">
+                    <input class="input text-xs" value="${esc(f)}" onchange="setByPath('models.${selectedModelIdx}.keyFeatures.${fi}', this.value)" />
+                    <button type="button" onclick="siteData.models[${selectedModelIdx}].keyFeatures.splice(${fi},1);markDirty();renderTab();" class="btn btn-danger btn-sm">ลบ</button>
+                  </div>
+                `).join("")}
+              </div>
+
+              <!-- Trims -->
+              <div class="pt-4 border-t border-gray-100 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-heading font-bold text-base">รุ่นย่อยและราคา (Trims: ${(m.trims || []).length})</h4>
+                  <button type="button" onclick="siteData.models[${selectedModelIdx}].trims.push({id:'trim-'+Date.now(),name:'รุ่นย่อยใหม่',engine:'ดีเซล 2.2 Ddi MAXFORCE',transmission:'เกียร์อัตโนมัติ',drivetrain:'ขับเคลื่อน 2 ล้อ',price:800000});markDirty();renderTab();" class="btn btn-navy btn-sm">+ เพิ่มรุ่นย่อย</button>
+                </div>
+                <div class="space-y-2.5">
+                  ${(m.trims || []).map((t, ti) => `
+                    <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
+                      <div class="md:col-span-3"><label class="label">ชื่อรุ่นย่อย</label><input class="input text-xs" value="${esc(t.name)}" onchange="setByPath('models.${selectedModelIdx}.trims.${ti}.name', this.value)" /></div>
+                      <div class="md:col-span-3"><label class="label">เครื่องยนต์</label><input class="input text-xs" value="${esc(t.engine)}" onchange="setByPath('models.${selectedModelIdx}.trims.${ti}.engine', this.value)" /></div>
+                      <div class="md:col-span-2"><label class="label">เกียร์</label><input class="input text-xs" value="${esc(t.transmission)}" onchange="setByPath('models.${selectedModelIdx}.trims.${ti}.transmission', this.value)" /></div>
+                      <div class="md:col-span-2"><label class="label">ราคา (บาท)</label><input type="number" class="input text-xs font-bold" value="${esc(t.price)}" onchange="setByPath('models.${selectedModelIdx}.trims.${ti}.price', Number(this.value))" /></div>
+                      <div class="md:col-span-1 flex items-center gap-1 pb-1.5">
+                        <input type="checkbox" ${t.isPopular ? "checked" : ""} onchange="setByPath('models.${selectedModelIdx}.trims.${ti}.isPopular', this.checked)" />
+                        <span class="text-[11px]">ยอดนิยม</span>
+                      </div>
+                      <div class="md:col-span-1"><button type="button" onclick="siteData.models[${selectedModelIdx}].trims.splice(${ti},1);markDirty();renderTab();" class="btn btn-danger btn-sm w-full">ลบ</button></div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Colors -->
+              <div class="pt-4 border-t border-gray-100 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-heading font-bold text-base">สีตัวถัง (${(m.colors || []).length})</h4>
+                  <button type="button" onclick="siteData.models[${selectedModelIdx}].colors.push({nameTh:'สีใหม่',hex:'#FFFFFF'});markDirty();renderTab();" class="btn btn-outline btn-sm">+ เพิ่มสี</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  ${(m.colors || []).map((c, ci) => `
+                    <div class="p-2.5 rounded-lg border border-gray-200 bg-gray-50 flex items-center gap-2">
+                      <input type="color" class="w-9 h-9 rounded cursor-pointer border" value="${esc(c.hex)}" onchange="setByPath('models.${selectedModelIdx}.colors.${ci}.hex', this.value)" />
+                      <input class="input text-xs flex-1" value="${esc(c.nameTh)}" onchange="setByPath('models.${selectedModelIdx}.colors.${ci}.nameTh', this.value)" placeholder="ชื่อสี" />
+                      <input type="number" class="input text-xs w-24" value="${esc(c.extraPrice || 0)}" onchange="setByPath('models.${selectedModelIdx}.colors.${ci}.extraPrice', Number(this.value) || undefined)" placeholder="+บาท" title="ค่าสีพิเศษ (บาท)" />
+                      <button type="button" onclick="siteData.models[${selectedModelIdx}].colors.splice(${ci},1);markDirty();renderTab();" class="btn btn-danger btn-sm">✕</button>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Gallery -->
+              <div class="pt-4 border-t border-gray-100 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-heading font-bold text-base">แกลเลอรีรูปภาพ (${(m.gallery || []).length})</h4>
+                  <button type="button" onclick="siteData.models[${selectedModelIdx}].gallery.push('');markDirty();renderTab();" class="btn btn-outline btn-sm">+ เพิ่มรูปในแกลเลอรี</button>
+                </div>
+                <div class="space-y-3">
+                  ${(m.gallery || []).map((g, gi) => `
+                    <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 flex flex-col gap-2">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-gray-500">รูปที่ ${gi + 1}</span>
+                        <button type="button" onclick="siteData.models[${selectedModelIdx}].gallery.splice(${gi},1);markDirty();renderTab();" class="btn btn-danger btn-sm">ลบรูปนี้</button>
+                      </div>
+                      ${imageFieldHtml(`models.${selectedModelIdx}.gallery.${gi}`, `ลิงก์รูปแกลเลอรี #${gi + 1}`)}
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Optional Collection (MU-X) -->
+              ${Array.isArray(m.collection) ? `
+                <div class="pt-4 border-t border-gray-100 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-heading font-bold text-base">การ์ดคอลเลกชัน (${m.collection.length})</h4>
+                    <button type="button" onclick="siteData.models[${selectedModelIdx}].collection.push({title:'รุ่นใหม่',subtitle:'',image:'',galleryIdx:0});markDirty();renderTab();" class="btn btn-outline btn-sm">+ เพิ่มการ์ดคอลเลกชัน</button>
+                  </div>
+                  <div class="space-y-3">
+                    ${m.collection.map((col, ci) => `
+                      <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 space-y-3">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
+                          <div class="md:col-span-5"><label class="label">ชื่อการ์ด</label><input class="input text-xs" value="${esc(col.title)}" onchange="setByPath('models.${selectedModelIdx}.collection.${ci}.title', this.value)" /></div>
+                          <div class="md:col-span-5"><label class="label">คำอธิบายสั้น</label><input class="input text-xs" value="${esc(col.subtitle)}" onchange="setByPath('models.${selectedModelIdx}.collection.${ci}.subtitle', this.value)" /></div>
+                          <div class="md:col-span-1"><label class="label">รูป #</label><input type="number" class="input text-xs" value="${esc(col.galleryIdx || 0)}" onchange="setByPath('models.${selectedModelIdx}.collection.${ci}.galleryIdx', Number(this.value))" /></div>
+                          <div class="md:col-span-1"><button type="button" onclick="siteData.models[${selectedModelIdx}].collection.splice(${ci},1);markDirty();renderTab();" class="btn btn-danger btn-sm w-full">ลบ</button></div>
+                        </div>
+                        ${imageFieldHtml(`models.${selectedModelIdx}.collection.${ci}.image`, "รูปการ์ดคอลเลกชัน")}
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              ` : ""}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // 6. PROMOTIONS
+    function renderPromotions() {
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-heading text-2xl font-bold">โปรโมชันประจำเดือน (${siteData.promotions.length})</h2>
+            <button type="button" onclick="siteData.promotions.push({id:'promo-'+Date.now(),title:'โปรโมชันใหม่',subtitle:'',category:'general',categoryLabelTh:'โปรโมชันพิเศษ',highlightValue:'ข้อเสนอพิเศษ',highlightLabel:'',description:'',conditions:['เงื่อนไขเป็นไปตามที่บริษัทกำหนด'],validUntil:'2026-12-31',image:'./public/assets/hero/tsh-cover.png',ctaLabel:'รับข้อเสนอพิเศษนี้'});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มโปรโมชัน</button>
+          </div>
+          ${siteData.promotions.map((p, i) => `
+            <div class="card space-y-4">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                <h3 class="font-heading font-bold text-lg">${i + 1}. ${esc(p.title)}</h3>
+                <button type="button" onclick="if(confirm('ลบโปรโมชันนี้?')){siteData.promotions.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบ</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="md:col-span-2"><label class="label">ชื่อแคมเปญ</label><input class="input" value="${esc(p.title)}" onchange="setByPath('promotions.${i}.title', this.value)" /></div>
+                <div class="md:col-span-2"><label class="label">คำโปรยรอง</label><input class="input" value="${esc(p.subtitle)}" onchange="setByPath('promotions.${i}.subtitle', this.value)" /></div>
+                <div><label class="label">หมวดหมู่ (category)</label>
+                  <select class="input" onchange="setByPath('promotions.${i}.category', this.value)">
+                    ${["general","pickup","ppv","service"].map((c) => `<option value="${c}" ${p.category === c ? "selected" : ""}>${c}</option>`).join("")}
+                  </select>
+                </div>
+                <div><label class="label">ป้ายหมวดหมู่ (ไทย)</label><input class="input" value="${esc(p.categoryLabelTh)}" onchange="setByPath('promotions.${i}.categoryLabelTh', this.value)" /></div>
+                <div><label class="label">ข้อความไฮไลต์ (เช่น ดาวน์เริ่มต้น)</label><input class="input" value="${esc(p.highlightValue)}" onchange="setByPath('promotions.${i}.highlightValue', this.value)" /></div>
+                <div><label class="label">วันหมดอายุ (YYYY-MM-DD)</label><input type="date" class="input" value="${esc(p.validUntil)}" onchange="setByPath('promotions.${i}.validUntil', this.value)" /></div>
+                <div class="md:col-span-2"><label class="label">รายละเอียด</label><textarea rows="2" class="input" onchange="setByPath('promotions.${i}.description', this.value)">${esc(p.description)}</textarea></div>
+                <div><label class="label">ข้อความปุ่ม CTA</label><input class="input" value="${esc(p.ctaLabel)}" onchange="setByPath('promotions.${i}.ctaLabel', this.value)" /></div>
+                <div><label class="label">เงื่อนไข (ขึ้นบรรทัดใหม่เพื่อแยกข้อ)</label><textarea rows="2" class="input text-xs" onchange="setByPath('promotions.${i}.conditions', this.value.split('\\n').map(x=>x.trim()).filter(Boolean))">${esc((p.conditions || []).join("\n"))}</textarea></div>
+                <div class="md:col-span-2">${imageFieldHtml(`promotions.${i}.image`, "รูปแบนเนอร์โปรโมชัน")}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // 7. BRANCHES
+    function renderBranches() {
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-heading text-2xl font-bold">สาขาทั้งหมด (${siteData.branches.length} สาขา)</h2>
+            <button type="button" onclick="siteData.branches.push({id:'branch-'+Date.now(),nameTh:'สาขาใหม่',province:'นครปฐม',isHeadquarters:false,addressTh:'',phoneDisplay:'098-289-6888',phoneHref:'tel:0982896888',extension:'กด 1',lineUrl:'https://line.me/R/ti/p/@isuzutsh',googleMapsUrl:'',lat:13.8,lng:100.0,salesHours:{open:'08:00',close:'17:00',daysOpen:[1,2,3,4,5,6],labelTh:'จันทร์ – เสาร์ 08:00 – 17:00 น.'},serviceHours:{open:'08:00',close:'17:00',daysOpen:[1,2,3,4,5,6],labelTh:'จันทร์ – เสาร์ 08:00 – 17:00 น.'},services:['โชว์รูมรถใหม่','ศูนย์บริการมาตรฐาน']});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มสาขา</button>
+          </div>
+          ${siteData.branches.map((b, i) => `
+            <div class="card space-y-4">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                <h3 class="font-heading font-bold text-lg">${i + 1}. ${esc(b.nameTh)}</h3>
+                <button type="button" onclick="if(confirm('ลบสาขานี้?')){siteData.branches.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบ</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div><label class="label">ชื่อสาขา</label><input class="input" value="${esc(b.nameTh)}" onchange="setByPath('branches.${i}.nameTh', this.value)" /></div>
+                <div><label class="label">จังหวัด</label><input class="input" value="${esc(b.province)}" onchange="setByPath('branches.${i}.province', this.value)" /></div>
+                <div><label class="label">เบอร์โทรแสดงผล</label><input class="input" value="${esc(b.phoneDisplay)}" onchange="setByPath('branches.${i}.phoneDisplay', this.value)" /></div>
+                <div class="md:col-span-3"><label class="label">ที่อยู่</label><input class="input" value="${esc(b.addressTh)}" onchange="setByPath('branches.${i}.addressTh', this.value)" /></div>
+                <div><label class="label">เบอร์ต่อ (เช่น กด 1)</label><input class="input" value="${esc(b.extension)}" onchange="setByPath('branches.${i}.extension', this.value)" /></div>
+                <div><label class="label">เวลาทำการ (ข้อความแสดง)</label><input class="input" value="${esc(b.salesHours?.labelTh || "")}" onchange="setByPath('branches.${i}.salesHours.labelTh', this.value);setByPath('branches.${i}.serviceHours.labelTh', this.value)" /></div>
+                <div><label class="label">LINE URL</label><input class="input" value="${esc(b.lineUrl)}" onchange="setByPath('branches.${i}.lineUrl', this.value)" /></div>
+                <div class="md:col-span-3"><label class="label">Google Maps URL</label><input class="input" value="${esc(b.googleMapsUrl)}" onchange="setByPath('branches.${i}.googleMapsUrl', this.value)" /></div>
+                <div><label class="label">Latitude</label><input type="number" step="any" class="input" value="${esc(b.lat)}" onchange="setByPath('branches.${i}.lat', Number(this.value))" /></div>
+                <div><label class="label">Longitude</label><input type="number" step="any" class="input" value="${esc(b.lng)}" onchange="setByPath('branches.${i}.lng', Number(this.value))" /></div>
+                <div><label class="label">บริการ (คั่นด้วยลูกน้ำ ,)</label><input class="input" value="${esc((b.services || []).join(", "))}" onchange="setByPath('branches.${i}.services', this.value.split(',').map(x=>x.trim()).filter(Boolean))" /></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // 8. SALES TEAM
+    function renderTeam() {
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-heading text-2xl font-bold">ทีมที่ปรึกษาการขาย (${siteData.salesTeam.length} คน)</h2>
+            <button type="button" onclick="siteData.salesTeam.push({id:'sales-'+Date.now(),nameTh:'ชื่อที่ปรึกษาใหม่',nicknameTh:'',roleTh:'ที่ปรึกษาการขาย',branchNameTh:'สาขาสระกะเทียม (สนง.ใหญ่)',experienceYears:5,phone:'098-289-6888 กด 1',phoneHref:'tel:0982896888',lineUrl:'https://line.me/R/ti/p/@isuzutsh',specialtyTh:'',photo:'./public/assets/placeholders/team-avatar.svg'});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มที่ปรึกษา</button>
+          </div>
+          ${siteData.salesTeam.map((s, i) => `
+            <div class="card space-y-4">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                <h3 class="font-heading font-bold text-lg">${i + 1}. ${esc(s.nameTh)} (${esc(s.nicknameTh)})</h3>
+                <button type="button" onclick="if(confirm('ลบรายชื่อนี้?')){siteData.salesTeam.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบ</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div><label class="label">ชื่อ-นามสกุล</label><input class="input" value="${esc(s.nameTh)}" onchange="setByPath('salesTeam.${i}.nameTh', this.value)" /></div>
+                <div><label class="label">ชื่อเล่น</label><input class="input" value="${esc(s.nicknameTh)}" onchange="setByPath('salesTeam.${i}.nicknameTh', this.value)" /></div>
+                <div><label class="label">ตำแหน่ง</label><input class="input" value="${esc(s.roleTh)}" onchange="setByPath('salesTeam.${i}.roleTh', this.value)" /></div>
+                <div><label class="label">สาขาประจำ</label><input class="input" value="${esc(s.branchNameTh)}" onchange="setByPath('salesTeam.${i}.branchNameTh', this.value)" /></div>
+                <div><label class="label">ประสบการณ์ (ปี)</label><input type="number" class="input" value="${esc(s.experienceYears)}" onchange="setByPath('salesTeam.${i}.experienceYears', Number(this.value))" /></div>
+                <div><label class="label">เบอร์โทร</label><input class="input" value="${esc(s.phone)}" onchange="setByPath('salesTeam.${i}.phone', this.value)" /></div>
+                <div class="md:col-span-2"><label class="label">ความเชี่ยวชาญ</label><input class="input" value="${esc(s.specialtyTh)}" onchange="setByPath('salesTeam.${i}.specialtyTh', this.value)" /></div>
+                <div><label class="label">LINE URL</label><input class="input" value="${esc(s.lineUrl)}" onchange="setByPath('salesTeam.${i}.lineUrl', this.value)" /></div>
+                <div class="md:col-span-3">${imageFieldHtml(`salesTeam.${i}.photo`, "รูปโปรไฟล์")}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // 9. REVIEWS
+    function renderReviews() {
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-heading text-2xl font-bold">รีวิวลูกค้า (${siteData.reviews.length})</h2>
+            <button type="button" onclick="siteData.reviews.push({id:'rev-'+Date.now(),customerName:'คุณลูกค้า',occupation:'',modelPurchased:'ISUZU D-MAX',branchNameTh:'สาขาสระกะเทียม (สนง.ใหญ่)',rating:5,quote:'',deliveryDate:new Date().toISOString().slice(0,10),photo:'./public/assets/hero/tsh-cover.png'});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มรีวิว</button>
+          </div>
+          ${siteData.reviews.map((r, i) => `
+            <div class="card space-y-4">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                <h3 class="font-heading font-bold text-lg">${i + 1}. ${esc(r.customerName)}</h3>
+                <button type="button" onclick="if(confirm('ลบรีวิวนี้?')){siteData.reviews.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบ</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div><label class="label">ชื่อลูกค้า</label><input class="input" value="${esc(r.customerName)}" onchange="setByPath('reviews.${i}.customerName', this.value)" /></div>
+                <div><label class="label">อาชีพ / พื้นที่</label><input class="input" value="${esc(r.occupation)}" onchange="setByPath('reviews.${i}.occupation', this.value)" /></div>
+                <div><label class="label">รุ่นรถที่ออก</label><input class="input" value="${esc(r.modelPurchased)}" onchange="setByPath('reviews.${i}.modelPurchased', this.value)" /></div>
+                <div><label class="label">สาขา</label><input class="input" value="${esc(r.branchNameTh)}" onchange="setByPath('reviews.${i}.branchNameTh', this.value)" /></div>
+                <div><label class="label">คะแนน (1-5)</label><input type="number" min="1" max="5" class="input" value="${esc(r.rating)}" onchange="setByPath('reviews.${i}.rating', Number(this.value))" /></div>
+                <div><label class="label">วันที่ส่งมอบ</label><input type="date" class="input" value="${esc(r.deliveryDate)}" onchange="setByPath('reviews.${i}.deliveryDate', this.value)" /></div>
+                <div class="md:col-span-3"><label class="label">ข้อความรีวิว</label><textarea rows="2" class="input" onchange="setByPath('reviews.${i}.quote', this.value)">${esc(r.quote)}</textarea></div>
+                <div class="md:col-span-3">${imageFieldHtml(`reviews.${i}.photo`, "ภาพส่งมอบรถ")}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // 10. NEWS
+    function renderNews() {
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-heading text-2xl font-bold">ข่าวและบทความ (${siteData.news.length})</h2>
+            <button type="button" onclick="siteData.news.push({id:'news-'+Date.now(),title:'หัวข้อข่าวใหม่',excerpt:'',categoryLabelTh:'ข่าวกิจกรรม',publishedAt:new Date().toISOString().slice(0,10),image:'./public/assets/hero/tsh-cover.png',content:['เนื้อหาย่อหน้าแรก']});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มข่าวใหม่</button>
+          </div>
+          ${siteData.news.map((n, i) => `
+            <div class="card space-y-4">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                <h3 class="font-heading font-bold text-lg">${i + 1}. ${esc(n.title)}</h3>
+                <button type="button" onclick="if(confirm('ลบข่าวนี้?')){siteData.news.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบ</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-3"><label class="label">หัวข้อข่าว</label><input class="input" value="${esc(n.title)}" onchange="setByPath('news.${i}.title', this.value)" /></div>
+                <div><label class="label">หมวดหมู่</label><input class="input" value="${esc(n.categoryLabelTh)}" onchange="setByPath('news.${i}.categoryLabelTh', this.value)" /></div>
+                <div><label class="label">วันที่เผยแพร่</label><input type="date" class="input" value="${esc(n.publishedAt)}" onchange="setByPath('news.${i}.publishedAt', this.value)" /></div>
+                <div></div>
+                <div class="md:col-span-3"><label class="label">บทคัดย่อ</label><textarea rows="2" class="input" onchange="setByPath('news.${i}.excerpt', this.value)">${esc(n.excerpt)}</textarea></div>
+                <div class="md:col-span-3"><label class="label">เนื้อหาเต็ม (ขึ้นบรรทัดใหม่เพื่อแบ่งย่อหน้า)</label><textarea rows="4" class="input" onchange="setByPath('news.${i}.content', this.value.split('\\n').map(x=>x.trim()).filter(Boolean))">${esc((n.content || []).join("\n"))}</textarea></div>
+                <div class="md:col-span-3">${imageFieldHtml(`news.${i}.image`, "รูปปกข่าว")}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // 11. SETTINGS
+    async function changePassword(e) {
+      e.preventDefault();
+      const currentPassword = document.getElementById("pw-current").value;
+      const newPassword = document.getElementById("pw-new").value;
+      try {
+        await api("/api/auth/change-password", { method: "POST", body: JSON.stringify({ currentPassword, newPassword }) });
+        document.getElementById("pw-current").value = "";
+        document.getElementById("pw-new").value = "";
+        showToast("เปลี่ยนรหัสผ่านเรียบร้อยแล้ว");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function exportSiteJson() {
+      const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `isuzu-tsh-site-data-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importSiteJson(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.company || !parsed.models) throw new Error("รูปแบบไฟล์ JSON ไม่ถูกต้อง");
+          siteData = parsed;
+          markDirty();
+          renderTab();
+          showToast("นำเข้า JSON แล้ว กด 'บันทึกทั้งหมด' เพื่อยืนยัน");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function resetToDefault() {
+      if (!confirm("ต้องการรีเซ็ตข้อมูลเว็บไซต์ทั้งหมดกลับเป็นค่าเริ่มต้นใช่หรือไม่? (ระบบจะสำรองข้อมูลเดิมไว้ใน data/backups/)")) return;
+      try {
+        const res = await api("/api/site-data/reset", { method: "POST" });
+        siteData = res.data;
+        clearDirty();
+        renderTab();
+        showToast("รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นแล้ว");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function renderSettings() {
+      return `
+        <div class="space-y-6">
+          <h2 class="font-heading text-2xl font-bold">ตั้งค่าระบบ & สำรองข้อมูล</h2>
+
+          <form onsubmit="changePassword(event)" class="card max-w-lg space-y-4">
+            <h3 class="font-heading font-bold text-lg">เปลี่ยนรหัสผ่านผู้ดูแลระบบ</h3>
+            <div><label class="label">รหัสผ่านปัจจุบัน</label><input id="pw-current" type="password" class="input" required /></div>
+            <div><label class="label">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label><input id="pw-new" type="password" class="input" minlength="4" required /></div>
+            <button type="submit" class="btn btn-navy">บันทึกรหัสผ่านใหม่</button>
+          </form>
+
+          <div class="card space-y-4">
+            <h3 class="font-heading font-bold text-lg">สำรอง / นำเข้าข้อมูลเว็บไซต์ (JSON)</h3>
+            <p class="text-sm text-gray-500">ทุกครั้งที่กดบันทึก ระบบจะสำรองไฟล์อัตโนมัติเก็บไว้ใน <code>data/backups/</code> สูงสุด 20 เวอร์ชัน</p>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="exportSiteJson()" class="btn btn-navy">📥 ดาวน์โหลดไฟล์สำรอง (.json)</button>
+              <label class="btn btn-outline cursor-pointer">
+                📤 นำเข้าไฟล์สำรอง (.json)
+                <input type="file" accept="application/json" class="hidden" onchange="importSiteJson(this)" />
+              </label>
+              <button type="button" onclick="resetToDefault()" class="btn btn-danger">⚠️ รีเซ็ตกลับค่าเริ่มต้น</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Warn before leaving with unsaved changes
+    window.addEventListener("beforeunload", (e) => {
+      if (dirty) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    checkAuth();
+  </script>
+</body>
+</html>
