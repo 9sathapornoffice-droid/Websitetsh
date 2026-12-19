@@ -144,6 +144,7 @@
       { id: "dashboard", label: "ภาพรวมระบบ", icon: "📊" },
       { id: "leads", label: "ลูกค้าติดต่อ (Leads)", icon: "📩" },
       { id: "company", label: "ข้อมูลบริษัท & โซเชียล", icon: "🏢" },
+      { id: "appearance", label: "พื้นหลัง & ธีมหน้าเว็บ", icon: "🎨" },
       { id: "hero", label: "สไลด์หน้าแรก (Hero)", icon: "🖼️" },
       { id: "models", label: "รุ่นรถทั้งหมด (D-MAX / MU-X)", icon: "🚘" },
       { id: "promotions", label: "โปรโมชันประจำเดือน", icon: "🏷️" },
@@ -200,16 +201,38 @@
       return json;
     }
 
+    function notifySiteUpdated() {
+      const ts = String(Date.now());
+      try { localStorage.setItem("tsh_cms_updated", ts); } catch (_) {}
+      try {
+        if (typeof BroadcastChannel !== "undefined") {
+          const ch = new BroadcastChannel("tsh_cms_sync");
+          ch.postMessage({ type: "updated", ts });
+          ch.close();
+        }
+      } catch (_) {}
+    }
+
     // Deep path setter on siteData
     function setByPath(pathStr, value) {
       const parts = pathStr.split(".");
       let cur = siteData;
       for (let i = 0; i < parts.length - 1; i++) {
         const k = /^\d+$/.test(parts[i]) ? Number(parts[i]) : parts[i];
+        if (cur[k] == null || typeof cur[k] !== "object") {
+          cur[k] = /^\d+$/.test(parts[i + 1]) ? [] : {};
+        }
         cur = cur[k];
       }
       const last = /^\d+$/.test(parts[parts.length - 1]) ? Number(parts[parts.length - 1]) : parts[parts.length - 1];
       cur[last] = value;
+      // Keep company.heroBgImage and appearance.heroBgImage always in sync
+      if (pathStr === "company.heroBgImage") {
+        ensureAppearance().heroBgImage = value;
+      } else if (pathStr === "appearance.heroBgImage") {
+        if (!siteData.company) siteData.company = {};
+        siteData.company.heroBgImage = value;
+      }
       markDirty();
     }
 
@@ -235,7 +258,7 @@
               ${val ? `<img src="${esc(val)}" alt="preview" class="w-full h-full object-cover" onerror="this.style.opacity=0.2" />` : `<span class="text-[11px] text-gray-400">ไม่มีรูป</span>`}
             </div>
             <div class="flex-1 w-full space-y-2">
-              <input type="text" class="input text-xs" value="${esc(val)}" onchange="setByPath('${pathStr}', this.value); renderTab();" placeholder="./public/assets/..." />
+              <input type="text" class="input text-xs" value="${esc(val)}" oninput="setByPath('${pathStr}', this.value)" onchange="setByPath('${pathStr}', this.value); renderTab();" placeholder="./public/assets/..." />
               <div class="flex flex-wrap gap-2">
                 <label class="btn btn-navy btn-sm cursor-pointer">
                   📤 อัปโหลดรูปใหม่
@@ -352,17 +375,34 @@
     async function loadAllData() {
       const [sd, ld] = await Promise.all([api("/api/site-data"), api("/api/leads")]);
       siteData = sd;
+      const a = ensureAppearance();
+      if (siteData.company && a.heroBgImage !== undefined) {
+        siteData.company.heroBgImage = a.heroBgImage;
+      }
       leads = ld.leads || [];
       clearDirty();
     }
 
     async function saveSiteData() {
+      // Flush any active input before serializing
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+      const a = ensureAppearance();
+      if (siteData.company) {
+        if (a.heroBgImage === undefined && siteData.company.heroBgImage !== undefined) {
+          a.heroBgImage = siteData.company.heroBgImage;
+        } else if (a.heroBgImage !== undefined) {
+          siteData.company.heroBgImage = a.heroBgImage;
+        }
+      }
       const btn = document.getElementById("save-all-btn");
       btn.disabled = true;
       btn.textContent = "กำลังบันทึก...";
       try {
         await api("/api/site-data", { method: "PUT", body: JSON.stringify(siteData) });
         clearDirty();
+        notifySiteUpdated();
         showToast("บันทึกข้อมูลทั้งหมดเรียบร้อยแล้ว! หน้าเว็บอัปเดตทันที");
       } catch (err) {
         showToast("บันทึกไม่สำเร็จ: " + err.message, "error");
@@ -403,6 +443,7 @@
         case "dashboard": el.innerHTML = renderDashboard(); break;
         case "leads": el.innerHTML = renderLeads(); break;
         case "company": el.innerHTML = renderCompany(); break;
+        case "appearance": el.innerHTML = renderAppearance(); break;
         case "hero": el.innerHTML = renderHero(); break;
         case "models": el.innerHTML = renderModels(); break;
         case "promotions": el.innerHTML = renderPromotions(); break;
@@ -446,6 +487,7 @@
               <button type="button" onclick="switchTab('models')" class="btn btn-navy">🚘 แก้ไขราคารุ่นรถ / รูปภาพ</button>
               <button type="button" onclick="switchTab('promotions')" class="btn btn-outline">🏷️ เพิ่มโปรโมชันใหม่</button>
               <button type="button" onclick="switchTab('hero')" class="btn btn-outline">🖼️ เปลี่ยนสไลด์หน้าแรก</button>
+              <button type="button" onclick="switchTab('appearance')" class="btn btn-outline">🎨 แก้ไขพื้นหลังหน้าเว็บ</button>
               <button type="button" onclick="switchTab('company')" class="btn btn-outline">🏢 แก้เบอร์โทร / LINE / Facebook / TikTok</button>
               <a href="/" target="_blank" class="btn btn-primary">เปิดดูหน้าเว็บจริง ↗</a>
             </div>
@@ -569,26 +611,28 @@
         <div class="space-y-6">
           <h2 class="font-heading text-2xl font-bold">ข้อมูลบริษัท & ช่องทางโซเชียล</h2>
           <div class="card grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label class="label">ชื่อแบรนด์ (ไทย)</label><input class="input" value="${esc(c.brandNameTh)}" onchange="setByPath('company.brandNameTh', this.value)" /></div>
-            <div><label class="label">ชื่อแบรนด์ (อังกฤษ)</label><input class="input" value="${esc(c.brandNameEn)}" onchange="setByPath('company.brandNameEn', this.value)" /></div>
-            <div class="md:col-span-2"><label class="label">ชื่อนิติบุคคล</label><input class="input" value="${esc(c.legalNameTh)}" onchange="setByPath('company.legalNameTh', this.value)" /></div>
-            <div class="md:col-span-2"><label class="label">คำโปรย (Tagline)</label><input class="input" value="${esc(c.taglineTh)}" onchange="setByPath('company.taglineTh', this.value)" /></div>
-            <div class="md:col-span-2"><label class="label">คำอธิบายบริษัท</label><textarea rows="3" class="input" onchange="setByPath('company.shortDescriptionTh', this.value)">${esc(c.shortDescriptionTh)}</textarea></div>
-            <div><label class="label">เบอร์สายด่วน (แสดงผล)</label><input class="input" value="${esc(c.hotline)}" onchange="setByPath('company.hotline', this.value)" /></div>
-            <div><label class="label">ลิงก์โทรออก (tel:...)</label><input class="input" value="${esc(c.hotlineHref)}" onchange="setByPath('company.hotlineHref', this.value)" /></div>
-            <div><label class="label">ประสบการณ์ (ปี)</label><input type="number" class="input" value="${esc(c.yearsExperience)}" onchange="setByPath('company.yearsExperience', Number(this.value))" /></div>
-            <div><label class="label">ข้อความหมายเหตุราคา</label><input class="input" value="${esc(c.priceDisclaimerText)}" onchange="setByPath('company.priceDisclaimerText', this.value)" /></div>
+            <div><label class="label">ชื่อแบรนด์ (ไทย)</label><input class="input" value="${esc(c.brandNameTh)}" oninput="setByPath('company.brandNameTh', this.value)" /></div>
+            <div><label class="label">ชื่อแบรนด์ (อังกฤษ)</label><input class="input" value="${esc(c.brandNameEn)}" oninput="setByPath('company.brandNameEn', this.value)" /></div>
+            <div class="md:col-span-2"><label class="label">ชื่อนิติบุคคล</label><input class="input" value="${esc(c.legalNameTh)}" oninput="setByPath('company.legalNameTh', this.value)" /></div>
+            <div class="md:col-span-2"><label class="label">คำโปรย (Tagline)</label><input class="input" value="${esc(c.taglineTh)}" oninput="setByPath('company.taglineTh', this.value)" /></div>
+            <div class="md:col-span-2"><label class="label">คำอธิบายบริษัท</label><textarea rows="3" class="input" oninput="setByPath('company.shortDescriptionTh', this.value)">${esc(c.shortDescriptionTh)}</textarea></div>
+            <div class="md:col-span-2"><label class="label">ข้อความตัวแทนจำหน่ายแต่งตั้ง</label><input class="input" value="${esc(c.authorizedDealerText || "")}" oninput="setByPath('company.authorizedDealerText', this.value)" /></div>
+            <div><label class="label">เบอร์สายด่วน (แสดงผล)</label><input class="input" value="${esc(c.hotline)}" oninput="setByPath('company.hotline', this.value)" /></div>
+            <div><label class="label">ลิงก์โทรออก (tel:...)</label><input class="input" value="${esc(c.hotlineHref)}" oninput="setByPath('company.hotlineHref', this.value)" /></div>
+            <div><label class="label">ประสบการณ์ (ปี)</label><input type="number" class="input" value="${esc(c.yearsExperience)}" oninput="setByPath('company.yearsExperience', Number(this.value))" /></div>
+            <div><label class="label">ข้อความหมายเหตุราคา</label><input class="input" value="${esc(c.priceDisclaimerText)}" oninput="setByPath('company.priceDisclaimerText', this.value)" /></div>
+            <div class="md:col-span-2">${imageFieldHtml("company.heroBgImage", "รูปพื้นหลังส่วนหัวหน้าแรก (Hero Background)")}</div>
           </div>
 
           <div class="card space-y-4">
             <h3 class="font-heading font-bold text-lg">ช่องทางโซเชียลมีเดีย</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div><label class="label">LINE Official ID</label><input class="input" value="${esc(c.social.lineId || "")}" onchange="setByPath('company.social.lineId', this.value)" /></div>
-              <div><label class="label">LINE URL</label><input class="input" value="${esc(c.social.lineUrl || "")}" onchange="setByPath('company.social.lineUrl', this.value)" /></div>
-              <div><label class="label">ชื่อ Facebook</label><input class="input" value="${esc(c.social.facebookName || "")}" onchange="setByPath('company.social.facebookName', this.value)" /></div>
-              <div><label class="label">Facebook URL</label><input class="input" value="${esc(c.social.facebookUrl || "")}" onchange="setByPath('company.social.facebookUrl', this.value)" /></div>
-              <div><label class="label">TikTok ID</label><input class="input" value="${esc(c.social.tiktokId || "")}" onchange="setByPath('company.social.tiktokId', this.value)" /></div>
-              <div><label class="label">TikTok URL</label><input class="input" value="${esc(c.social.tiktokUrl || "")}" onchange="setByPath('company.social.tiktokUrl', this.value)" /></div>
+              <div><label class="label">LINE Official ID</label><input class="input" value="${esc(c.social.lineId || "")}" oninput="setByPath('company.social.lineId', this.value)" /></div>
+              <div><label class="label">LINE URL</label><input class="input" value="${esc(c.social.lineUrl || "")}" oninput="setByPath('company.social.lineUrl', this.value)" /></div>
+              <div><label class="label">ชื่อ Facebook</label><input class="input" value="${esc(c.social.facebookName || "")}" oninput="setByPath('company.social.facebookName', this.value)" /></div>
+              <div><label class="label">Facebook URL</label><input class="input" value="${esc(c.social.facebookUrl || "")}" oninput="setByPath('company.social.facebookUrl', this.value)" /></div>
+              <div><label class="label">TikTok ID</label><input class="input" value="${esc(c.social.tiktokId || "")}" oninput="setByPath('company.social.tiktokId', this.value)" /></div>
+              <div><label class="label">TikTok URL</label><input class="input" value="${esc(c.social.tiktokUrl || "")}" oninput="setByPath('company.social.tiktokUrl', this.value)" /></div>
             </div>
           </div>
 
@@ -600,9 +644,9 @@
             <div class="space-y-3">
               ${(c.highlights || []).map((h, i) => `
                 <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                  <div class="md:col-span-3"><label class="label">ตัวเลข/ค่าเด่น</label><input class="input" value="${esc(h.value)}" onchange="setByPath('company.highlights.${i}.value', this.value)" /></div>
-                  <div class="md:col-span-4"><label class="label">หัวข้อ</label><input class="input" value="${esc(h.label)}" onchange="setByPath('company.highlights.${i}.label', this.value)" /></div>
-                  <div class="md:col-span-4"><label class="label">รายละเอียด</label><input class="input" value="${esc(h.detail)}" onchange="setByPath('company.highlights.${i}.detail', this.value)" /></div>
+                  <div class="md:col-span-3"><label class="label">ตัวเลข/ค่าเด่น</label><input class="input" value="${esc(h.value)}" oninput="setByPath('company.highlights.${i}.value', this.value)" /></div>
+                  <div class="md:col-span-4"><label class="label">หัวข้อ</label><input class="input" value="${esc(h.label)}" oninput="setByPath('company.highlights.${i}.label', this.value)" /></div>
+                  <div class="md:col-span-4"><label class="label">รายละเอียด</label><input class="input" value="${esc(h.detail)}" oninput="setByPath('company.highlights.${i}.detail', this.value)" /></div>
                   <div class="md:col-span-1"><button type="button" onclick="siteData.company.highlights.splice(${i},1);markDirty();renderTab();" class="btn btn-danger btn-sm w-full">ลบ</button></div>
                 </div>
               `).join("")}
@@ -617,11 +661,164 @@
             <div class="space-y-3">
               ${(c.values || []).map((v, i) => `
                 <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                  <div class="md:col-span-4"><label class="label">หัวข้อ</label><input class="input" value="${esc(v.title)}" onchange="setByPath('company.values.${i}.title', this.value)" /></div>
-                  <div class="md:col-span-7"><label class="label">คำอธิบาย</label><input class="input" value="${esc(v.description)}" onchange="setByPath('company.values.${i}.description', this.value)" /></div>
+                  <div class="md:col-span-4"><label class="label">หัวข้อ</label><input class="input" value="${esc(v.title)}" oninput="setByPath('company.values.${i}.title', this.value)" /></div>
+                  <div class="md:col-span-7"><label class="label">คำอธิบาย</label><input class="input" value="${esc(v.description)}" oninput="setByPath('company.values.${i}.description', this.value)" /></div>
                   <div class="md:col-span-1"><button type="button" onclick="siteData.company.values.splice(${i},1);markDirty();renderTab();" class="btn btn-danger btn-sm w-full">ลบ</button></div>
                 </div>
               `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3.5 APPEARANCE / BACKGROUNDS
+    function ensureAppearance() {
+      if (!siteData.appearance) {
+        siteData.appearance = {
+          heroBgImage: siteData.company?.heroBgImage || "./public/assets/hero/tsh-showroom-bg.jpg?v=2",
+          heroBgOpacity: 40,
+          heroOverlayOpacity: 75,
+          heroBgPosition: "center",
+          showHeroGrid: true,
+          pageBgColor: "#FFFFFF",
+          sectionAltBgColor: "#F7F7F8",
+          darkBgColor: "#111318"
+        };
+      }
+      return siteData.appearance;
+    }
+
+    function resetAppearanceDefaults() {
+      siteData.appearance = {
+        heroBgImage: "./public/assets/hero/tsh-showroom-bg.jpg?v=2",
+        heroBgOpacity: 40,
+        heroOverlayOpacity: 75,
+        heroBgPosition: "center",
+        showHeroGrid: true,
+        pageBgColor: "#FFFFFF",
+        sectionAltBgColor: "#F7F7F8",
+        darkBgColor: "#111318"
+      };
+      if (siteData.company) siteData.company.heroBgImage = siteData.appearance.heroBgImage;
+      markDirty();
+      renderTab();
+      showToast("คืนค่าพื้นหลังเริ่มต้นแล้ว (กดบันทึกทั้งหมดเพื่อยืนยัน)");
+    }
+
+    function updateAppearancePreview() {
+      const a = ensureAppearance();
+      const box = document.getElementById("appearance-preview-box");
+      const img = document.getElementById("appearance-preview-img");
+      const overlay = document.getElementById("appearance-preview-overlay");
+      const bgOpVal = document.getElementById("hero-bg-opacity-val");
+      const ovOpVal = document.getElementById("hero-overlay-opacity-val");
+      const ov = Math.max(0, Math.min(95, Number(a.heroOverlayOpacity ?? 75))) / 100;
+      const imgOp = Math.max(0, Math.min(100, Number(a.heroBgOpacity ?? 40))) / 100;
+      if (box) box.style.background = a.darkBgColor || "#111318";
+      if (img) img.style.opacity = String(imgOp);
+      if (overlay) {
+        overlay.style.background = `linear-gradient(90deg, rgba(11,13,18,${Math.min(1, ov + 0.12).toFixed(2)}) 0%, rgba(11,13,18,${ov.toFixed(2)}) 55%, rgba(11,13,18,${Math.max(0, ov - 0.2).toFixed(2)}) 100%)`;
+      }
+      if (bgOpVal) bgOpVal.textContent = `${a.heroBgOpacity ?? 40}%`;
+      if (ovOpVal) ovOpVal.textContent = `${a.heroOverlayOpacity ?? 75}%`;
+    }
+
+    function syncAppearanceColor(key, value, peerId) {
+      setByPath("appearance." + key, value);
+      const peer = document.getElementById(peerId);
+      if (peer && /^#[0-9a-fA-F]{6}$/.test(value)) peer.value = value;
+      updateAppearancePreview();
+    }
+
+    function renderAppearance() {
+      const a = ensureAppearance();
+      const posMap = { center: "object-center", top: "object-top", bottom: "object-bottom" };
+      const ov = Math.max(0, Math.min(95, Number(a.heroOverlayOpacity ?? 75))) / 100;
+      const imgOp = Math.max(0, Math.min(100, Number(a.heroBgOpacity ?? 40))) / 100;
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-2xl font-bold">พื้นหลัง & ธีมหน้าเว็บ</h2>
+              <p class="text-sm text-gray-500">เปลี่ยนรูปพื้นหลังส่วนหัว ปรับความสว่าง/เฉดมืด ตำแหน่งภาพ และสีพื้นหลังหลักของเว็บไซต์</p>
+            </div>
+            <button type="button" onclick="resetAppearanceDefaults()" class="btn btn-outline btn-sm">↺ คืนค่าพื้นหลังเริ่มต้น</button>
+          </div>
+
+          <!-- Live Preview -->
+          <div class="card space-y-3">
+            <div class="text-xs font-bold text-gray-500">ตัวอย่างพื้นหลังส่วนหัวหน้าแรก (Preview)</div>
+            <div id="appearance-preview-box" class="relative rounded-xl overflow-hidden h-52 flex items-center px-6" style="background:${esc(a.darkBgColor || "#111318")}">
+              ${a.heroBgImage ? `<img id="appearance-preview-img" src="${esc(a.heroBgImage)}" alt="preview" class="absolute inset-0 w-full h-full object-cover ${posMap[a.heroBgPosition] || "object-center"}" style="opacity:${imgOp}" />` : ""}
+              <div id="appearance-preview-overlay" class="absolute inset-0" style="background:linear-gradient(90deg, rgba(11,13,18,${Math.min(1, ov + 0.12).toFixed(2)}) 0%, rgba(11,13,18,${ov.toFixed(2)}) 55%, rgba(11,13,18,${Math.max(0, ov - 0.2).toFixed(2)}) 100%)"></div>
+              <div class="relative z-10 text-white space-y-1.5 max-w-md">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-red">ISUZU TSH</span>
+                <div class="font-heading text-2xl font-bold">${esc(siteData.company?.brandNameTh || "อีซูซุ ตั้งเซียฮวด")}</div>
+                <p class="text-xs text-gray-200">${esc(siteData.company?.taglineTh || "")}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Background Controls -->
+          <div class="card space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-heading font-bold text-lg">1. พื้นหลังส่วนหัวหน้าแรก (Hero Section)</h3>
+              ${a.heroBgImage ? `<button type="button" onclick="setByPath('appearance.heroBgImage','');renderTab();" class="btn btn-danger btn-sm">ลบรูปพื้นหลัง</button>` : ""}
+            </div>
+            ${imageFieldHtml("appearance.heroBgImage", "รูปพื้นหลังส่วนหัวหน้าแรก")}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+              <div>
+                <label class="label">ความชัดของรูปพื้นหลัง: <span id="hero-bg-opacity-val" class="text-brand-red font-bold">${esc(a.heroBgOpacity ?? 40)}%</span></label>
+                <input type="range" min="0" max="100" step="5" value="${esc(a.heroBgOpacity ?? 40)}" class="w-full accent-brand-red" oninput="setByPath('appearance.heroBgOpacity', Number(this.value)); updateAppearancePreview();" />
+                <div class="flex justify-between text-[11px] text-gray-400"><span>จาง (0%)</span><span>ชัดเต็มที่ (100%)</span></div>
+              </div>
+              <div>
+                <label class="label">ความเข้มเฉดมืดทับรูป (ให้อ่านตัวหนังสือง่าย): <span id="hero-overlay-opacity-val" class="text-brand-red font-bold">${esc(a.heroOverlayOpacity ?? 75)}%</span></label>
+                <input type="range" min="0" max="95" step="5" value="${esc(a.heroOverlayOpacity ?? 75)}" class="w-full accent-brand-red" oninput="setByPath('appearance.heroOverlayOpacity', Number(this.value)); updateAppearancePreview();" />
+                <div class="flex justify-between text-[11px] text-gray-400"><span>สว่าง (0%)</span><span>เข้มมาก (95%)</span></div>
+              </div>
+              <div>
+                <label class="label">ตำแหน่งการจัดวางภาพ</label>
+                <select class="input" onchange="setByPath('appearance.heroBgPosition', this.value); renderTab();">
+                  <option value="center" ${a.heroBgPosition === "center" ? "selected" : ""}>กึ่งกลางภาพ (Center)</option>
+                  <option value="top" ${a.heroBgPosition === "top" ? "selected" : ""}>ชิดด้านบน (Top)</option>
+                  <option value="bottom" ${a.heroBgPosition === "bottom" ? "selected" : ""}>ชิดด้านล่าง (Bottom)</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2.5 pt-5">
+                <input id="toggle-hero-grid" type="checkbox" class="w-4 h-4 accent-brand-red" ${a.showHeroGrid !== false ? "checked" : ""} onchange="setByPath('appearance.showHeroGrid', this.checked); renderTab();" />
+                <label for="toggle-hero-grid" class="text-sm font-medium text-gray-700 cursor-pointer">แสดงลายเส้นตาราง (Grid Overlay) ทับพื้นหลัง</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Global Background Colors -->
+          <div class="card space-y-4">
+            <h3 class="font-heading font-bold text-lg">2. สีพื้นหลังหลักของเว็บไซต์</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-3 rounded-xl border border-gray-200 bg-gray-50 space-y-2">
+                <label class="label">สีพื้นหลังหน้าเว็บหลัก</label>
+                <div class="flex items-center gap-2">
+                  <input id="color-pageBg" type="color" class="w-10 h-10 rounded cursor-pointer border" value="${esc(a.pageBgColor || "#FFFFFF")}" oninput="syncAppearanceColor('pageBgColor', this.value, 'hex-pageBg')" />
+                  <input id="hex-pageBg" class="input text-xs font-mono" value="${esc(a.pageBgColor || "#FFFFFF")}" oninput="syncAppearanceColor('pageBgColor', this.value, 'color-pageBg')" />
+                </div>
+              </div>
+              <div class="p-3 rounded-xl border border-gray-200 bg-gray-50 space-y-2">
+                <label class="label">สีพื้นหลังสลับช่วง (Section อ่อน)</label>
+                <div class="flex items-center gap-2">
+                  <input id="color-sectionAlt" type="color" class="w-10 h-10 rounded cursor-pointer border" value="${esc(a.sectionAltBgColor || "#F7F7F8")}" oninput="syncAppearanceColor('sectionAltBgColor', this.value, 'hex-sectionAlt')" />
+                  <input id="hex-sectionAlt" class="input text-xs font-mono" value="${esc(a.sectionAltBgColor || "#F7F7F8")}" oninput="syncAppearanceColor('sectionAltBgColor', this.value, 'color-sectionAlt')" />
+                </div>
+              </div>
+              <div class="p-3 rounded-xl border border-gray-200 bg-gray-50 space-y-2">
+                <label class="label">สีพื้นหลังโซนเข้ม (Hero / Footer)</label>
+                <div class="flex items-center gap-2">
+                  <input id="color-darkBg" type="color" class="w-10 h-10 rounded cursor-pointer border" value="${esc(a.darkBgColor || "#111318")}" oninput="syncAppearanceColor('darkBgColor', this.value, 'hex-darkBg')" />
+                  <input id="hex-darkBg" class="input text-xs font-mono" value="${esc(a.darkBgColor || "#111318")}" oninput="syncAppearanceColor('darkBgColor', this.value, 'color-darkBg')" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -647,10 +844,10 @@
                 </div>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div><label class="label">แท็กด้านบน (Tag)</label><input class="input" value="${esc(s.tag)}" onchange="setByPath('heroSlides.${i}.tag', this.value)" /></div>
-                <div><label class="label">ลิงก์รุ่นรถ (modelSlug หรือเว้นว่าง)</label><input class="input" value="${esc(s.modelSlug || "")}" onchange="setByPath('heroSlides.${i}.modelSlug', this.value || null)" placeholder="เช่น isuzu-mu-x" /></div>
-                <div class="md:col-span-2"><label class="label">หัวข้อหลัก (Title)</label><input class="input" value="${esc(s.title)}" onchange="setByPath('heroSlides.${i}.title', this.value)" /></div>
-                <div class="md:col-span-2"><label class="label">คำอธิบาย (Subtitle)</label><textarea rows="2" class="input" onchange="setByPath('heroSlides.${i}.subtitle', this.value)">${esc(s.subtitle)}</textarea></div>
+                <div><label class="label">แท็กด้านบน (Tag)</label><input class="input" value="${esc(s.tag)}" oninput="setByPath('heroSlides.${i}.tag', this.value)" /></div>
+                <div><label class="label">ลิงก์รุ่นรถ (modelSlug หรือเว้นว่าง)</label><input class="input" value="${esc(s.modelSlug || "")}" oninput="setByPath('heroSlides.${i}.modelSlug', this.value || null)" placeholder="เช่น isuzu-mu-x" /></div>
+                <div class="md:col-span-2"><label class="label">หัวข้อหลัก (Title)</label><input class="input" value="${esc(s.title)}" oninput="setByPath('heroSlides.${i}.title', this.value)" /></div>
+                <div class="md:col-span-2"><label class="label">คำอธิบาย (Subtitle)</label><textarea rows="2" class="input" oninput="setByPath('heroSlides.${i}.subtitle', this.value)">${esc(s.subtitle)}</textarea></div>
                 <div class="md:col-span-2">${imageFieldHtml(`heroSlides.${i}.image`, "รูปสไลด์")}</div>
               </div>
               <div class="space-y-2 pt-2 border-t border-gray-100">
@@ -661,9 +858,9 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   ${(s.metrics || []).map((m, mi) => `
                     <div class="p-2.5 rounded-lg border border-gray-200 bg-gray-50 space-y-1.5">
-                      <input class="input text-xs" value="${esc(m.label)}" onchange="setByPath('heroSlides.${i}.metrics.${mi}.label', this.value)" placeholder="ชื่อช่อง" />
+                      <input class="input text-xs" value="${esc(m.label)}" oninput="setByPath('heroSlides.${i}.metrics.${mi}.label', this.value)" placeholder="ชื่อช่อง" />
                       <div class="flex gap-1">
-                        <input class="input text-xs font-bold" value="${esc(m.value)}" onchange="setByPath('heroSlides.${i}.metrics.${mi}.value', this.value)" placeholder="ค่า" />
+                        <input class="input text-xs font-bold" value="${esc(m.value)}" oninput="setByPath('heroSlides.${i}.metrics.${mi}.value', this.value)" placeholder="ค่า" />
                         <button type="button" onclick="siteData.heroSlides[${i}].metrics.splice(${mi},1);markDirty();renderTab();" class="btn btn-danger btn-sm">✕</button>
                       </div>
                     </div>
@@ -731,21 +928,21 @@
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div><label class="label">ชื่อรุ่น (ไทย)</label><input class="input" value="${esc(m.nameTh)}" onchange="setByPath('models.${selectedModelIdx}.nameTh', this.value)" /></div>
-                <div><label class="label">ชื่อรุ่น (อังกฤษ)</label><input class="input" value="${esc(m.name)}" onchange="setByPath('models.${selectedModelIdx}.name', this.value)" /></div>
+                <div><label class="label">ชื่อรุ่น (ไทย)</label><input class="input" value="${esc(m.nameTh)}" oninput="setByPath('models.${selectedModelIdx}.nameTh', this.value)" /></div>
+                <div><label class="label">ชื่อรุ่น (อังกฤษ)</label><input class="input" value="${esc(m.name)}" oninput="setByPath('models.${selectedModelIdx}.name', this.value)" /></div>
                 <div><label class="label">หมวดหมู่ (category)</label>
                   <select class="input" onchange="setByPath('models.${selectedModelIdx}.category', this.value)">
-                    ${["pickup-single","pickup-2door","pickup-4door","pickup-offroad","ppv"].map((cat) => `<option value="${cat}" ${m.category === cat ? "selected" : ""}>${cat}</option>`).join("")}
+                    ${Array.from(new Set(["pickup-single","pickup-2door","pickup-4door","pickup-4x4","pickup-offroad","ppv", m.category].filter(Boolean))).map((cat) => `<option value="${esc(cat)}" ${m.category === cat ? "selected" : ""}>${esc(cat)}</option>`).join("")}
                   </select>
                 </div>
-                <div><label class="label">ชื่อหมวดหมู่ (ไทย)</label><input class="input" value="${esc(m.categoryLabelTh)}" onchange="setByPath('models.${selectedModelIdx}.categoryLabelTh', this.value)" /></div>
-                <div><label class="label">ป้ายกำกับ (Badge)</label><input class="input" value="${esc(m.badge)}" onchange="setByPath('models.${selectedModelIdx}.badge', this.value)" /></div>
-                <div><label class="label">Slug (URL ID)</label><input class="input" value="${esc(m.slug)}" onchange="setByPath('models.${selectedModelIdx}.slug', this.value)" /></div>
-                <div><label class="label">ราคาเริ่มต้น (บาท)</label><input type="number" class="input font-bold" value="${esc(m.startingPrice)}" onchange="setByPath('models.${selectedModelIdx}.startingPrice', Number(this.value))" /></div>
-                <div><label class="label">ผ่อนเริ่มต้น (บาท/เดือน)</label><input type="number" class="input" value="${esc(m.monthlyEstimate)}" onchange="setByPath('models.${selectedModelIdx}.monthlyEstimate', Number(this.value))" /></div>
-                <div><label class="label">ลิงก์โบรชัวร์ PDF</label><input class="input" value="${esc(m.brochureUrl || "")}" onchange="setByPath('models.${selectedModelIdx}.brochureUrl', this.value)" /></div>
-                <div class="md:col-span-2 lg:col-span-3"><label class="label">คำโปรยสั้น (Tagline)</label><input class="input" value="${esc(m.taglineTh)}" onchange="setByPath('models.${selectedModelIdx}.taglineTh', this.value)" /></div>
-                <div class="md:col-span-2 lg:col-span-3"><label class="label">คำอธิบายเต็ม</label><textarea rows="3" class="input" onchange="setByPath('models.${selectedModelIdx}.descriptionTh', this.value)">${esc(m.descriptionTh)}</textarea></div>
+                <div><label class="label">ชื่อหมวดหมู่ (ไทย)</label><input class="input" value="${esc(m.categoryLabelTh)}" oninput="setByPath('models.${selectedModelIdx}.categoryLabelTh', this.value)" /></div>
+                <div><label class="label">ป้ายกำกับ (Badge)</label><input class="input" value="${esc(m.badge)}" oninput="setByPath('models.${selectedModelIdx}.badge', this.value)" /></div>
+                <div><label class="label">Slug (URL ID)</label><input class="input" value="${esc(m.slug)}" oninput="setByPath('models.${selectedModelIdx}.slug', this.value)" /></div>
+                <div><label class="label">ราคาเริ่มต้น (บาท)</label><input type="number" class="input font-bold" value="${esc(m.startingPrice)}" oninput="setByPath('models.${selectedModelIdx}.startingPrice', Number(this.value))" /></div>
+                <div><label class="label">ผ่อนเริ่มต้น (บาท/เดือน)</label><input type="number" class="input" value="${esc(m.monthlyEstimate)}" oninput="setByPath('models.${selectedModelIdx}.monthlyEstimate', Number(this.value))" /></div>
+                <div><label class="label">ลิงก์โบรชัวร์ PDF</label><input class="input" value="${esc(m.brochureUrl || "")}" oninput="setByPath('models.${selectedModelIdx}.brochureUrl', this.value)" /></div>
+                <div class="md:col-span-2 lg:col-span-3"><label class="label">คำโปรยสั้น (Tagline)</label><input class="input" value="${esc(m.taglineTh)}" oninput="setByPath('models.${selectedModelIdx}.taglineTh', this.value)" /></div>
+                <div class="md:col-span-2 lg:col-span-3"><label class="label">คำอธิบายเต็ม</label><textarea rows="3" class="input" oninput="setByPath('models.${selectedModelIdx}.descriptionTh', this.value)">${esc(m.descriptionTh)}</textarea></div>
                 <div class="md:col-span-2 lg:col-span-3">${imageFieldHtml(`models.${selectedModelIdx}.image`, "รูปหลักของรุ่น")}</div>
               </div>
 
@@ -753,12 +950,12 @@
               <div class="pt-4 border-t border-gray-100 space-y-3">
                 <h4 class="font-heading font-bold text-base">สเปกเด่น (Specs)</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  <div><label class="label">เครื่องยนต์</label><input class="input" value="${esc(m.specs.engine)}" onchange="setByPath('models.${selectedModelIdx}.specs.engine', this.value)" /></div>
-                  <div><label class="label">กำลังสูงสุด</label><input class="input" value="${esc(m.specs.maxPower)}" onchange="setByPath('models.${selectedModelIdx}.specs.maxPower', this.value)" /></div>
-                  <div><label class="label">แรงบิดสูงสุด</label><input class="input" value="${esc(m.specs.maxTorque)}" onchange="setByPath('models.${selectedModelIdx}.specs.maxTorque', this.value)" /></div>
-                  <div><label class="label">ระบบเกียร์</label><input class="input" value="${esc(m.specs.transmission)}" onchange="setByPath('models.${selectedModelIdx}.specs.transmission', this.value)" /></div>
-                  <div><label class="label">ระบบขับเคลื่อน</label><input class="input" value="${esc(m.specs.drivetrain)}" onchange="setByPath('models.${selectedModelIdx}.specs.drivetrain', this.value)" /></div>
-                  <div><label class="label">การรับประกัน</label><input class="input" value="${esc(m.specs.warranty)}" onchange="setByPath('models.${selectedModelIdx}.specs.warranty', this.value)" /></div>
+                  <div><label class="label">เครื่องยนต์</label><input class="input" value="${esc(m.specs.engine)}" oninput="setByPath('models.${selectedModelIdx}.specs.engine', this.value)" /></div>
+                  <div><label class="label">กำลังสูงสุด</label><input class="input" value="${esc(m.specs.maxPower)}" oninput="setByPath('models.${selectedModelIdx}.specs.maxPower', this.value)" /></div>
+                  <div><label class="label">แรงบิดสูงสุด</label><input class="input" value="${esc(m.specs.maxTorque)}" oninput="setByPath('models.${selectedModelIdx}.specs.maxTorque', this.value)" /></div>
+                  <div><label class="label">ระบบเกียร์</label><input class="input" value="${esc(m.specs.transmission)}" oninput="setByPath('models.${selectedModelIdx}.specs.transmission', this.value)" /></div>
+                  <div><label class="label">ระบบขับเคลื่อน</label><input class="input" value="${esc(m.specs.drivetrain)}" oninput="setByPath('models.${selectedModelIdx}.specs.drivetrain', this.value)" /></div>
+                  <div><label class="label">การรับประกัน</label><input class="input" value="${esc(m.specs.warranty)}" oninput="setByPath('models.${selectedModelIdx}.specs.warranty', this.value)" /></div>
                 </div>
               </div>
 
@@ -770,7 +967,7 @@
                 </div>
                 ${(m.keyFeatures || []).map((f, fi) => `
                   <div class="flex gap-2">
-                    <input class="input text-xs" value="${esc(f)}" onchange="setByPath('models.${selectedModelIdx}.keyFeatures.${fi}', this.value)" />
+                    <input class="input text-xs" value="${esc(f)}" oninput="setByPath('models.${selectedModelIdx}.keyFeatures.${fi}', this.value)" />
                     <button type="button" onclick="siteData.models[${selectedModelIdx}].keyFeatures.splice(${fi},1);markDirty();renderTab();" class="btn btn-danger btn-sm">ลบ</button>
                   </div>
                 `).join("")}
@@ -785,10 +982,10 @@
                 <div class="space-y-2.5">
                   ${(m.trims || []).map((t, ti) => `
                     <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
-                      <div class="md:col-span-3"><label class="label">ชื่อรุ่นย่อย</label><input class="input text-xs" value="${esc(t.name)}" onchange="setByPath('models.${selectedModelIdx}.trims.${ti}.name', this.value)" /></div>
-                      <div class="md:col-span-3"><label class="label">เครื่องยนต์</label><input class="input text-xs" value="${esc(t.engine)}" onchange="setByPath('models.${selectedModelIdx}.trims.${ti}.engine', this.value)" /></div>
-                      <div class="md:col-span-2"><label class="label">เกียร์</label><input class="input text-xs" value="${esc(t.transmission)}" onchange="setByPath('models.${selectedModelIdx}.trims.${ti}.transmission', this.value)" /></div>
-                      <div class="md:col-span-2"><label class="label">ราคา (บาท)</label><input type="number" class="input text-xs font-bold" value="${esc(t.price)}" onchange="setByPath('models.${selectedModelIdx}.trims.${ti}.price', Number(this.value))" /></div>
+                      <div class="md:col-span-3"><label class="label">ชื่อรุ่นย่อย</label><input class="input text-xs" value="${esc(t.name)}" oninput="setByPath('models.${selectedModelIdx}.trims.${ti}.name', this.value)" /></div>
+                      <div class="md:col-span-3"><label class="label">เครื่องยนต์</label><input class="input text-xs" value="${esc(t.engine)}" oninput="setByPath('models.${selectedModelIdx}.trims.${ti}.engine', this.value)" /></div>
+                      <div class="md:col-span-2"><label class="label">เกียร์</label><input class="input text-xs" value="${esc(t.transmission)}" oninput="setByPath('models.${selectedModelIdx}.trims.${ti}.transmission', this.value)" /></div>
+                      <div class="md:col-span-2"><label class="label">ราคา (บาท)</label><input type="number" class="input text-xs font-bold" value="${esc(t.price)}" oninput="setByPath('models.${selectedModelIdx}.trims.${ti}.price', Number(this.value))" /></div>
                       <div class="md:col-span-1 flex items-center gap-1 pb-1.5">
                         <input type="checkbox" ${t.isPopular ? "checked" : ""} onchange="setByPath('models.${selectedModelIdx}.trims.${ti}.isPopular', this.checked)" />
                         <span class="text-[11px]">ยอดนิยม</span>
@@ -808,9 +1005,9 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                   ${(m.colors || []).map((c, ci) => `
                     <div class="p-2.5 rounded-lg border border-gray-200 bg-gray-50 flex items-center gap-2">
-                      <input type="color" class="w-9 h-9 rounded cursor-pointer border" value="${esc(c.hex)}" onchange="setByPath('models.${selectedModelIdx}.colors.${ci}.hex', this.value)" />
-                      <input class="input text-xs flex-1" value="${esc(c.nameTh)}" onchange="setByPath('models.${selectedModelIdx}.colors.${ci}.nameTh', this.value)" placeholder="ชื่อสี" />
-                      <input type="number" class="input text-xs w-24" value="${esc(c.extraPrice || 0)}" onchange="setByPath('models.${selectedModelIdx}.colors.${ci}.extraPrice', Number(this.value) || undefined)" placeholder="+บาท" title="ค่าสีพิเศษ (บาท)" />
+                      <input type="color" class="w-9 h-9 rounded cursor-pointer border" value="${esc(c.hex)}" oninput="setByPath('models.${selectedModelIdx}.colors.${ci}.hex', this.value)" />
+                      <input class="input text-xs flex-1" value="${esc(c.nameTh)}" oninput="setByPath('models.${selectedModelIdx}.colors.${ci}.nameTh', this.value)" placeholder="ชื่อสี" />
+                      <input type="number" class="input text-xs w-24" value="${esc(c.extraPrice || 0)}" oninput="setByPath('models.${selectedModelIdx}.colors.${ci}.extraPrice', Number(this.value) || undefined)" placeholder="+บาท" title="ค่าสีพิเศษ (บาท)" />
                       <button type="button" onclick="siteData.models[${selectedModelIdx}].colors.splice(${ci},1);markDirty();renderTab();" class="btn btn-danger btn-sm">✕</button>
                     </div>
                   `).join("")}
@@ -847,9 +1044,9 @@
                     ${m.collection.map((col, ci) => `
                       <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 space-y-3">
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
-                          <div class="md:col-span-5"><label class="label">ชื่อการ์ด</label><input class="input text-xs" value="${esc(col.title)}" onchange="setByPath('models.${selectedModelIdx}.collection.${ci}.title', this.value)" /></div>
-                          <div class="md:col-span-5"><label class="label">คำอธิบายสั้น</label><input class="input text-xs" value="${esc(col.subtitle)}" onchange="setByPath('models.${selectedModelIdx}.collection.${ci}.subtitle', this.value)" /></div>
-                          <div class="md:col-span-1"><label class="label">รูป #</label><input type="number" class="input text-xs" value="${esc(col.galleryIdx || 0)}" onchange="setByPath('models.${selectedModelIdx}.collection.${ci}.galleryIdx', Number(this.value))" /></div>
+                          <div class="md:col-span-5"><label class="label">ชื่อการ์ด</label><input class="input text-xs" value="${esc(col.title)}" oninput="setByPath('models.${selectedModelIdx}.collection.${ci}.title', this.value)" /></div>
+                          <div class="md:col-span-5"><label class="label">คำอธิบายสั้น</label><input class="input text-xs" value="${esc(col.subtitle)}" oninput="setByPath('models.${selectedModelIdx}.collection.${ci}.subtitle', this.value)" /></div>
+                          <div class="md:col-span-1"><label class="label">รูป #</label><input type="number" class="input text-xs" value="${esc(col.galleryIdx || 0)}" oninput="setByPath('models.${selectedModelIdx}.collection.${ci}.galleryIdx', Number(this.value))" /></div>
                           <div class="md:col-span-1"><button type="button" onclick="siteData.models[${selectedModelIdx}].collection.splice(${ci},1);markDirty();renderTab();" class="btn btn-danger btn-sm w-full">ลบ</button></div>
                         </div>
                         ${imageFieldHtml(`models.${selectedModelIdx}.collection.${ci}.image`, "รูปการ์ดคอลเลกชัน")}
@@ -879,19 +1076,19 @@
                 <button type="button" onclick="if(confirm('ลบโปรโมชันนี้?')){siteData.promotions.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบ</button>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="md:col-span-2"><label class="label">ชื่อแคมเปญ</label><input class="input" value="${esc(p.title)}" onchange="setByPath('promotions.${i}.title', this.value)" /></div>
-                <div class="md:col-span-2"><label class="label">คำโปรยรอง</label><input class="input" value="${esc(p.subtitle)}" onchange="setByPath('promotions.${i}.subtitle', this.value)" /></div>
+                <div class="md:col-span-2"><label class="label">ชื่อแคมเปญ</label><input class="input" value="${esc(p.title)}" oninput="setByPath('promotions.${i}.title', this.value)" /></div>
+                <div class="md:col-span-2"><label class="label">คำโปรยรอง</label><input class="input" value="${esc(p.subtitle)}" oninput="setByPath('promotions.${i}.subtitle', this.value)" /></div>
                 <div><label class="label">หมวดหมู่ (category)</label>
                   <select class="input" onchange="setByPath('promotions.${i}.category', this.value)">
                     ${["general","pickup","ppv","service"].map((c) => `<option value="${c}" ${p.category === c ? "selected" : ""}>${c}</option>`).join("")}
                   </select>
                 </div>
-                <div><label class="label">ป้ายหมวดหมู่ (ไทย)</label><input class="input" value="${esc(p.categoryLabelTh)}" onchange="setByPath('promotions.${i}.categoryLabelTh', this.value)" /></div>
-                <div><label class="label">ข้อความไฮไลต์ (เช่น ดาวน์เริ่มต้น)</label><input class="input" value="${esc(p.highlightValue)}" onchange="setByPath('promotions.${i}.highlightValue', this.value)" /></div>
+                <div><label class="label">ป้ายหมวดหมู่ (ไทย)</label><input class="input" value="${esc(p.categoryLabelTh)}" oninput="setByPath('promotions.${i}.categoryLabelTh', this.value)" /></div>
+                <div><label class="label">ข้อความไฮไลต์ (เช่น ดาวน์เริ่มต้น)</label><input class="input" value="${esc(p.highlightValue)}" oninput="setByPath('promotions.${i}.highlightValue', this.value)" /></div>
                 <div><label class="label">วันหมดอายุ (YYYY-MM-DD)</label><input type="date" class="input" value="${esc(p.validUntil)}" onchange="setByPath('promotions.${i}.validUntil', this.value)" /></div>
-                <div class="md:col-span-2"><label class="label">รายละเอียด</label><textarea rows="2" class="input" onchange="setByPath('promotions.${i}.description', this.value)">${esc(p.description)}</textarea></div>
-                <div><label class="label">ข้อความปุ่ม CTA</label><input class="input" value="${esc(p.ctaLabel)}" onchange="setByPath('promotions.${i}.ctaLabel', this.value)" /></div>
-                <div><label class="label">เงื่อนไข (ขึ้นบรรทัดใหม่เพื่อแยกข้อ)</label><textarea rows="2" class="input text-xs" onchange="setByPath('promotions.${i}.conditions', this.value.split('\\n').map(x=>x.trim()).filter(Boolean))">${esc((p.conditions || []).join("\n"))}</textarea></div>
+                <div class="md:col-span-2"><label class="label">รายละเอียด</label><textarea rows="2" class="input" oninput="setByPath('promotions.${i}.description', this.value)">${esc(p.description)}</textarea></div>
+                <div><label class="label">ข้อความปุ่ม CTA</label><input class="input" value="${esc(p.ctaLabel)}" oninput="setByPath('promotions.${i}.ctaLabel', this.value)" /></div>
+                <div><label class="label">เงื่อนไข (ขึ้นบรรทัดใหม่เพื่อแยกข้อ)</label><textarea rows="2" class="input text-xs" oninput="setByPath('promotions.${i}.conditions', this.value.split('\\n').map(x=>x.trim()).filter(Boolean))">${esc((p.conditions || []).join("\n"))}</textarea></div>
                 <div class="md:col-span-2">${imageFieldHtml(`promotions.${i}.image`, "รูปแบนเนอร์โปรโมชัน")}</div>
               </div>
             </div>
@@ -906,7 +1103,7 @@
         <div class="space-y-5">
           <div class="flex items-center justify-between">
             <h2 class="font-heading text-2xl font-bold">สาขาทั้งหมด (${siteData.branches.length} สาขา)</h2>
-            <button type="button" onclick="siteData.branches.push({id:'branch-'+Date.now(),nameTh:'สาขาใหม่',province:'นครปฐม',isHeadquarters:false,addressTh:'',phoneDisplay:'098-289-6888',phoneHref:'tel:0982896888',extension:'กด 1',lineUrl:'https://line.me/R/ti/p/@isuzutsh',googleMapsUrl:'',lat:13.8,lng:100.0,salesHours:{open:'08:00',close:'17:00',daysOpen:[1,2,3,4,5,6],labelTh:'จันทร์ – เสาร์ 08:00 – 17:00 น.'},serviceHours:{open:'08:00',close:'17:00',daysOpen:[1,2,3,4,5,6],labelTh:'จันทร์ – เสาร์ 08:00 – 17:00 น.'},services:['โชว์รูมรถใหม่','ศูนย์บริการมาตรฐาน']});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มสาขา</button>
+            <button type="button" onclick="siteData.branches.push({id:'branch-'+Date.now(),nameTh:'สาขาใหม่',shortNameTh:'สาขาใหม่',isHeadquarters:false,addressTh:'',phone:'098-289-6888',phoneHref:'tel:0982896888',lineUrl:'https://line.me/R/ti/p/@isuzutsh',googleMapsUrl:'',coordinates:{lat:13.8,lng:100.0},salesHours:{open:'08:00',close:'17:00',daysOpen:[1,2,3,4,5,6],displayTh:'จันทร์ – เสาร์ 08:00 – 17:00 น.'},serviceHours:{open:'08:00',close:'17:00',daysOpen:[1,2,3,4,5,6],displayTh:'จันทร์ – เสาร์ 08:00 – 17:00 น.'},services:['โชว์รูมรถใหม่','ศูนย์บริการมาตรฐาน']});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มสาขา</button>
           </div>
           ${siteData.branches.map((b, i) => `
             <div class="card space-y-4">
@@ -915,17 +1112,17 @@
                 <button type="button" onclick="if(confirm('ลบสาขานี้?')){siteData.branches.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบ</button>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div><label class="label">ชื่อสาขา</label><input class="input" value="${esc(b.nameTh)}" onchange="setByPath('branches.${i}.nameTh', this.value)" /></div>
-                <div><label class="label">จังหวัด</label><input class="input" value="${esc(b.province)}" onchange="setByPath('branches.${i}.province', this.value)" /></div>
-                <div><label class="label">เบอร์โทรแสดงผล</label><input class="input" value="${esc(b.phoneDisplay)}" onchange="setByPath('branches.${i}.phoneDisplay', this.value)" /></div>
-                <div class="md:col-span-3"><label class="label">ที่อยู่</label><input class="input" value="${esc(b.addressTh)}" onchange="setByPath('branches.${i}.addressTh', this.value)" /></div>
-                <div><label class="label">เบอร์ต่อ (เช่น กด 1)</label><input class="input" value="${esc(b.extension)}" onchange="setByPath('branches.${i}.extension', this.value)" /></div>
-                <div><label class="label">เวลาทำการ (ข้อความแสดง)</label><input class="input" value="${esc(b.salesHours?.labelTh || "")}" onchange="setByPath('branches.${i}.salesHours.labelTh', this.value);setByPath('branches.${i}.serviceHours.labelTh', this.value)" /></div>
-                <div><label class="label">LINE URL</label><input class="input" value="${esc(b.lineUrl)}" onchange="setByPath('branches.${i}.lineUrl', this.value)" /></div>
-                <div class="md:col-span-3"><label class="label">Google Maps URL</label><input class="input" value="${esc(b.googleMapsUrl)}" onchange="setByPath('branches.${i}.googleMapsUrl', this.value)" /></div>
-                <div><label class="label">Latitude</label><input type="number" step="any" class="input" value="${esc(b.lat)}" onchange="setByPath('branches.${i}.lat', Number(this.value))" /></div>
-                <div><label class="label">Longitude</label><input type="number" step="any" class="input" value="${esc(b.lng)}" onchange="setByPath('branches.${i}.lng', Number(this.value))" /></div>
-                <div><label class="label">บริการ (คั่นด้วยลูกน้ำ ,)</label><input class="input" value="${esc((b.services || []).join(", "))}" onchange="setByPath('branches.${i}.services', this.value.split(',').map(x=>x.trim()).filter(Boolean))" /></div>
+                <div class="md:col-span-2"><label class="label">ชื่อสาขาเต็ม</label><input class="input" value="${esc(b.nameTh)}" oninput="setByPath('branches.${i}.nameTh', this.value)" /></div>
+                <div><label class="label">ชื่อย่อแท็บสาขา</label><input class="input" value="${esc(b.shortNameTh || b.nameTh || "")}" oninput="setByPath('branches.${i}.shortNameTh', this.value)" /></div>
+                <div><label class="label">เบอร์โทรแสดงผล (เช่น 098-289-6888 กด 1)</label><input class="input" value="${esc(b.phone || b.phoneDisplay || "")}" oninput="setByPath('branches.${i}.phone', this.value)" /></div>
+                <div><label class="label">ลิงก์โทรออก (tel:...)</label><input class="input" value="${esc(b.phoneHref || "")}" oninput="setByPath('branches.${i}.phoneHref', this.value)" /></div>
+                <div><label class="label">เวลาทำการ (ข้อความแสดง)</label><input class="input" value="${esc(b.salesHours?.displayTh || b.salesHours?.labelTh || "")}" oninput="setByPath('branches.${i}.salesHours.displayTh', this.value);setByPath('branches.${i}.serviceHours.displayTh', this.value)" /></div>
+                <div class="md:col-span-3"><label class="label">ที่อยู่</label><input class="input" value="${esc(b.addressTh)}" oninput="setByPath('branches.${i}.addressTh', this.value)" /></div>
+                <div><label class="label">LINE URL</label><input class="input" value="${esc(b.lineUrl || "")}" oninput="setByPath('branches.${i}.lineUrl', this.value)" /></div>
+                <div class="md:col-span-2"><label class="label">Google Maps URL</label><input class="input" value="${esc(b.googleMapsUrl || "")}" oninput="setByPath('branches.${i}.googleMapsUrl', this.value)" /></div>
+                <div><label class="label">Latitude</label><input type="number" step="any" class="input" value="${esc(b.coordinates?.lat ?? b.lat ?? "")}" oninput="setByPath('branches.${i}.coordinates.lat', Number(this.value))" /></div>
+                <div><label class="label">Longitude</label><input type="number" step="any" class="input" value="${esc(b.coordinates?.lng ?? b.lng ?? "")}" oninput="setByPath('branches.${i}.coordinates.lng', Number(this.value))" /></div>
+                <div><label class="label">บริการ (คั่นด้วยลูกน้ำ ,)</label><input class="input" value="${esc((b.services || []).join(", "))}" oninput="setByPath('branches.${i}.services', this.value.split(',').map(x=>x.trim()).filter(Boolean))" /></div>
               </div>
             </div>
           `).join("")}
@@ -935,6 +1132,7 @@
 
     // 8. SALES TEAM
     function renderTeam() {
+      if (!Array.isArray(siteData.salesTeam)) siteData.salesTeam = [];
       return `
         <div class="space-y-5">
           <div class="flex items-center justify-between">
@@ -948,14 +1146,14 @@
                 <button type="button" onclick="if(confirm('ลบรายชื่อนี้?')){siteData.salesTeam.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบ</button>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div><label class="label">ชื่อ-นามสกุล</label><input class="input" value="${esc(s.nameTh)}" onchange="setByPath('salesTeam.${i}.nameTh', this.value)" /></div>
-                <div><label class="label">ชื่อเล่น</label><input class="input" value="${esc(s.nicknameTh)}" onchange="setByPath('salesTeam.${i}.nicknameTh', this.value)" /></div>
-                <div><label class="label">ตำแหน่ง</label><input class="input" value="${esc(s.roleTh)}" onchange="setByPath('salesTeam.${i}.roleTh', this.value)" /></div>
-                <div><label class="label">สาขาประจำ</label><input class="input" value="${esc(s.branchNameTh)}" onchange="setByPath('salesTeam.${i}.branchNameTh', this.value)" /></div>
-                <div><label class="label">ประสบการณ์ (ปี)</label><input type="number" class="input" value="${esc(s.experienceYears)}" onchange="setByPath('salesTeam.${i}.experienceYears', Number(this.value))" /></div>
-                <div><label class="label">เบอร์โทร</label><input class="input" value="${esc(s.phone)}" onchange="setByPath('salesTeam.${i}.phone', this.value)" /></div>
-                <div class="md:col-span-2"><label class="label">ความเชี่ยวชาญ</label><input class="input" value="${esc(s.specialtyTh)}" onchange="setByPath('salesTeam.${i}.specialtyTh', this.value)" /></div>
-                <div><label class="label">LINE URL</label><input class="input" value="${esc(s.lineUrl)}" onchange="setByPath('salesTeam.${i}.lineUrl', this.value)" /></div>
+                <div><label class="label">ชื่อ-นามสกุล</label><input class="input" value="${esc(s.nameTh)}" oninput="setByPath('salesTeam.${i}.nameTh', this.value)" /></div>
+                <div><label class="label">ชื่อเล่น</label><input class="input" value="${esc(s.nicknameTh)}" oninput="setByPath('salesTeam.${i}.nicknameTh', this.value)" /></div>
+                <div><label class="label">ตำแหน่ง</label><input class="input" value="${esc(s.roleTh)}" oninput="setByPath('salesTeam.${i}.roleTh', this.value)" /></div>
+                <div><label class="label">สาขาประจำ</label><input class="input" value="${esc(s.branchNameTh)}" oninput="setByPath('salesTeam.${i}.branchNameTh', this.value)" /></div>
+                <div><label class="label">ประสบการณ์ (ปี)</label><input type="number" class="input" value="${esc(s.experienceYears)}" oninput="setByPath('salesTeam.${i}.experienceYears', Number(this.value))" /></div>
+                <div><label class="label">เบอร์โทร</label><input class="input" value="${esc(s.phone)}" oninput="setByPath('salesTeam.${i}.phone', this.value)" /></div>
+                <div class="md:col-span-2"><label class="label">ความเชี่ยวชาญ</label><input class="input" value="${esc(s.specialtyTh)}" oninput="setByPath('salesTeam.${i}.specialtyTh', this.value)" /></div>
+                <div><label class="label">LINE URL</label><input class="input" value="${esc(s.lineUrl)}" oninput="setByPath('salesTeam.${i}.lineUrl', this.value)" /></div>
                 <div class="md:col-span-3">${imageFieldHtml(`salesTeam.${i}.photo`, "รูปโปรไฟล์")}</div>
               </div>
             </div>
@@ -979,13 +1177,13 @@
                 <button type="button" onclick="if(confirm('ลบรีวิวนี้?')){siteData.reviews.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบ</button>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div><label class="label">ชื่อลูกค้า</label><input class="input" value="${esc(r.customerName)}" onchange="setByPath('reviews.${i}.customerName', this.value)" /></div>
-                <div><label class="label">อาชีพ / พื้นที่</label><input class="input" value="${esc(r.occupation)}" onchange="setByPath('reviews.${i}.occupation', this.value)" /></div>
-                <div><label class="label">รุ่นรถที่ออก</label><input class="input" value="${esc(r.modelPurchased)}" onchange="setByPath('reviews.${i}.modelPurchased', this.value)" /></div>
-                <div><label class="label">สาขา</label><input class="input" value="${esc(r.branchNameTh)}" onchange="setByPath('reviews.${i}.branchNameTh', this.value)" /></div>
-                <div><label class="label">คะแนน (1-5)</label><input type="number" min="1" max="5" class="input" value="${esc(r.rating)}" onchange="setByPath('reviews.${i}.rating', Number(this.value))" /></div>
+                <div><label class="label">ชื่อลูกค้า</label><input class="input" value="${esc(r.customerName)}" oninput="setByPath('reviews.${i}.customerName', this.value)" /></div>
+                <div><label class="label">อาชีพ / พื้นที่</label><input class="input" value="${esc(r.occupation)}" oninput="setByPath('reviews.${i}.occupation', this.value)" /></div>
+                <div><label class="label">รุ่นรถที่ออก</label><input class="input" value="${esc(r.modelPurchased)}" oninput="setByPath('reviews.${i}.modelPurchased', this.value)" /></div>
+                <div><label class="label">สาขา</label><input class="input" value="${esc(r.branchNameTh)}" oninput="setByPath('reviews.${i}.branchNameTh', this.value)" /></div>
+                <div><label class="label">คะแนน (1-5)</label><input type="number" min="1" max="5" class="input" value="${esc(r.rating)}" oninput="setByPath('reviews.${i}.rating', Number(this.value))" /></div>
                 <div><label class="label">วันที่ส่งมอบ</label><input type="date" class="input" value="${esc(r.deliveryDate)}" onchange="setByPath('reviews.${i}.deliveryDate', this.value)" /></div>
-                <div class="md:col-span-3"><label class="label">ข้อความรีวิว</label><textarea rows="2" class="input" onchange="setByPath('reviews.${i}.quote', this.value)">${esc(r.quote)}</textarea></div>
+                <div class="md:col-span-3"><label class="label">ข้อความรีวิว</label><textarea rows="2" class="input" oninput="setByPath('reviews.${i}.quote', this.value)">${esc(r.quote)}</textarea></div>
                 <div class="md:col-span-3">${imageFieldHtml(`reviews.${i}.photo`, "ภาพส่งมอบรถ")}</div>
               </div>
             </div>
@@ -1009,12 +1207,12 @@
                 <button type="button" onclick="if(confirm('ลบข่าวนี้?')){siteData.news.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบ</button>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="md:col-span-3"><label class="label">หัวข้อข่าว</label><input class="input" value="${esc(n.title)}" onchange="setByPath('news.${i}.title', this.value)" /></div>
-                <div><label class="label">หมวดหมู่</label><input class="input" value="${esc(n.categoryLabelTh)}" onchange="setByPath('news.${i}.categoryLabelTh', this.value)" /></div>
+                <div class="md:col-span-3"><label class="label">หัวข้อข่าว</label><input class="input" value="${esc(n.title)}" oninput="setByPath('news.${i}.title', this.value)" /></div>
+                <div><label class="label">หมวดหมู่</label><input class="input" value="${esc(n.categoryLabelTh)}" oninput="setByPath('news.${i}.categoryLabelTh', this.value)" /></div>
                 <div><label class="label">วันที่เผยแพร่</label><input type="date" class="input" value="${esc(n.publishedAt)}" onchange="setByPath('news.${i}.publishedAt', this.value)" /></div>
                 <div></div>
-                <div class="md:col-span-3"><label class="label">บทคัดย่อ</label><textarea rows="2" class="input" onchange="setByPath('news.${i}.excerpt', this.value)">${esc(n.excerpt)}</textarea></div>
-                <div class="md:col-span-3"><label class="label">เนื้อหาเต็ม (ขึ้นบรรทัดใหม่เพื่อแบ่งย่อหน้า)</label><textarea rows="4" class="input" onchange="setByPath('news.${i}.content', this.value.split('\\n').map(x=>x.trim()).filter(Boolean))">${esc((n.content || []).join("\n"))}</textarea></div>
+                <div class="md:col-span-3"><label class="label">บทคัดย่อ</label><textarea rows="2" class="input" oninput="setByPath('news.${i}.excerpt', this.value)">${esc(n.excerpt)}</textarea></div>
+                <div class="md:col-span-3"><label class="label">เนื้อหาเต็ม (ขึ้นบรรทัดใหม่เพื่อแบ่งย่อหน้า)</label><textarea rows="4" class="input" oninput="setByPath('news.${i}.content', this.value.split('\\n').map(x=>x.trim()).filter(Boolean))">${esc((n.content || []).join("\n"))}</textarea></div>
                 <div class="md:col-span-3">${imageFieldHtml(`news.${i}.image`, "รูปปกข่าว")}</div>
               </div>
             </div>
@@ -1071,6 +1269,7 @@
         const res = await api("/api/site-data/reset", { method: "POST" });
         siteData = res.data;
         clearDirty();
+        notifySiteUpdated();
         renderTab();
         showToast("รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นแล้ว");
       } catch (err) {

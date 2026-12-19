@@ -1,6 +1,6 @@
 {
   "company": {
-    "brandNameTh": "อีซูซุ ตั้งเซียฮวด",
+    "brandNameTh": "อีซูซุตั้งเซียฮวด",
     "brandNameEn": "ISUZU TSH",
     "legalNameTh": "บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด",
     "taglineTh": "โชว์รูมและศูนย์บริการมาตรฐานอีซูซุ ครอบคลุม 5 สาขา นครปฐม–ราชบุรี",
@@ -53,7 +53,8 @@
         "title": "เข้าใจทุกอาชีพในพื้นที่",
         "description": "ออกแบบเงื่อนไขไฟแนนซ์ให้เหมาะทั้งพนักงานประจำ เจ้าของกิจการ เกษตรกร และงานขนส่ง"
       }
-    ]
+    ],
+    "heroBgImage": "./public/assets/uploads/1797653771450-messageimage_1797649454978.jpg"
   },
   "heroSlides": [
     {
@@ -1044,5 +1045,69 @@
         "ผู้ร่วมงานสามารถทดลองขับบนเส้นทางจริง พร้อมรับการประเมินค่างวดและตรวจสอบสิทธิ์โปรโมชันประจำเดือนได้ทันทีที่โชว์รูมทั้ง 5 สาขา"
       ]
     }
-  ]
+  ],
+  "salesTeam": [
+    {
+      "id": "sales-01",
+      "nameTh": "คุณสมชาย วัฒนากิจ",
+      "nicknameTh": "ต้น",
+      "roleTh": "ที่ปรึกษาการขายอาวุโส",
+      "branchNameTh": "สาขาสระกะเทียม (สนง.ใหญ่)",
+      "experienceYears": 11,
+      "phone": "098-289-6888 กด 1",
+      "phoneHref": "tel:0982896888",
+      "lineUrl": "https://line.me/R/ti/p/@isuzutsh",
+      "specialtyTh": "เชี่ยวชาญวางแผนไฟแนนซ์กระบะ D-MAX และรถต่อตู้เพื่อธุรกิจ",
+      "photo": "./public/assets/placeholders/team-avatar.svg"
+    },
+    {
+      "id": "sales-02",
+      "nameTh": "คุณพิมพ์ชนก ศรีสุวรรณ",
+      "nicknameTh": "มิ้นท์",
+      "roleTh": "ที่ปรึกษาการขาย",
+      "branchNameTh": "สาขาศูนย์การค้าตั้งเซียฮวด",
+      "experienceYears": 7,
+      "phone": "098-289-6888 กด 4",
+      "phoneHref": "tel:0982896888",
+      "lineUrl": "https://line.me/R/ti/p/@isuzutsh",
+      "specialtyTh": "ดูแลลูกค้ารถครอบครัว MU-X และประเมินเทิร์นรถเก่า",
+      "photo": "./public/assets/placeholders/team-avatar.svg"
+    },
+    {
+      "id": "sales-03",
+      "nameTh": "คุณณัฐพล รัตนโชติ",
+      "nicknameTh": "บอย",
+      "roleTh": "ที่ปรึกษาการขาย",
+      "branchNameTh": "สาขากำแพงแสน",
+      "experienceYears": 9,
+      "phone": "098-289-6888 กด 3",
+      "phoneHref": "tel:0982896888",
+      "lineUrl": "https://line.me/R/ti/p/@isuzutsh",
+      "specialtyTh": "ให้คำปรึกษาสินเชื่อเกษตรกร รถทำกิน และฟลีทรถบริษัท",
+      "photo": "./public/assets/placeholders/team-avatar.svg"
+    },
+    {
+      "id": "sales-04",
+      "nameTh": "คุณกนกวรรณ แสงทอง",
+      "nicknameTh": "แนน",
+      "roleTh": "ที่ปรึกษาการขาย",
+      "branchNameTh": "สาขาราชบุรี",
+      "experienceYears": 6,
+      "phone": "098-289-6888 กด 5",
+      "phoneHref": "tel:0982896888",
+      "lineUrl": "https://line.me/R/ti/p/@isuzutsh",
+      "specialtyTh": "ดูแลลูกค้าพื้นที่ราชบุรี อนุมัติไฟแนนซ์ไวและส่งมอบถึงบ้าน",
+      "photo": "./public/assets/placeholders/team-avatar.svg"
+    }
+  ],
+  "appearance": {
+    "heroBgImage": "./public/assets/uploads/1797653771450-messageimage_1797649454978.jpg",
+    "heroBgOpacity": 100,
+    "heroOverlayOpacity": 40,
+    "heroBgPosition": "center",
+    "showHeroGrid": false,
+    "pageBgColor": "#FFFFFF",
+    "sectionAltBgColor": "#F7F7F8",
+    "darkBgColor": "#111318"
+  }
 }

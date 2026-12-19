@@ -155,7 +155,7 @@
 </head>
 <body class="bg-surface-white text-ink-primary">
   <!-- 1. TOP UTILITY BAR -->
-  <div class="bg-surface-obsidian text-ink-inverse border-b border-line-dark text-xs sm:text-sm">
+  <div id="topbar" class="bg-surface-obsidian text-ink-inverse border-b border-line-dark text-xs sm:text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <span id="topbar-status" class="inline-flex items-center gap-1.5 font-medium truncate">
@@ -163,25 +163,25 @@
           <span>กำลังตรวจสอบเวลาทำการ...</span>
         </span>
         <span class="hidden md:inline text-white/25">|</span>
-        <a href="#branches" class="hidden md:inline text-ink-inverse-muted hover:text-white transition-colors truncate">
+        <a id="topbar-branches-link" href="#branches" class="hidden md:inline text-ink-inverse-muted hover:text-white transition-colors truncate">
           5 สาขา นครปฐม–ราชบุรี
         </a>
       </div>
       <div class="flex items-center gap-3 sm:gap-5 shrink-0">
-        <a href="tel:0982896888" class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-brand-red-bright transition-colors tabular-price">
+        <a id="topbar-hotline" href="tel:0982896888" class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-brand-red-bright transition-colors tabular-price">
           <svg class="w-3.5 h-3.5 text-brand-red-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          098-289-6888
+          <span id="topbar-hotline-text">098-289-6888</span>
         </a>
-        <a href="https://line.me/R/ti/p/@isuzutsh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-[#3AE374] hover:text-white transition-colors">
-          <span>LINE @ISUZUTSH</span>
+        <a id="topbar-line" href="https://line.me/R/ti/p/@isuzutsh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-[#3AE374] hover:text-white transition-colors">
+          <span id="topbar-line-text">LINE @ISUZUTSH</span>
         </a>
-        <a href="https://www.facebook.com/Isuzutsh?locale=th_TH" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 font-semibold text-[#60A5FA] hover:text-white transition-colors">
+        <a id="topbar-facebook" href="https://www.facebook.com/Isuzutsh?locale=th_TH" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 font-semibold text-[#60A5FA] hover:text-white transition-colors">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.77l-.44 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
-          <span>Facebook</span>
+          <span id="topbar-facebook-text">Facebook</span>
         </a>
-        <a href="https://www.tiktok.com/@isuzu_tsh?_r=1&_t=ZS-9CLYPbUkCmX" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 font-semibold text-white/90 hover:text-white transition-colors">
+        <a id="topbar-tiktok" href="https://www.tiktok.com/@isuzu_tsh?_r=1&_t=ZS-9CLYPbUkCmX" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 font-semibold text-white/90 hover:text-white transition-colors">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-          <span>TikTok</span>
+          <span id="topbar-tiktok-text">TikTok</span>
         </a>
       </div>
     </div>
@@ -196,10 +196,10 @@
           TSH
         </span>
         <div class="leading-tight">
-          <div class="font-heading text-base sm:text-lg font-bold text-ink-primary group-hover:text-brand-red transition-colors">
+          <div id="nav-brand-name" class="font-heading text-base sm:text-lg font-bold text-ink-primary group-hover:text-brand-red transition-colors">
             อีซูซุ ตั้งเซียฮวด
           </div>
-          <div class="text-[11px] font-medium text-ink-secondary">
+          <div id="nav-brand-sub" class="text-[11px] font-medium text-ink-secondary">
             ISUZU TSH • นครปฐม–ราชบุรี
           </div>
         </div>
@@ -244,7 +244,9 @@
   <main id="top">
     <!-- SECTION 1: HERO SLIDER -->
     <section id="hero" aria-label="ไฮไลต์รุ่นรถและข้อเสนอพิเศษ" class="relative overflow-hidden bg-surface-obsidian text-ink-inverse studio-backdrop-dark border-b border-line-dark">
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 hero-grid-bg"></div>
+      <img id="hero-bg-img" src="./public/assets/hero/tsh-showroom-bg.jpg?v=2" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-40" />
+      <div id="hero-bg-overlay" aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0D12]/88 via-[#0B0D12]/70 to-[#0B0D12]/50"></div>
+      <div id="hero-bg-grid" aria-hidden="true" class="pointer-events-none absolute inset-0 hero-grid-bg opacity-60"></div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
         <div id="hero-slide-content" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[460px]"></div>
 
@@ -323,7 +325,7 @@
         </div>
 
         <div id="qf-results" class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-        <p class="mt-5 text-xs text-ink-muted">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
+        <p class="mt-5 text-xs text-ink-muted cms-price-disclaimer">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
       </div>
     </section>
 
@@ -351,7 +353,7 @@
         </div>
 
         <div id="popular-models-grid" class="mt-10"></div>
-        <p class="mt-6 text-xs text-ink-muted">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
+        <p class="mt-6 text-xs text-ink-muted cms-price-disclaimer">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
       </div>
     </section>
 
@@ -363,7 +365,7 @@
             <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
               โปรโมชันประจำเดือน
             </h2>
-            <p class="text-sm sm:text-base text-ink-secondary">
+            <p id="promo-section-sub" class="text-sm sm:text-base text-ink-secondary">
               ข้อเสนอพิเศษสำหรับลูกค้าออกรถใหม่และนัดหมายศูนย์บริการที่ อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา
             </p>
           </div>
@@ -371,7 +373,7 @@
         </div>
 
         <div id="promotions-container" class="mt-10 space-y-6"></div>
-        <p class="mt-6 text-xs text-ink-muted">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
+        <p class="mt-6 text-xs text-ink-muted cms-price-disclaimer">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
       </div>
     </section>
 
@@ -481,7 +483,7 @@
                 ปรึกษาไฟแนนซ์ทาง LINE @ISUZUTSH
               </a>
               <p class="text-xs text-ink-muted leading-relaxed">
-                *ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า ผลคำนวณเป็นการประมาณการเบื้องต้น เงื่อนไขจริงขึ้นอยู่กับการอนุมัติของสถาบันการเงิน
+                <span class="cms-price-disclaimer">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</span> ผลคำนวณเป็นการประมาณการเบื้องต้น เงื่อนไขจริงขึ้นอยู่กับการอนุมัติของสถาบันการเงิน
               </p>
             </div>
           </div>
@@ -495,7 +497,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div class="lg:col-span-5 space-y-6">
             <div class="space-y-2.5">
-              <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
+              <h2 id="why-heading" class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
                 ทำไมต้องออกรถกับ อีซูซุ ตั้งเซียฮวด
               </h2>
               <p id="why-desc" class="text-sm sm:text-base text-ink-secondary leading-relaxed"></p>
@@ -503,7 +505,7 @@
 
             <div class="inline-flex items-center gap-2 rounded-lg bg-brand-navy-surface px-3.5 py-2.5 text-xs sm:text-sm font-medium text-brand-navy">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              <span>ตัวแทนจำหน่ายที่ได้รับการแต่งตั้งโดย บริษัท ตรีเพชรอีซูซุเซลส์ จำกัด</span>
+              <span id="why-authorized-text">ตัวแทนจำหน่ายที่ได้รับการแต่งตั้งโดย บริษัท ตรีเพชรอีซูซุเซลส์ จำกัด</span>
             </div>
 
             <div id="why-values" class="divide-y divide-line-subtle border-y border-line-subtle"></div>
@@ -670,14 +672,14 @@
           <div class="flex items-center gap-3">
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-brand-red text-white font-heading font-bold text-sm">TSH</span>
             <div>
-              <div class="font-heading text-lg font-bold text-white">อีซูซุ ตั้งเซียฮวด (ISUZU TSH)</div>
-              <div class="text-xs text-ink-inverse-muted">บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด</div>
+              <div id="footer-brand-title" class="font-heading text-lg font-bold text-white">อีซูซุ ตั้งเซียฮวด (ISUZU TSH)</div>
+              <div id="footer-legal-name" class="text-xs text-ink-inverse-muted">บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด</div>
             </div>
           </div>
-          <p class="text-sm text-ink-inverse-muted leading-relaxed">
+          <p id="footer-tagline" class="text-sm text-ink-inverse-muted leading-relaxed">
             โชว์รูมและศูนย์บริการมาตรฐานอีซูซุ ครอบคลุม 5 สาขาในจังหวัดนครปฐมและราชบุรี พร้อมดูแลตั้งแต่เลือกซื้อ ไฟแนนซ์ ไปจนถึงบริการหลังการขายครบวงจร
           </p>
-          <p class="text-xs font-medium text-brand-gold">
+          <p id="footer-authorized-text" class="text-xs font-medium text-brand-gold">
             ตัวแทนจำหน่ายที่ได้รับการแต่งตั้งโดย บริษัท ตรีเพชรอีซูซุเซลส์ จำกัด
           </p>
         </div>
@@ -697,10 +699,10 @@
         <div class="md:col-span-4 space-y-3">
           <h3 class="font-heading text-base font-bold text-white">ช่องทางติดต่อกลาง</h3>
           <ul class="space-y-2 text-sm text-ink-inverse-muted">
-            <li>สายด่วน: <a href="tel:0982896888" class="tabular-price font-semibold text-white hover:text-brand-red-bright">098-289-6888</a> (กด 1–5 เลือกสาขา)</li>
-            <li>LINE Official: <a href="https://line.me/R/ti/p/@isuzutsh" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#3AE374] hover:underline">@ISUZUTSH</a></li>
-            <li>Facebook: <a href="https://www.facebook.com/Isuzutsh?locale=th_TH" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#60A5FA] hover:underline">ISUZU TSH (@Isuzutsh)</a></li>
-            <li>TikTok: <a href="https://www.tiktok.com/@isuzu_tsh?_r=1&_t=ZS-9CLYPbUkCmX" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:underline">@isuzu_tsh</a></li>
+            <li>สายด่วน: <a id="footer-hotline" href="tel:0982896888" class="tabular-price font-semibold text-white hover:text-brand-red-bright">098-289-6888</a> (กด 1–5 เลือกสาขา)</li>
+            <li>LINE Official: <a id="footer-line" href="https://line.me/R/ti/p/@isuzutsh" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#3AE374] hover:underline">@ISUZUTSH</a></li>
+            <li>Facebook: <a id="footer-facebook" href="https://www.facebook.com/Isuzutsh?locale=th_TH" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#60A5FA] hover:underline">ISUZU TSH (@Isuzutsh)</a></li>
+            <li>TikTok: <a id="footer-tiktok" href="https://www.tiktok.com/@isuzu_tsh?_r=1&_t=ZS-9CLYPbUkCmX" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:underline">@isuzu_tsh</a></li>
             <li>YouTube: <span class="text-white font-medium">ISUZUTSH</span></li>
             <li>เวลาทำการ: จันทร์ – เสาร์ 08:00 – 17:00 น.</li>
           </ul>
@@ -708,9 +710,9 @@
       </div>
 
       <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-ink-inverse-muted">
-        <p>© 2026 บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด — ตัวแทนจำหน่ายที่ได้รับการแต่งตั้งโดย บริษัท ตรีเพชรอีซูซุเซลส์ จำกัด</p>
+        <p id="footer-copyright">© 2026 บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด — ตัวแทนจำหน่ายที่ได้รับการแต่งตั้งโดย บริษัท ตรีเพชรอีซูซุเซลส์ จำกัด</p>
         <div class="flex items-center gap-4">
-          <p>*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
+          <p class="cms-price-disclaimer">*ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งล่วงหน้า</p>
           <a href="/admin" class="text-white/50 hover:text-white transition-colors underline">หลังบ้าน (CMS)</a>
         </div>
       </div>
@@ -736,21 +738,21 @@
   <!-- DESKTOP FLOATING CONTACT WIDGETS -->
   <div id="floating-contact-wrap" class="hidden lg:flex fixed right-5 bottom-6 z-40 flex-col items-end gap-2.5">
     <div id="floating-contact-menu" class="hidden flex-col items-end gap-2.5">
-      <a href="https://www.tiktok.com/@isuzu_tsh?_r=1&_t=ZS-9CLYPbUkCmX" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-surface-obsidian hover:bg-surface-charcoal border border-white/15 text-white px-4 py-3 text-sm font-semibold shadow-card-hover transition-transform hover:-translate-y-0.5">
+      <a id="float-tiktok" href="https://www.tiktok.com/@isuzu_tsh?_r=1&_t=ZS-9CLYPbUkCmX" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-surface-obsidian hover:bg-surface-charcoal border border-white/15 text-white px-4 py-3 text-sm font-semibold shadow-card-hover transition-transform hover:-translate-y-0.5">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-        TikTok @isuzu_tsh
+        <span id="float-tiktok-text">TikTok @isuzu_tsh</span>
       </a>
-      <a href="https://www.facebook.com/Isuzutsh?locale=th_TH" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#1877F2] hover:bg-[#166FE5] text-white px-4 py-3 text-sm font-semibold shadow-card-hover transition-transform hover:-translate-y-0.5">
+      <a id="float-facebook" href="https://www.facebook.com/Isuzutsh?locale=th_TH" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#1877F2] hover:bg-[#166FE5] text-white px-4 py-3 text-sm font-semibold shadow-card-hover transition-transform hover:-translate-y-0.5">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.77l-.44 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
-        Facebook ISUZUTSH
+        <span id="float-facebook-text">Facebook ISUZUTSH</span>
       </a>
-      <a href="https://line.me/R/ti/p/@isuzutsh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-brand-line hover:bg-brand-line-hover text-white px-4 py-3 text-sm font-semibold shadow-card-hover transition-transform hover:-translate-y-0.5">
+      <a id="float-line" href="https://line.me/R/ti/p/@isuzutsh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-brand-line hover:bg-brand-line-hover text-white px-4 py-3 text-sm font-semibold shadow-card-hover transition-transform hover:-translate-y-0.5">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        LINE @ISUZUTSH
+        <span id="float-line-text">LINE @ISUZUTSH</span>
       </a>
-      <a href="tel:0982896888" class="inline-flex items-center gap-2 rounded-full bg-brand-navy hover:bg-brand-navy-light text-white px-4 py-3 text-sm font-semibold shadow-card-hover transition-transform hover:-translate-y-0.5 tabular-price">
+      <a id="float-hotline" href="tel:0982896888" class="inline-flex items-center gap-2 rounded-full bg-brand-navy hover:bg-brand-navy-light text-white px-4 py-3 text-sm font-semibold shadow-card-hover transition-transform hover:-translate-y-0.5 tabular-price">
         <svg class="w-4 h-4 text-brand-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        098-289-6888
+        <span id="float-hotline-text">098-289-6888</span>
       </a>
     </div>
     <button type="button" id="floating-contact-toggle" onclick="toggleFloatingContacts()" aria-expanded="false" aria-controls="floating-contact-menu" class="inline-flex items-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-hover text-white px-4 py-3 text-sm font-semibold shadow-card-hover transition-transform hover:-translate-y-0.5">
@@ -1923,19 +1925,32 @@
       }).join("");
     }
 
-    let activeBranchId = DATA.branches[0].id;
+    let activeBranchId = DATA.branches[0]?.id || "";
     function renderBranches() {
+      if (!Array.isArray(DATA.branches) || DATA.branches.length === 0) {
+        document.getElementById("branch-tabs").innerHTML = "";
+        document.getElementById("branch-detail-panel").innerHTML = "";
+        return;
+      }
       const b = DATA.branches.find((x) => x.id === activeBranchId) || DATA.branches[0];
-      const status = getBangkokOpenStatus(b.salesHours);
+      activeBranchId = b.id;
+      const salesHours = b.salesHours || { open: "08:00", close: "17:00", daysOpen: [1,2,3,4,5,6], displayTh: "" };
+      const status = getBangkokOpenStatus(salesHours);
+      const lat = b.coordinates?.lat ?? b.lat ?? 13.8024;
+      const lng = b.coordinates?.lng ?? b.lng ?? 100.0158;
+      const hoursText = salesHours.displayTh || salesHours.labelTh || "จันทร์ – เสาร์ 08:00 – 17:00 น.";
+      const phoneText = b.phone || b.phoneDisplay || "";
+      const phoneHref = b.phoneHref || DATA.company?.hotlineHref || "tel:0982896888";
+      const services = Array.isArray(b.services) ? b.services : [];
 
       document.getElementById("branch-tabs").innerHTML = DATA.branches.map((br) => `
-        <button type="button" onclick="activeBranchId='${br.id}'; renderBranches();"
+        <button type="button" onclick="activeBranchId='${esc(br.id)}'; renderBranches();"
           class="min-h-[44px] rounded-xl border px-4 py-2 text-sm font-semibold transition-colors ${br.id === b.id ? "border-brand-navy bg-brand-navy text-white shadow-sm" : "border-line-strong bg-white text-ink-primary hover:border-brand-navy"}">
-          ${esc(br.shortNameTh)}
+          ${esc(br.shortNameTh || br.nameTh)}
         </button>
       `).join("");
 
-      const mapUrl = `https://maps.google.com/maps?q=${b.coordinates.lat},${b.coordinates.lng}&z=15&output=embed`;
+      const mapUrl = `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
       document.getElementById("branch-detail-panel").innerHTML = `
         <div class="lg:col-span-5 rounded-2xl border border-line-subtle bg-surface-canvas p-6 sm:p-7 flex flex-col justify-between gap-6">
           <div class="space-y-4">
@@ -1949,18 +1964,18 @@
             <h3 class="font-heading text-xl sm:text-2xl font-bold text-ink-primary">${esc(b.nameTh)}</h3>
             <dl class="space-y-3 text-sm">
               <div><dt class="font-semibold text-ink-primary">ที่อยู่</dt><dd class="text-ink-secondary">${esc(b.addressTh)}</dd></div>
-              <div><dt class="font-semibold text-ink-primary">เวลาทำการ</dt><dd class="text-ink-secondary">ฝ่ายขายและศูนย์บริการ: ${esc(b.salesHours.displayTh)}</dd></div>
-              <div><dt class="font-semibold text-ink-primary">โทรศัพท์</dt><dd><a href="${b.phoneHref}" class="tabular-price font-semibold text-brand-navy hover:text-brand-red">${esc(b.phone)}</a></dd></div>
+              <div><dt class="font-semibold text-ink-primary">เวลาทำการ</dt><dd class="text-ink-secondary">ฝ่ายขายและศูนย์บริการ: ${esc(hoursText)}</dd></div>
+              <div><dt class="font-semibold text-ink-primary">โทรศัพท์</dt><dd><a href="${esc(phoneHref)}" class="tabular-price font-semibold text-brand-navy hover:text-brand-red">${esc(phoneText)}</a></dd></div>
               <div>
                 <dt class="font-semibold text-ink-primary mb-1.5">บริการประจำสาขา</dt>
-                <dd class="flex flex-wrap gap-1.5">${b.services.map((s) => `<span class="rounded-md border border-line-subtle bg-white px-2.5 py-1 text-xs text-ink-secondary">${esc(s)}</span>`).join("")}</dd>
+                <dd class="flex flex-wrap gap-1.5">${services.map((s) => `<span class="rounded-md border border-line-subtle bg-white px-2.5 py-1 text-xs text-ink-secondary">${esc(s)}</span>`).join("")}</dd>
               </div>
             </dl>
           </div>
           <div class="grid grid-cols-3 gap-2 pt-4 border-t border-line-subtle">
-            <a href="${b.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[42px] rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold">นำทาง</a>
-            <a href="${b.phoneHref}" class="inline-flex items-center justify-center min-h-[42px] rounded-lg bg-brand-navy hover:bg-brand-navy-light text-white text-sm font-semibold">โทรสาขา</a>
-            <a href="${b.lineUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[42px] rounded-lg bg-brand-line hover:bg-brand-line-hover text-white text-sm font-semibold">LINE</a>
+            <a href="${esc(b.googleMapsUrl || mapUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[42px] rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold">นำทาง</a>
+            <a href="${esc(phoneHref)}" class="inline-flex items-center justify-center min-h-[42px] rounded-lg bg-brand-navy hover:bg-brand-navy-light text-white text-sm font-semibold">โทรสาขา</a>
+            <a href="${esc(b.lineUrl || DATA.company?.social?.lineUrl || "#")}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[42px] rounded-lg bg-brand-line hover:bg-brand-line-hover text-white text-sm font-semibold">LINE</a>
           </div>
         </div>
         <div class="lg:col-span-7 rounded-2xl border border-line-subtle bg-surface-muted overflow-hidden min-h-[340px] lg:min-h-[440px] shadow-card">
@@ -2423,12 +2438,14 @@
         if (Array.isArray(remote.models)) DATA.models = remote.models;
         if (Array.isArray(remote.promotions)) DATA.promotions = remote.promotions;
         if (Array.isArray(remote.branches)) DATA.branches = remote.branches;
-        if (Array.isArray(remote.salesTeam)) DATA.salesTeam = remote.salesTeam;
+        if (Array.isArray(remote.salesTeam)) DATA.team = remote.salesTeam;
+        else if (Array.isArray(remote.team)) DATA.team = remote.team;
         if (Array.isArray(remote.reviews)) DATA.reviews = remote.reviews;
         if (Array.isArray(remote.news)) DATA.news = remote.news;
         if (Array.isArray(remote.heroSlides)) {
           HERO_SLIDES.splice(0, HERO_SLIDES.length, ...remote.heroSlides);
         }
+        if (remote.appearance) DATA.appearance = remote.appearance;
       } catch (_) {
         // Fallback to embedded default DATA when opened offline
       }
@@ -2437,50 +2454,152 @@
     function applyCompanyBranding() {
       const c = DATA.company || {};
       const social = c.social || {};
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val != null && val !== "") el.textContent = val;
+      };
+      const setHref = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val) el.setAttribute("href", val);
+      };
+
+      // Document title & meta description
+      if (c.brandNameTh) {
+        document.title = `${c.brandNameTh}${c.brandNameEn ? ` (${c.brandNameEn})` : ""}${c.taglineTh ? ` | ${c.taglineTh}` : ""}`;
+      }
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && (c.shortDescriptionTh || c.taglineTh)) {
+        metaDesc.setAttribute("content", c.shortDescriptionTh || c.taglineTh);
+      }
+
+      // Navbar, Topbar, Why Us, Promotions, Footer text hydration
+      setText("nav-brand-name", c.brandNameTh);
+      if (c.brandNameEn) setText("nav-brand-sub", `${c.brandNameEn} • นครปฐม–ราชบุรี`);
+      if (Array.isArray(DATA.branches) && DATA.branches.length > 0) {
+        setText("topbar-branches-link", `${DATA.branches.length} สาขา นครปฐม–ราชบุรี`);
+      }
+      if (c.brandNameTh) {
+        setText("why-heading", `ทำไมต้องออกรถกับ ${c.brandNameTh}`);
+        setText("promo-section-sub", `ข้อเสนอพิเศษสำหรับลูกค้าออกรถใหม่และนัดหมายศูนย์บริการที่ ${c.brandNameTh} ทั้ง ${(DATA.branches || []).length} สาขา`);
+        setText("footer-brand-title", `${c.brandNameTh}${c.brandNameEn ? ` (${c.brandNameEn})` : ""}`);
+      }
+      setText("footer-legal-name", c.legalNameTh);
+      setText("footer-tagline", c.taglineTh || c.shortDescriptionTh);
+      setText("why-authorized-text", c.authorizedDealerText);
+      setText("footer-authorized-text", c.authorizedDealerText);
+      if (c.legalNameTh) {
+        setText("footer-copyright", `© ${new Date().getFullYear()} ${c.legalNameTh}${c.authorizedDealerText ? ` — ${c.authorizedDealerText}` : ""}`);
+      }
+      if (c.priceDisclaimerText) {
+        const discText = c.priceDisclaimerText.startsWith("*") ? c.priceDisclaimerText : `*${c.priceDisclaimerText}`;
+        document.querySelectorAll(".cms-price-disclaimer").forEach((el) => {
+          el.textContent = discText;
+        });
+      }
+
+      // Hotline & social links + visible labels
       if (c.hotlineHref) {
         document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
           a.setAttribute("href", c.hotlineHref);
-          if (c.hotline && a.textContent.includes("098-289-6888")) {
-            a.innerHTML = a.innerHTML.replace(/098-289-6888/g, esc(c.hotline));
-          }
         });
+      }
+      if (c.hotline) {
+        setText("topbar-hotline-text", c.hotline);
+        setText("footer-hotline", c.hotline);
+        setText("float-hotline-text", c.hotline);
       }
       if (social.lineUrl) {
         document.querySelectorAll('a[href*="line.me"]').forEach((a) => a.setAttribute("href", social.lineUrl));
+        setHref("topbar-line", social.lineUrl);
+        setHref("footer-line", social.lineUrl);
+        setHref("float-line", social.lineUrl);
+        setHref("calc-line-share", social.lineUrl);
+      }
+      if (social.lineId) {
+        setText("topbar-line-text", `LINE ${social.lineId}`);
+        setText("footer-line", social.lineId);
+        setText("float-line-text", `LINE ${social.lineId}`);
+        setText("calc-line-share", `ปรึกษาไฟแนนซ์ทาง LINE ${social.lineId}`);
       }
       if (social.facebookUrl) {
         document.querySelectorAll('a[href*="facebook.com"]').forEach((a) => a.setAttribute("href", social.facebookUrl));
+        setHref("topbar-facebook", social.facebookUrl);
+        setHref("footer-facebook", social.facebookUrl);
+        setHref("float-facebook", social.facebookUrl);
+      }
+      if (social.facebookName) {
+        setText("footer-facebook", social.facebookName);
+        setText("float-facebook-text", `Facebook ${social.facebookName}`);
       }
       if (social.tiktokUrl) {
         document.querySelectorAll('a[href*="tiktok.com"]').forEach((a) => a.setAttribute("href", social.tiktokUrl));
+        setHref("topbar-tiktok", social.tiktokUrl);
+        setHref("footer-tiktok", social.tiktokUrl);
+        setHref("float-tiktok", social.tiktokUrl);
+      }
+      if (social.tiktokId) {
+        setText("footer-tiktok", social.tiktokId);
+        setText("float-tiktok-text", `TikTok ${social.tiktokId}`);
+      }
+
+      // Appearance & backgrounds
+      const a = DATA.appearance || {};
+      const heroBgEl = document.getElementById("hero-bg-img");
+      const heroOverlayEl = document.getElementById("hero-bg-overlay");
+      const heroGridEl = document.getElementById("hero-bg-grid");
+      const bgImgUrl = (a.heroBgImage !== undefined && a.heroBgImage !== null) ? a.heroBgImage : (c.heroBgImage || "");
+      if (heroBgEl) {
+        if (bgImgUrl) {
+          heroBgEl.setAttribute("src", bgImgUrl);
+          heroBgEl.classList.remove("hidden");
+          const op = a.heroBgOpacity !== undefined ? Number(a.heroBgOpacity) / 100 : 0.4;
+          heroBgEl.style.opacity = String(op);
+          heroBgEl.style.objectPosition = a.heroBgPosition || "center";
+        } else {
+          heroBgEl.classList.add("hidden");
+        }
+      }
+      if (heroOverlayEl && a.heroOverlayOpacity !== undefined) {
+        const ov = Math.max(0, Math.min(95, Number(a.heroOverlayOpacity))) / 100;
+        heroOverlayEl.style.background = `linear-gradient(90deg, rgba(11,13,18,${Math.min(1, ov + 0.12).toFixed(2)}) 0%, rgba(11,13,18,${ov.toFixed(2)}) 55%, rgba(11,13,18,${Math.max(0, ov - 0.2).toFixed(2)}) 100%)`;
+      }
+      if (heroGridEl && typeof a.showHeroGrid === "boolean") {
+        heroGridEl.classList.toggle("hidden", !a.showHeroGrid);
+      }
+      if (a.pageBgColor) {
+        document.body.style.backgroundColor = a.pageBgColor;
+        document.querySelectorAll("section.bg-white").forEach((s) => {
+          s.style.backgroundColor = a.pageBgColor;
+        });
+      }
+      if (a.sectionAltBgColor) {
+        document.querySelectorAll("section.bg-surface-canvas").forEach((s) => {
+          s.style.backgroundColor = a.sectionAltBgColor;
+        });
+      }
+      if (a.darkBgColor) {
+        const heroSec = document.getElementById("hero");
+        if (heroSec) {
+          if (a.darkBgColor.toLowerCase() === "#111318") {
+            heroSec.style.background = "";
+            heroSec.style.backgroundColor = a.darkBgColor;
+          } else {
+            heroSec.style.background = a.darkBgColor;
+          }
+        }
+        const topbarEl = document.getElementById("topbar");
+        if (topbarEl) topbarEl.style.backgroundColor = a.darkBgColor;
+        const footerEl = document.querySelector("footer");
+        if (footerEl) footerEl.style.backgroundColor = a.darkBgColor;
       }
     }
 
-    // =========================================================================
-    // BOOTSTRAP ALL SECTIONS
-    // =========================================================================
-    document.addEventListener("DOMContentLoaded", async () => {
-      await loadCmsSiteData();
+    function renderAllSections() {
       applyCompanyBranding();
-      document.addEventListener("click", (e) => {
-        const wrap = document.getElementById("floating-contact-wrap");
-        if (wrap && !wrap.contains(e.target)) toggleFloatingContacts(false);
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") toggleFloatingContacts(false);
-      });
       updateTopbarStatus();
-      setInterval(updateTopbarStatus, 60000);
-      initCookieBanner();
-
       renderHero();
-      startHeroAutoplay();
-      const heroEl = document.getElementById("hero");
-      heroEl.addEventListener("mouseenter", stopHeroAutoplay);
-      heroEl.addEventListener("mouseleave", startHeroAutoplay);
-
       onQfTypeChange();
-      setPopularTab("dmax");
+      setPopularTab(typeof popularTab !== "undefined" ? popularTab : "dmax");
       renderPromotions();
       initCalculator();
       renderWhyUs();
@@ -2488,6 +2607,48 @@
       renderReviews();
       renderNews();
       renderBranches();
+    }
+
+    async function refreshFromCms() {
+      await loadCmsSiteData();
+      renderAllSections();
+    }
+
+    // =========================================================================
+    // BOOTSTRAP ALL SECTIONS
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", async () => {
+      await loadCmsSiteData();
+      renderAllSections();
+
+      document.addEventListener("click", (e) => {
+        const wrap = document.getElementById("floating-contact-wrap");
+        if (wrap && !wrap.contains(e.target)) toggleFloatingContacts(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") toggleFloatingContacts(false);
+      });
+      setInterval(updateTopbarStatus, 60000);
+      initCookieBanner();
+
+      startHeroAutoplay();
+      const heroEl = document.getElementById("hero");
+      heroEl.addEventListener("mouseenter", stopHeroAutoplay);
+      heroEl.addEventListener("mouseleave", startHeroAutoplay);
+
+      // Cross-tab live sync when Admin saves changes
+      window.addEventListener("storage", (e) => {
+        if (e.key === "tsh_cms_updated") refreshFromCms();
+      });
+      try {
+        if (typeof BroadcastChannel !== "undefined") {
+          const ch = new BroadcastChannel("tsh_cms_sync");
+          ch.onmessage = () => refreshFromCms();
+        }
+      } catch (_) {}
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") refreshFromCms();
+      });
     });
   </script>
 </body>

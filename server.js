@@ -407,7 +407,12 @@ const server = http.createServer(async (req, res) => {
         res.end("Server error");
         return;
       }
-      res.writeHead(200, { "Content-Type": contentType });
+      const headers = { "Content-Type": contentType };
+      if (ext === ".html" || ext === ".json") {
+        headers["Cache-Control"] = "no-store, no-cache, must-revalidate";
+        headers["Pragma"] = "no-cache";
+      }
+      res.writeHead(200, headers);
       res.end(content);
     });
   } catch (err) {
