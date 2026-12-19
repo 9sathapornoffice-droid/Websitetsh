@@ -54,6 +54,23 @@
         "description": "ออกแบบเงื่อนไขไฟแนนซ์ให้เหมาะทั้งพนักงานประจำ เจ้าของกิจการ เกษตรกร และงานขนส่ง"
       }
     ],
+    "heritagePosters": [
+      {
+        "title": "60 ปีสู่ความสำเร็จ (พ.ศ. 2500 – 2528)",
+        "subtitle": "จุดเริ่มต้น หจก. ตั้งเซียฮวด พาณิชย์ ราชบุรี สู่นครปฐมและโชว์รูมสระกะเทียม",
+        "image": "./public/assets/about/tsh-60th-history-01.jpg"
+      },
+      {
+        "title": "วิสัยทัศน์ \"บริการดุจญาติมิตร\"",
+        "subtitle": "สัญลักษณ์กระต่าย 60 ปี การบริหารงาน และกลุ่มธุรกิจในเครือ",
+        "image": "./public/assets/about/tsh-60th-vision-02.jpg"
+      },
+      {
+        "title": "เส้นทาง 5 สาขา นครปฐม–ราชบุรี",
+        "subtitle": "การขยายโชว์รูมครบ 5 สาขา และศูนย์ซ่อมสีและตัวถัง แรบบิทเซอร์วิส",
+        "image": "./public/assets/about/tsh-60th-branches-03.jpg"
+      }
+    ],
     "heroBgImage": "./public/assets/hero/tsh-showroom-bg.jpg?v=2"
   },
   "heroSlides": [

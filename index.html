@@ -522,6 +522,9 @@
 
           <div id="why-highlights" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
         </div>
+
+        <!-- 60TH ANNIVERSARY HERITAGE POSTERS -->
+        <div id="why-heritage" class="mt-14 pt-12 border-t border-line-subtle hidden"></div>
       </div>
     </section>
 
@@ -781,6 +784,23 @@
     <div id="modal-panel" class="relative w-full max-w-4xl rounded-2xl bg-white text-ink-primary shadow-card-hover overflow-hidden my-auto animate-fade"></div>
   </div>
 
+  <!-- FULL-SCREEN IMAGE LIGHTBOX -->
+  <div id="image-lightbox" class="hidden fixed inset-0 z-[70] bg-black/90 backdrop-blur-sm flex flex-col items-center justify-between p-4 sm:p-6 select-none" onclick="if(event.target===this) closeLightbox()">
+    <div class="w-full max-w-6xl flex items-center justify-between gap-4 text-white">
+      <div id="lightbox-counter" class="tabular-price text-xs sm:text-sm font-semibold px-3 py-1 rounded-full bg-white/10">1 / 1</div>
+      <button type="button" onclick="closeLightbox()" aria-label="ปิดรูปภาพ" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center transition-colors">✕</button>
+    </div>
+    <div class="relative flex-1 w-full max-w-6xl flex items-center justify-center my-3" onclick="if(event.target===this) closeLightbox()">
+      <button type="button" id="lightbox-prev" onclick="lightboxPrev()" aria-label="รูปก่อนหน้า" class="hidden absolute left-1 sm:left-3 z-10 w-11 h-11 rounded-full bg-black/55 hover:bg-brand-red text-white text-2xl font-bold flex items-center justify-center border border-white/20 transition-colors">‹</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[76vh] max-w-[92vw] object-contain rounded-xl shadow-2xl" />
+      <button type="button" id="lightbox-next" onclick="lightboxNext()" aria-label="รูปถัดไป" class="hidden absolute right-1 sm:right-3 z-10 w-11 h-11 rounded-full bg-black/55 hover:bg-brand-red text-white text-2xl font-bold flex items-center justify-center border border-white/20 transition-colors">›</button>
+    </div>
+    <div class="w-full max-w-5xl flex flex-col items-center gap-3">
+      <div id="lightbox-caption" class="text-xs sm:text-sm text-white/90 text-center font-medium line-clamp-2"></div>
+      <div id="lightbox-thumbs" class="flex flex-wrap items-center justify-center gap-2 max-w-full"></div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // EMBEDDED DATA FROM src/data/*.json (100% file:// compatible, no fetch())
@@ -815,6 +835,23 @@
           { title: "โปร่งใสทุกเงื่อนไข", description: "แจ้งราคา เงินดาวน์ อัตราดอกเบี้ย และรายละเอียดข้อเสนออย่างชัดเจน ไม่มีค่าใช้จ่ายแอบแฝง" },
           { title: "ดูแลหลังการขายจริงจัง", description: "ทีมช่างผ่านการอบรมมาตรฐาน พร้อมระบบนัดหมายล่วงหน้าทั้ง 5 สาขา เพื่อลดเวลารอคอย" },
           { title: "เข้าใจทุกอาชีพในพื้นที่", description: "ออกแบบเงื่อนไขไฟแนนซ์ให้เหมาะทั้งพนักงานประจำ เจ้าของกิจการ เกษตรกร และงานขนส่ง" }
+        ],
+        heritagePosters: [
+          {
+            title: "60 ปีสู่ความสำเร็จ (พ.ศ. 2500 – 2528)",
+            subtitle: "จุดเริ่มต้น หจก. ตั้งเซียฮวด พาณิชย์ ราชบุรี สู่นครปฐมและโชว์รูมสระกะเทียม",
+            image: "./public/assets/about/tsh-60th-history-01.jpg"
+          },
+          {
+            title: "วิสัยทัศน์ \"บริการดุจญาติมิตร\"",
+            subtitle: "สัญลักษณ์กระต่าย 60 ปี การบริหารงาน และกลุ่มธุรกิจในเครือ",
+            image: "./public/assets/about/tsh-60th-vision-02.jpg"
+          },
+          {
+            title: "เส้นทาง 5 สาขา นครปฐม–ราชบุรี",
+            subtitle: "การขยายโชว์รูมครบ 5 สาขา และศูนย์ซ่อมสีและตัวถัง แรบบิทเซอร์วิส",
+            image: "./public/assets/about/tsh-60th-branches-03.jpg"
+          }
         ]
       },
       branches: [
@@ -1343,8 +1380,9 @@
               <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-ink-inverse">${esc(slide.tag)}</span>
               <span class="tabular-price text-xs text-ink-inverse-muted">${String(heroIdx + 1).padStart(2, "0")} / ${String(HERO_SLIDES.length).padStart(2, "0")}</span>
             </div>
-            <div class="aspect-[16/10] w-full rounded-xl overflow-hidden bg-surface-obsidian flex items-center justify-center">
-              <img src="${slide.image}" alt="${esc(slide.title)}" class="w-full h-full object-cover" />
+            <div onclick="openHeroLightbox(${heroIdx})" class="relative group cursor-zoom-in aspect-[16/10] w-full rounded-xl overflow-hidden bg-surface-obsidian flex items-center justify-center">
+              <img src="${slide.image}" alt="${esc(slide.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+              <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2.5 py-1 text-[11px] font-semibold opacity-80 group-hover:opacity-100 group-hover:bg-brand-red transition-all">🔍 ขยายรูป</span>
             </div>
           </div>
         </div>
@@ -1632,12 +1670,13 @@
 
       const heroHtml = `
         <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-5 relative bg-surface-obsidian min-h-[240px] flex items-center justify-center overflow-hidden">
-            <img src="${hero.image}" alt="${esc(hero.title)}" class="w-full h-full object-cover" />
+          <div onclick="openPromoLightbox('${esc(hero.id)}')" class="lg:col-span-5 relative group cursor-zoom-in bg-surface-obsidian min-h-[240px] flex items-center justify-center overflow-hidden">
+            <img src="${hero.image}" alt="${esc(hero.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
             <div class="absolute top-3 left-3 flex flex-wrap gap-2">
               <span class="inline-flex rounded-full bg-brand-red text-white px-3 py-1 text-xs font-semibold">${esc(hero.categoryLabelTh)}</span>
               <span class="inline-flex rounded-full bg-white/95 text-ink-primary px-3 py-1 text-xs font-semibold">ถึง ${formatThaiDate(hero.validUntil)}</span>
             </div>
+            <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2.5 py-1 text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">🔍 ดูรูปเต็ม</span>
           </div>
           <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
             <div class="space-y-3">
@@ -1662,9 +1701,10 @@
 
       const restHtml = rest.length ? `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">` + rest.map((p) => `
         <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden flex flex-col">
-          <div class="relative aspect-[16/10] bg-surface-obsidian overflow-hidden">
-            <img src="${p.image}" alt="${esc(p.title)}" class="w-full h-full object-cover" />
+          <div onclick="openPromoLightbox('${esc(p.id)}')" class="relative group cursor-zoom-in aspect-[16/10] bg-surface-obsidian overflow-hidden">
+            <img src="${p.image}" alt="${esc(p.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
             <span class="absolute top-2.5 left-2.5 inline-flex rounded-full bg-brand-navy/90 text-white px-2.5 py-1 text-[11px] font-semibold">ถึง ${formatThaiDate(p.validUntil)}</span>
+            <span class="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2 py-0.5 text-[10px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">🔍 ขยาย</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-2">
@@ -1834,6 +1874,42 @@
           </div>
         </div>
       `).join("");
+
+      const heritageWrap = document.getElementById("why-heritage");
+      const posters = Array.isArray(DATA.company.heritagePosters) ? DATA.company.heritagePosters.filter((p) => p && p.image) : [];
+      if (heritageWrap) {
+        if (posters.length === 0) {
+          heritageWrap.classList.add("hidden");
+          heritageWrap.innerHTML = "";
+        } else {
+          heritageWrap.classList.remove("hidden");
+          heritageWrap.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-7">
+              <div class="space-y-1.5">
+                <span class="inline-flex items-center rounded-full bg-brand-gold-tint border border-brand-gold/30 text-brand-gold-muted px-3 py-1 text-xs font-semibold">TANG SIA HUAT HERITAGE</span>
+                <h3 class="font-heading text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] text-ink-primary">
+                  60 ปีสู่ความสำเร็จ อีซูซุ ตั้งเซียฮวด — ประวัติความเป็นมาและวิสัยทัศน์
+                </h3>
+                <p class="text-sm text-ink-secondary">คลิกที่ภาพเพื่อขยายดูรายละเอียดขนาดเต็ม</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${posters.map((p, idx) => `
+                <article onclick="openHeritageLightbox(${idx})" class="group cursor-zoom-in rounded-2xl border border-line-subtle bg-surface-canvas shadow-card hover:shadow-card-hover transition-all overflow-hidden flex flex-col">
+                  <div class="relative aspect-[2/3] bg-surface-obsidian overflow-hidden">
+                    <img src="${esc(p.image)}" alt="${esc(p.title)}" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]" />
+                    <span class="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/70 text-white px-3 py-1 text-xs font-semibold backdrop-blur-sm group-hover:bg-brand-red transition-colors">🔍 คลิกดูภาพเต็ม</span>
+                  </div>
+                  <div class="p-5 bg-white flex-1 flex flex-col justify-between gap-1.5">
+                    <h4 class="font-heading text-base sm:text-lg font-bold text-ink-primary group-hover:text-brand-red transition-colors">${esc(p.title)}</h4>
+                    <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed">${esc(p.subtitle)}</p>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          `;
+        }
+      }
     }
 
     function renderSalesTeam() {
@@ -1863,9 +1939,10 @@
       const r = DATA.reviews[reviewIdx];
       document.getElementById("review-featured").innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 animate-fade">
-          <div class="lg:col-span-6 relative bg-surface-obsidian aspect-[16/10] lg:aspect-auto lg:min-h-[340px] overflow-hidden">
-            <img src="${r.photo}" alt="${esc(r.modelPurchased)}" class="w-full h-full object-cover" />
+          <div onclick="openReviewLightbox(${reviewIdx})" class="lg:col-span-6 relative group cursor-zoom-in bg-surface-obsidian aspect-[16/10] lg:aspect-auto lg:min-h-[340px] overflow-hidden">
+            <img src="${r.photo}" alt="${esc(r.modelPurchased)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
             <span class="absolute top-4 left-4 inline-flex rounded-full bg-emerald-600 text-white px-3 py-1 text-xs font-semibold">ส่งมอบจริง</span>
+            <span class="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2.5 py-1 text-xs font-semibold opacity-85 group-hover:opacity-100 group-hover:bg-brand-red transition-all">🔍 ขยายดูรูปเต็ม</span>
           </div>
           <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 bg-white flex flex-col justify-between gap-6">
             <div class="space-y-4">
@@ -1905,9 +1982,10 @@
         const isOpen = expandedNewsId === n.id;
         return `
           <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden flex flex-col">
-            <div class="relative aspect-[16/10] bg-surface-muted overflow-hidden">
-              <img src="${n.image}" alt="${esc(n.title)}" class="w-full h-full object-cover" />
+            <div onclick="openNewsLightbox('${esc(n.id)}')" class="relative group cursor-zoom-in aspect-[16/10] bg-surface-muted overflow-hidden">
+              <img src="${n.image}" alt="${esc(n.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
               <span class="absolute top-3 left-3 inline-flex rounded-full bg-brand-navy text-white px-2.5 py-1 text-xs font-semibold">${esc(n.categoryLabelTh)}</span>
+              <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2.5 py-1 text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">🔍 ดูรูปเต็ม</span>
             </div>
             <div class="p-5 sm:p-6 space-y-3">
               <div class="text-xs text-ink-muted">${formatThaiDate(n.publishedAt)}</div>
@@ -2001,7 +2079,100 @@
       document.body.style.overflow = "";
     }
 
+    // =========================================================================
+    // FULL-SCREEN IMAGE LIGHTBOX
+    // =========================================================================
+    let lightboxState = { open: false, items: [], idx: 0 };
+
+    function openLightbox(imagesArray, startIdx = 0, caption = "") {
+      const normalized = (Array.isArray(imagesArray) ? imagesArray : [imagesArray])
+        .map((item) => (typeof item === "string" ? { src: item, caption } : { src: item?.src || "", caption: item?.caption || caption }))
+        .filter((item) => item.src);
+      if (normalized.length === 0) return;
+      const safeIdx = Math.max(0, Math.min(normalized.length - 1, Number(startIdx) || 0));
+      lightboxState = { open: true, items: normalized, idx: safeIdx };
+      document.getElementById("image-lightbox").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      renderLightbox();
+    }
+
+    function renderLightbox() {
+      const { items, idx } = lightboxState;
+      const current = items[idx] || items[0];
+      if (!current) return;
+      const imgEl = document.getElementById("lightbox-img");
+      imgEl.setAttribute("src", current.src);
+      imgEl.setAttribute("alt", current.caption || `รูปภาพที่ ${idx + 1}`);
+      document.getElementById("lightbox-counter").textContent = `${idx + 1} / ${items.length}`;
+      document.getElementById("lightbox-caption").textContent = current.caption || "";
+
+      const hasMulti = items.length > 1;
+      document.getElementById("lightbox-prev").classList.toggle("hidden", !hasMulti);
+      document.getElementById("lightbox-next").classList.toggle("hidden", !hasMulti);
+
+      const thumbsEl = document.getElementById("lightbox-thumbs");
+      if (!hasMulti) {
+        thumbsEl.innerHTML = "";
+      } else {
+        thumbsEl.innerHTML = items.map((item, i) => `
+          <button type="button" onclick="lightboxGo(${i})" aria-label="ดูรูปที่ ${i + 1}"
+            class="w-16 h-11 sm:w-20 sm:h-12 rounded-lg overflow-hidden border-2 transition-all ${i === idx ? "border-brand-red ring-2 ring-brand-red/40 scale-105 opacity-100" : "border-white/25 opacity-60 hover:opacity-100"}">
+            <img src="${esc(item.src)}" alt="" class="w-full h-full object-cover" />
+          </button>
+        `).join("");
+      }
+    }
+
+    function closeLightbox() {
+      lightboxState.open = false;
+      document.getElementById("image-lightbox").classList.add("hidden");
+      const modalRoot = document.getElementById("modal-root");
+      if (!modalRoot || modalRoot.classList.contains("hidden")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function lightboxGo(i) {
+      if (!lightboxState.items.length) return;
+      lightboxState.idx = (i + lightboxState.items.length) % lightboxState.items.length;
+      renderLightbox();
+    }
+    function lightboxPrev() { lightboxGo(lightboxState.idx - 1); }
+    function lightboxNext() { lightboxGo(lightboxState.idx + 1); }
+
+    function openHeroLightbox(idx = 0) {
+      openLightbox(HERO_SLIDES.map((s) => ({ src: s.image, caption: s.title })), idx);
+    }
+    function openPromoLightbox(id) {
+      const p = DATA.promotions.find((x) => x.id === id);
+      if (p && p.image) openLightbox([p.image], 0, p.title);
+    }
+    function openReviewLightbox(idx = 0) {
+      openLightbox(DATA.reviews.map((r) => ({ src: r.photo, caption: `${r.modelPurchased} — ${r.customerName} (${r.branchNameTh})` })), idx);
+    }
+    function openNewsLightbox(id) {
+      const n = DATA.news.find((x) => x.id === id);
+      if (n && n.image) openLightbox([n.image], 0, n.title);
+    }
+    function openModelGalleryLightbox(slug, idx = 0) {
+      const m = DATA.models.find((x) => x.slug === slug) || DATA.models[0];
+      if (!m) return;
+      const gallery = Array.isArray(m.gallery) && m.gallery.length ? m.gallery : [m.image];
+      openLightbox(gallery, idx, m.nameTh);
+    }
+    function openHeritageLightbox(idx = 0) {
+      const posters = Array.isArray(DATA.company?.heritagePosters) ? DATA.company.heritagePosters.filter((p) => p && p.image) : [];
+      if (!posters.length) return;
+      openLightbox(posters.map((p) => ({ src: p.image, caption: p.subtitle ? `${p.title} — ${p.subtitle}` : p.title })), idx);
+    }
+
     document.addEventListener("keydown", (e) => {
+      if (lightboxState.open) {
+        if (e.key === "Escape") { closeLightbox(); return; }
+        if (e.key === "ArrowLeft") { lightboxPrev(); return; }
+        if (e.key === "ArrowRight") { lightboxNext(); return; }
+        return;
+      }
       if (e.key === "Escape") closeModal();
     });
 
@@ -2012,11 +2183,22 @@
       renderModelModal();
     }
 
+    function stepModelModalImg(delta) {
+      const m = DATA.models.find((x) => x.slug === modalModelState.slug) || DATA.models[0];
+      const gallery = Array.isArray(m?.gallery) && m.gallery.length ? m.gallery : [m?.image].filter(Boolean);
+      if (gallery.length <= 1) return;
+      modalModelState.imgIdx = (modalModelState.imgIdx + delta + gallery.length) % gallery.length;
+      renderModelModal();
+    }
+
     function renderModelModal() {
       const m = DATA.models.find((x) => x.slug === modalModelState.slug) || DATA.models[0];
       const color = m.colors[modalModelState.colorIdx] || m.colors[0];
       const extra = color?.extraPrice || 0;
-      const activeImg = m.gallery[modalModelState.imgIdx] || m.image;
+      const gallery = Array.isArray(m.gallery) && m.gallery.length ? m.gallery : [m.image];
+      const safeIdx = Math.max(0, Math.min(gallery.length - 1, modalModelState.imgIdx || 0));
+      modalModelState.imgIdx = safeIdx;
+      const activeImg = gallery[safeIdx] || m.image;
 
       openModal(`
         <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-line-subtle bg-surface-canvas">
@@ -2029,12 +2211,17 @@
         <div class="p-6 max-h-[82vh] overflow-y-auto space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-6 space-y-3">
-              <div class="studio-backdrop rounded-xl border border-line-subtle aspect-[16/10] p-4 flex items-center justify-center overflow-hidden">
-                <img src="${activeImg}" alt="${esc(m.nameTh)}" class="w-full h-full ${activeImg.endsWith(".jpg") ? "object-cover rounded-lg" : "object-contain"}" />
+              <div onclick="openModelGalleryLightbox('${esc(m.slug)}', ${safeIdx})" class="relative group cursor-zoom-in studio-backdrop rounded-xl border border-line-subtle aspect-[16/10] p-4 flex items-center justify-center overflow-hidden">
+                <img src="${activeImg}" alt="${esc(m.nameTh)}" class="w-full h-full ${activeImg.endsWith(".jpg") ? "object-cover rounded-lg" : "object-contain"} transition-transform duration-300 group-hover:scale-[1.02]" />
+                ${gallery.length > 1 ? `
+                  <button type="button" onclick="event.stopPropagation(); stepModelModalImg(-1);" aria-label="รูปก่อนหน้า" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-surface-obsidian/70 hover:bg-brand-red text-white text-xl font-bold flex items-center justify-center shadow-md transition-colors">‹</button>
+                  <button type="button" onclick="event.stopPropagation(); stepModelModalImg(1);" aria-label="รูปถัดไป" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-surface-obsidian/70 hover:bg-brand-red text-white text-xl font-bold flex items-center justify-center shadow-md transition-colors">›</button>
+                ` : ""}
+                <span class="pointer-events-none absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-surface-obsidian/80 text-white px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm group-hover:bg-brand-red transition-colors">🔍 ขยายดูรูปเต็ม (${safeIdx + 1}/${gallery.length})</span>
               </div>
-              <div class="flex gap-2 overflow-x-auto">
-                ${m.gallery.map((g, i) => `
-                  <button type="button" onclick="modalModelState.imgIdx=${i}; renderModelModal();" class="w-20 h-14 rounded-lg border overflow-hidden shrink-0 ${i === modalModelState.imgIdx ? "border-brand-red ring-2 ring-brand-red/20" : "border-line-subtle"}">
+              <div class="flex flex-wrap gap-2">
+                ${gallery.map((g, i) => `
+                  <button type="button" onclick="modalModelState.imgIdx=${i}; renderModelModal();" class="w-20 h-14 rounded-lg border-2 overflow-hidden shrink-0 transition-all ${i === safeIdx ? "border-brand-red ring-2 ring-brand-red/20" : "border-line-subtle hover:border-brand-navy"}">
                     <img src="${g}" alt="มุมมอง ${i + 1}" class="w-full h-full object-cover" />
                   </button>
                 `).join("")}
