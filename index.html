@@ -1356,8 +1356,8 @@
       const slide = HERO_SLIDES[heroIdx];
       const metrics = Array.isArray(slide.metrics) ? slide.metrics : [];
       container.innerHTML = `
-        <div class="lg:col-span-6 order-2 lg:order-1 space-y-6 animate-fade">
-          <h1 class="font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.025em] leading-[1.15] text-white">
+        <div class="lg:col-span-5 order-2 lg:order-1 space-y-6 animate-fade">
+          <h1 class="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-[-0.025em] leading-[1.15] text-white">
             ${esc(slide.title)}
           </h1>
           <p class="text-base sm:text-lg text-ink-inverse-muted leading-relaxed max-w-xl">
@@ -1382,15 +1382,17 @@
           </div>
           ${slide.hasPrice ? `<p class="text-xs text-ink-inverse-muted/80">*${esc(DATA.company.priceDisclaimerText)}</p>` : ""}
         </div>
-        <div class="lg:col-span-6 order-1 lg:order-2 animate-fade">
-          <div class="rounded-2xl border border-white/10 bg-surface-graphite/80 p-4 sm:p-6 overflow-hidden">
-            <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="lg:col-span-7 order-1 lg:order-2 animate-fade">
+          <div class="rounded-2xl border border-white/15 bg-surface-graphite/85 p-2.5 sm:p-3.5 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-1.5 pb-2.5">
               <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-ink-inverse">${esc(slide.tag)}</span>
-              <span class="tabular-price text-xs text-ink-inverse-muted">${String(heroIdx + 1).padStart(2, "0")} / ${String(HERO_SLIDES.length).padStart(2, "0")}</span>
+              <div class="flex items-center gap-2.5">
+                <button type="button" onclick="openHeroLightbox(${heroIdx})" class="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 hover:bg-brand-red hover:border-brand-red text-white px-2.5 py-1 text-[11px] font-semibold transition-colors">🔍 ขยายรูป</button>
+                <span class="tabular-price text-xs text-ink-inverse-muted">${String(heroIdx + 1).padStart(2, "0")} / ${String(HERO_SLIDES.length).padStart(2, "0")}</span>
+              </div>
             </div>
             <div onclick="openHeroLightbox(${heroIdx})" class="relative group cursor-zoom-in aspect-[16/10] w-full rounded-xl overflow-hidden bg-surface-obsidian flex items-center justify-center">
               <img src="${slide.image}" alt="${esc(slide.title)}" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
-              <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2.5 py-1 text-[11px] font-semibold opacity-80 group-hover:opacity-100 group-hover:bg-brand-red transition-all">🔍 ขยายรูป</span>
             </div>
           </div>
         </div>
