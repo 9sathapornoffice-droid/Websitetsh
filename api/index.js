@@ -2,6 +2,15 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
+let vercelBlob = null;
+try {
+  vercelBlob = require("@vercel/blob");
+} catch (_) {}
+
+function hasBlob() {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN && vercelBlob);
+}
+
 const SESSION_COOKIE = "tsh_admin_session";
 const SESSION_TTL_SEC = 24 * 60 * 60;
 const ROOT_DIR = process.cwd();
@@ -289,8 +298,23 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // 5. Public GET site-data
+    // 5. Public GET site-data (Vercel Blob primary -> GitHub fallback -> bundled file)
     if (pathname === "/api/site-data" && method === "GET") {
+      if (hasBlob()) {
+        try {
+          const { blobs } = await vercelBlob.list({ prefix: "cms/site-data.json", limit: 5 });
+          const exact = (blobs || []).find((b) => b.pathname === "cms/site-data.json");
+          if (exact && exact.url) {
+            const blobRes = await fetch(`${exact.url}?t=${Date.now()}`, { cache: "no-store" });
+            if (blobRes.ok) {
+              const data = await blobRes.json();
+              return sendJson(res, 200, data);
+            }
+          }
+        } catch (err) {
+          console.error("Vercel Blob site-data fetch failed, trying fallback:", err.message);
+        }
+      }
       if (getGithubToken()) {
         try {
           const ghFile = await ghGetFile("data/site-data.json");
@@ -307,14 +331,9 @@ module.exports = async function handler(req, res) {
       return sendJson(res, 200, local);
     }
 
-    // 6. Protected PUT site-data
+    // 6. Protected PUT site-data (Vercel Blob primary -> GitHub fallback)
     if (pathname === "/api/site-data" && method === "PUT") {
       if (!isAuthenticated(req)) return sendJson(res, 401, { error: "กรุณาเข้าสู่ระบบ" });
-      if (!getGithubToken()) {
-        return sendJson(res, 500, {
-          error: "ยังไม่ได้ตั้งค่า GITHUB_TOKEN ใน Vercel Environment Variables (กรุณาเพิ่ม Fine-grained Personal Access Token ที่มีสิทธิ์ Contents: Read and write)",
-        });
-      }
       const body = await readJsonBody(req);
       const requiredKeys = [
         "company",
@@ -331,34 +350,58 @@ module.exports = async function handler(req, res) {
           return sendJson(res, 400, { error: `ข้อมูลไม่ครบ (ขาด ${k})` });
         }
       }
+      if (hasBlob()) {
+        await vercelBlob.put("cms/site-data.json", JSON.stringify(body, null, 2), {
+          access: "public",
+          addRandomSuffix: false,
+          allowOverwrite: true,
+          contentType: "application/json; charset=utf-8",
+          cacheControlMaxAge: 0,
+        });
+        return sendJson(res, 200, {
+          ok: true,
+          storage: "vercel-blob",
+          savedAt: new Date().toISOString(),
+        });
+      }
+      if (!getGithubToken()) {
+        return sendJson(res, 500, {
+          error: "ยังไม่ได้เชื่อมต่อ Vercel Blob (BLOB_READ_WRITE_TOKEN) หรือ GITHUB_TOKEN ใน Vercel Environment Variables",
+        });
+      }
       const base64 = Buffer.from(JSON.stringify(body, null, 2), "utf8").toString("base64");
       await ghPutFile("data/site-data.json", base64, "cms: update site-data.json");
-      return sendJson(res, 200, { ok: true, savedAt: new Date().toISOString() });
+      return sendJson(res, 200, { ok: true, storage: "github", savedAt: new Date().toISOString() });
     }
 
-    // 7. Protected Reset to default
+    // 7. Protected Reset to default (Vercel Blob primary -> GitHub fallback)
     if (pathname === "/api/site-data/reset" && method === "POST") {
       if (!isAuthenticated(req)) return sendJson(res, 401, { error: "กรุณาเข้าสู่ระบบ" });
-      if (!getGithubToken()) {
-        return sendJson(res, 500, {
-          error: "ยังไม่ได้ตั้งค่า GITHUB_TOKEN ใน Vercel Environment Variables",
-        });
-      }
       const def = readLocalJson(DEFAULT_DATA_FILE);
       if (!def) return sendJson(res, 404, { error: "ไม่พบไฟล์ค่าเริ่มต้น" });
-      const base64 = Buffer.from(JSON.stringify(def, null, 2), "utf8").toString("base64");
-      await ghPutFile("data/site-data.json", base64, "cms: reset site-data.json to default");
-      return sendJson(res, 200, { ok: true, data: def });
-    }
-
-    // 8. Protected Upload image -> GitHub Contents API
-    if (pathname === "/api/upload" && method === "POST") {
-      if (!isAuthenticated(req)) return sendJson(res, 401, { error: "กรุณาเข้าสู่ระบบ" });
+      if (hasBlob()) {
+        await vercelBlob.put("cms/site-data.json", JSON.stringify(def, null, 2), {
+          access: "public",
+          addRandomSuffix: false,
+          allowOverwrite: true,
+          contentType: "application/json; charset=utf-8",
+          cacheControlMaxAge: 0,
+        });
+        return sendJson(res, 200, { ok: true, storage: "vercel-blob", data: def });
+      }
       if (!getGithubToken()) {
         return sendJson(res, 500, {
-          error: "ยังไม่ได้ตั้งค่า GITHUB_TOKEN ใน Vercel Environment Variables จึงไม่สามารถอัปโหลดรูปภาพได้",
+          error: "ยังไม่ได้เชื่อมต่อ Vercel Blob (BLOB_READ_WRITE_TOKEN) หรือ GITHUB_TOKEN ใน Vercel Environment Variables",
         });
       }
+      const base64 = Buffer.from(JSON.stringify(def, null, 2), "utf8").toString("base64");
+      await ghPutFile("data/site-data.json", base64, "cms: reset site-data.json to default");
+      return sendJson(res, 200, { ok: true, storage: "github", data: def });
+    }
+
+    // 8. Protected Upload image (Vercel Blob primary -> GitHub fallback)
+    if (pathname === "/api/upload" && method === "POST") {
+      if (!isAuthenticated(req)) return sendJson(res, 401, { error: "กรุณาเข้าสู่ระบบ" });
       const body = await readJsonBody(req, 4.4 * 1024 * 1024);
       const { filename, dataUrl } = body;
       if (!dataUrl || typeof dataUrl !== "string") {
@@ -388,10 +431,33 @@ module.exports = async function handler(req, res) {
           .replace(/[^a-z0-9-_]+/g, "-")
           .replace(/^-+|-+$/g, "")
           .slice(0, 40) || "image";
-      const repoPath = `public/assets/uploads/${Date.now()}-${baseName}${ext}`;
+      const finalName = `${Date.now()}-${baseName}${ext}`;
+      const mime = MIME_TYPES[ext] || "image/jpeg";
+
+      if (hasBlob()) {
+        const buf = Buffer.from(base64Data, "base64");
+        const uploaded = await vercelBlob.put("uploads/" + finalName, buf, {
+          access: "public",
+          addRandomSuffix: false,
+          contentType: mime,
+        });
+        return sendJson(res, 200, {
+          ok: true,
+          storage: "vercel-blob",
+          path: uploaded.url,
+        });
+      }
+
+      if (!getGithubToken()) {
+        return sendJson(res, 500, {
+          error: "ยังไม่ได้เชื่อมต่อ Vercel Blob (BLOB_READ_WRITE_TOKEN) หรือ GITHUB_TOKEN ใน Vercel Environment Variables จึงไม่สามารถอัปโหลดรูปภาพได้",
+        });
+      }
+      const repoPath = `public/assets/uploads/${finalName}`;
       await ghPutFile(repoPath, base64Data, `cms: upload ${baseName}${ext}`);
       return sendJson(res, 200, {
         ok: true,
+        storage: "github",
         path: `/api/media?path=${encodeURIComponent(repoPath)}`,
       });
     }
@@ -437,7 +503,7 @@ module.exports = async function handler(req, res) {
       return;
     }
 
-    // 10. Protected List assets
+    // 10. Protected List assets (local bundled + Vercel Blob uploads / GitHub fallback)
     if (pathname === "/api/assets" && method === "GET") {
       if (!isAuthenticated(req)) return sendJson(res, 401, { error: "กรุณาเข้าสู่ระบบ" });
       const localRels = new Set(listLocalAssets(path.join(ROOT_DIR, "public", "assets"), ROOT_DIR));
@@ -446,7 +512,18 @@ module.exports = async function handler(req, res) {
         assetMap.set(rel, "./" + rel);
       }
 
-      if (getGithubToken()) {
+      if (hasBlob()) {
+        try {
+          const { blobs } = await vercelBlob.list({ prefix: "uploads/", limit: 200 });
+          for (const b of blobs || []) {
+            if (b && b.url && /\.(png|jpe?g|webp|gif|svg)$/i.test(b.pathname || b.url)) {
+              assetMap.set(b.pathname || b.url, b.url);
+            }
+          }
+        } catch (err) {
+          console.error("Vercel Blob assets list failed:", err.message);
+        }
+      } else if (getGithubToken()) {
         try {
           const treeRes = await ghFetch(
             `/git/trees/${encodeURIComponent(GITHUB_BRANCH)}?recursive=1`
