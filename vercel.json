@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "installCommand": "pnpm install --no-frozen-lockfile",
   "buildCommand": "node scripts/build-vercel.js",
   "outputDirectory": "dist",
   "functions": {
