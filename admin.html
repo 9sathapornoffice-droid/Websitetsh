@@ -977,6 +977,44 @@
     }
 
     // 5. MODELS
+    let dragGalleryIdx = null;
+    function moveGalleryItem(modelIdx, fromIdx, toIdx) {
+      const m = siteData.models[modelIdx];
+      if (!m || !Array.isArray(m.gallery)) return;
+      if (fromIdx < 0 || fromIdx >= m.gallery.length || toIdx < 0 || toIdx >= m.gallery.length || fromIdx === toIdx) return;
+      const [item] = m.gallery.splice(fromIdx, 1);
+      m.gallery.splice(toIdx, 0, item);
+      markDirty();
+      renderTab();
+    }
+    function onGalleryDragStart(e, idx) {
+      dragGalleryIdx = idx;
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", String(idx));
+      if (e.currentTarget) e.currentTarget.classList.add("opacity-50");
+    }
+    function onGalleryDragOver(e, el) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      if (el) el.classList.add("border-brand-red", "ring-2", "ring-brand-red/30");
+    }
+    function onGalleryDragLeave(el) {
+      if (el) el.classList.remove("border-brand-red", "ring-2", "ring-brand-red/30");
+    }
+    function onGalleryDrop(e, modelIdx, targetIdx, el) {
+      e.preventDefault();
+      onGalleryDragLeave(el);
+      const fromIdx = dragGalleryIdx !== null ? dragGalleryIdx : Number(e.dataTransfer.getData("text/plain"));
+      dragGalleryIdx = null;
+      if (!Number.isNaN(fromIdx) && fromIdx !== targetIdx) {
+        moveGalleryItem(modelIdx, fromIdx, targetIdx);
+      }
+    }
+    function onGalleryDragEnd(el) {
+      dragGalleryIdx = null;
+      if (el) el.classList.remove("opacity-50", "border-brand-red", "ring-2", "ring-brand-red/30");
+    }
+
     function addNewModel() {
       const id = "model-" + Date.now();
       siteData.models.push({
@@ -1120,15 +1158,31 @@
               <!-- Gallery -->
               <div class="pt-4 border-t border-gray-100 space-y-3">
                 <div class="flex items-center justify-between">
-                  <h4 class="font-heading font-bold text-base">แกลเลอรีรูปภาพ (${(m.gallery || []).length})</h4>
+                  <div>
+                    <h4 class="font-heading font-bold text-base">แกลเลอรีรูปภาพ (${(m.gallery || []).length})</h4>
+                    <p class="text-[11px] text-gray-500">ลากการ์ดเพื่อสลับลำดับ หรือกดปุ่ม ⤒ ไว้บนสุด / ↑ / ↓</p>
+                  </div>
                   <button type="button" onclick="siteData.models[${selectedModelIdx}].gallery.push('');markDirty();renderTab();" class="btn btn-outline btn-sm">+ เพิ่มรูปในแกลเลอรี</button>
                 </div>
                 <div class="space-y-3">
                   ${(m.gallery || []).map((g, gi) => `
-                    <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 flex flex-col gap-2">
-                      <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-gray-500">รูปที่ ${gi + 1}</span>
-                        <button type="button" onclick="siteData.models[${selectedModelIdx}].gallery.splice(${gi},1);markDirty();renderTab();" class="btn btn-danger btn-sm">ลบรูปนี้</button>
+                    <div draggable="true"
+                      ondragstart="onGalleryDragStart(event, ${gi})"
+                      ondragover="onGalleryDragOver(event, this)"
+                      ondragleave="onGalleryDragLeave(this)"
+                      ondrop="onGalleryDrop(event, ${selectedModelIdx}, ${gi}, this)"
+                      ondragend="onGalleryDragEnd(this)"
+                      class="p-3 rounded-lg border border-gray-200 bg-gray-50 flex flex-col gap-2 transition-all cursor-grab active:cursor-grabbing">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-gray-600 select-none">
+                          <span class="text-gray-400 text-sm">⋮⋮</span> รูปที่ ${gi + 1}
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                          ${gi > 0 ? `<button type="button" onclick="moveGalleryItem(${selectedModelIdx}, ${gi}, 0)" class="btn btn-outline btn-sm" title="ย้ายไปบนสุด">⤒ ไว้บนสุด</button>` : ""}
+                          ${gi > 0 ? `<button type="button" onclick="moveGalleryItem(${selectedModelIdx}, ${gi}, ${gi - 1})" class="btn btn-outline btn-sm" title="เลื่อนขึ้น">↑ ขึ้น</button>` : ""}
+                          ${gi < (m.gallery || []).length - 1 ? `<button type="button" onclick="moveGalleryItem(${selectedModelIdx}, ${gi}, ${gi + 1})" class="btn btn-outline btn-sm" title="เลื่อนลง">↓ ลง</button>` : ""}
+                          <button type="button" onclick="siteData.models[${selectedModelIdx}].gallery.splice(${gi},1);markDirty();renderTab();" class="btn btn-danger btn-sm">ลบรูปนี้</button>
+                        </div>
                       </div>
                       ${imageFieldHtml(`models.${selectedModelIdx}.gallery.${gi}`, `ลิงก์รูปแกลเลอรี #${gi + 1}`)}
                     </div>
