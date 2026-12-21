@@ -144,6 +144,14 @@
       background-color: rgba(17, 19, 24, 0.82);
     }
 
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -2949,6 +2957,25 @@
       } catch (_) {}
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible") refreshFromCms();
+      });
+
+      // Protect images from right-click save, drag, and copy
+      document.addEventListener("contextmenu", (e) => {
+        if (e.target && (e.target.tagName === "IMG" || e.target.closest("#image-lightbox, #hero, .studio-backdrop"))) {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener("dragstart", (e) => {
+        if (e.target && e.target.tagName === "IMG") e.preventDefault();
+      });
+      document.addEventListener("copy", (e) => {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0) {
+          const frag = sel.getRangeAt(0).cloneContents();
+          if (frag.querySelector && frag.querySelector("img")) {
+            e.preventDefault();
+          }
+        }
       });
     });
   </script>
