@@ -123,7 +123,12 @@ function parseCookies(req) {
     if (idx === -1) continue;
     const k = part.slice(0, idx).trim();
     const v = part.slice(idx + 1).trim();
-    if (k) out[k] = decodeURIComponent(v);
+    if (!k) continue;
+    try {
+      out[k] = decodeURIComponent(v);
+    } catch (_) {
+      out[k] = v;
+    }
   }
   return out;
 }
@@ -151,11 +156,25 @@ function sendJson(res, status, data, extraHeaders = {}) {
   res.end(body);
 }
 
+function isPlainObject(val) {
+  return Boolean(val) && typeof val === "object" && !Array.isArray(val);
+}
+
+function httpError(statusCode, message) {
+  const err = new Error(message);
+  err.statusCode = statusCode;
+  return err;
+}
+
 async function readJsonBody(req, maxBytes = 4.4 * 1024 * 1024) {
   if (req.body !== undefined && req.body !== null) {
     if (typeof req.body === "object" && !Buffer.isBuffer(req.body)) return req.body;
     const raw = Buffer.isBuffer(req.body) ? req.body.toString("utf8") : String(req.body);
-    return raw ? JSON.parse(raw) : {};
+    try {
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      throw httpError(400, "รูปแบบ JSON ไม่ถูกต้อง");
+    }
   }
   return new Promise((resolve, reject) => {
     const chunks = [];
@@ -163,7 +182,7 @@ async function readJsonBody(req, maxBytes = 4.4 * 1024 * 1024) {
     req.on("data", (chunk) => {
       total += chunk.length;
       if (total > maxBytes) {
-        reject(new Error("ไฟล์หรือข้อมูลมีขนาดใหญ่เกินกำหนด (สูงสุด 4MB)"));
+        reject(httpError(413, "ไฟล์หรือข้อมูลมีขนาดใหญ่เกินกำหนด (สูงสุด 4MB)"));
         req.destroy();
         return;
       }
@@ -174,7 +193,7 @@ async function readJsonBody(req, maxBytes = 4.4 * 1024 * 1024) {
         const raw = Buffer.concat(chunks).toString("utf8");
         resolve(raw ? JSON.parse(raw) : {});
       } catch (_) {
-        reject(new Error("รูปแบบ JSON ไม่ถูกต้อง"));
+        reject(httpError(400, "รูปแบบ JSON ไม่ถูกต้อง"));
       }
     });
     req.on("error", reject);
@@ -237,8 +256,12 @@ async function ghPutFile(repoPath, base64Content, message) {
 
 // --- Local File Helpers ---
 function readLocalJson(filePath) {
-  if (!fs.existsSync(filePath)) return null;
-  return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  try {
+    if (!fs.existsSync(filePath)) return null;
+    return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  } catch (_) {
+    return null;
+  }
 }
 
 function listLocalAssets(dir, baseDir) {
@@ -277,9 +300,14 @@ module.exports = async function handler(req, res) {
   try {
     const urlObj = new URL(req.url, `http://${(req.headers && req.headers.host) || "localhost"}`);
     const routeParam = urlObj.searchParams.get("__route");
-    const pathname = routeParam
-      ? "/api/" + routeParam.replace(/^\/+/, "")
-      : decodeURIComponent(urlObj.pathname);
+    let pathname;
+    try {
+      pathname = routeParam
+        ? "/api/" + routeParam.replace(/^\/+/, "")
+        : decodeURIComponent(urlObj.pathname);
+    } catch (_) {
+      return sendJson(res, 400, { error: "Invalid URL encoding" });
+    }
     const method = (req.method || "GET").toUpperCase();
 
     if (method === "OPTIONS") {
@@ -289,7 +317,12 @@ module.exports = async function handler(req, res) {
     }
 
     // 1. Auth status
-    if (pathname === "/api/auth/me" && method === "GET") {
+    if (pathname === "/api/auth/me" && (method === "GET" || method === "HEAD")) {
+      if (method === "HEAD") {
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+        res.end();
+        return;
+      }
       return sendJson(res, 200, { authenticated: isAuthenticated(req) });
     }
 
@@ -302,7 +335,7 @@ module.exports = async function handler(req, res) {
         });
       }
       const body = await readJsonBody(req, 16 * 1024);
-      if (!body.password || !timingSafeEqualStr(String(body.password), adminPw)) {
+      if (!isPlainObject(body) || !body.password || !timingSafeEqualStr(String(body.password), adminPw)) {
         return sendJson(res, 401, { error: "รหัสผ่านไม่ถูกต้อง" });
       }
       const token = signSessionToken();
@@ -333,7 +366,12 @@ module.exports = async function handler(req, res) {
     }
 
     // 5. Public GET site-data (Vercel Blob primary -> GitHub fallback -> bundled file)
-    if (pathname === "/api/site-data" && method === "GET") {
+    if (pathname === "/api/site-data" && (method === "GET" || method === "HEAD")) {
+      if (method === "HEAD") {
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+        res.end();
+        return;
+      }
       if (hasBlob()) {
         try {
           const { blobs } = await vercelBlob.list({ prefix: "cms/site-data.json", limit: 5 });
@@ -360,7 +398,7 @@ module.exports = async function handler(req, res) {
           console.error("GitHub site-data fetch failed, falling back to bundled file:", err.message);
         }
       }
-      const local = readLocalJson(SITE_DATA_FILE);
+      const local = readLocalJson(SITE_DATA_FILE) || readLocalJson(DEFAULT_DATA_FILE);
       if (!local) return sendJson(res, 404, { error: "Site data not found" });
       return sendJson(res, 200, local);
     }
@@ -369,6 +407,9 @@ module.exports = async function handler(req, res) {
     if (pathname === "/api/site-data" && method === "PUT") {
       if (!isAuthenticated(req)) return sendJson(res, 401, { error: "กรุณาเข้าสู่ระบบ" });
       const body = await readJsonBody(req);
+      if (!isPlainObject(body)) {
+        return sendJson(res, 400, { error: "รูปแบบข้อมูลไม่ถูกต้อง" });
+      }
       const requiredKeys = [
         "company",
         "heroSlides",
@@ -437,6 +478,9 @@ module.exports = async function handler(req, res) {
     if (pathname === "/api/upload" && method === "POST") {
       if (!isAuthenticated(req)) return sendJson(res, 401, { error: "กรุณาเข้าสู่ระบบ" });
       const body = await readJsonBody(req, 4.4 * 1024 * 1024);
+      if (!isPlainObject(body)) {
+        return sendJson(res, 400, { error: "รูปแบบข้อมูลไม่ถูกต้อง" });
+      }
       const { filename, dataUrl } = body;
       if (!dataUrl || typeof dataUrl !== "string") {
         return sendJson(res, 400, { error: "ไม่พบข้อมูลไฟล์รูปภาพ" });
@@ -521,20 +565,24 @@ module.exports = async function handler(req, res) {
       }
 
       // Fetch from GitHub Contents API (supports newly uploaded images immediately)
-      const encodedPath = reqPath.split("/").map(encodeURIComponent).join("/");
-      const rawRes = await ghFetch(`/contents/${encodedPath}?ref=${encodeURIComponent(GITHUB_BRANCH)}`, {
-        headers: { Accept: "application/vnd.github.raw+json" },
-      });
-      if (!rawRes.ok) {
-        return sendJson(res, 404, { error: "Media not found" });
+      try {
+        const encodedPath = reqPath.split("/").map(encodeURIComponent).join("/");
+        const rawRes = await ghFetch(`/contents/${encodedPath}?ref=${encodeURIComponent(GITHUB_BRANCH)}`, {
+          headers: { Accept: "application/vnd.github.raw+json" },
+        });
+        if (!rawRes.ok) {
+          return sendJson(res, 404, { error: "Media not found" });
+        }
+        const arrayBuf = await rawRes.arrayBuffer();
+        res.writeHead(200, {
+          "Content-Type": contentType,
+          "Cache-Control": "public, max-age=86400",
+        });
+        res.end(Buffer.from(arrayBuf));
+        return;
+      } catch (err) {
+        return sendJson(res, 502, { error: "Media upstream unavailable" });
       }
-      const arrayBuf = await rawRes.arrayBuffer();
-      res.writeHead(200, {
-        "Content-Type": contentType,
-        "Cache-Control": "public, max-age=86400",
-      });
-      res.end(Buffer.from(arrayBuf));
-      return;
     }
 
     // 10. Protected List assets (local bundled + Vercel Blob uploads / GitHub fallback)
@@ -587,6 +635,9 @@ module.exports = async function handler(req, res) {
     // 11. Public POST lead (ephemeral /tmp storage — NEVER committed to GitHub)
     if (pathname === "/api/leads" && method === "POST") {
       const body = await readJsonBody(req, 64 * 1024);
+      if (!isPlainObject(body)) {
+        return sendJson(res, 400, { error: "รูปแบบข้อมูลไม่ถูกต้อง" });
+      }
       const leads = readLeads();
       const lead = {
         id: "lead-" + Date.now() + "-" + crypto.randomBytes(2).toString("hex"),
@@ -625,6 +676,9 @@ module.exports = async function handler(req, res) {
 
       if (method === "PATCH") {
         const body = await readJsonBody(req, 32 * 1024);
+        if (!isPlainObject(body)) {
+          return sendJson(res, 400, { error: "รูปแบบข้อมูลไม่ถูกต้อง" });
+        }
         if (body.status && ["new", "contacted", "closed"].includes(body.status)) {
           leads[idx].status = body.status;
         }
@@ -643,9 +697,10 @@ module.exports = async function handler(req, res) {
 
     return sendJson(res, 404, { error: "API endpoint not found" });
   } catch (err) {
-    console.error("Vercel API error:", err);
+    const status = (err && Number(err.statusCode)) || 500;
+    if (status >= 500) console.error("Vercel API error:", err);
     if (!res.headersSent) {
-      sendJson(res, 500, { error: err.message || "Internal server error" });
+      sendJson(res, status, { error: (err && err.message) || "Internal server error" });
     }
   }
 };

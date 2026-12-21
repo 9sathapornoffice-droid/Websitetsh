@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>อีซูซุ ตั้งเซียฮวด (ISUZU TSH) | ตัวแทนจำหน่ายรถยนต์อีซูซุ นครปฐม–ราชบุรี 5 สาขา</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E11D24'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='24' fill='%23FFF'%3ETSH%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด (ISUZU TSH) ตัวแทนจำหน่ายรถยนต์อีซูซุและศูนย์บริการครบวงจร 5 สาขา นครปฐม–ราชบุรี โทร 098-289-6888 LINE @ISUZUTSH" />
 
   <!-- Google Fonts: Kanit, Noto Sans Thai, Inter -->
@@ -1344,8 +1345,16 @@
     let heroTimer = null;
 
     function renderHero() {
-      const slide = HERO_SLIDES[heroIdx];
       const container = document.getElementById("hero-slide-content");
+      const dots = document.getElementById("hero-dots");
+      if (!Array.isArray(HERO_SLIDES) || HERO_SLIDES.length === 0) {
+        if (container) container.innerHTML = "";
+        if (dots) dots.innerHTML = "";
+        return;
+      }
+      heroIdx = ((heroIdx % HERO_SLIDES.length) + HERO_SLIDES.length) % HERO_SLIDES.length;
+      const slide = HERO_SLIDES[heroIdx];
+      const metrics = Array.isArray(slide.metrics) ? slide.metrics : [];
       container.innerHTML = `
         <div class="lg:col-span-6 order-2 lg:order-1 space-y-6 animate-fade">
           <h1 class="font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.025em] leading-[1.15] text-white">
@@ -1355,7 +1364,7 @@
             ${esc(slide.subtitle)}
           </p>
           <div class="grid grid-cols-3 gap-4 pt-3 border-t border-white/10">
-            ${slide.metrics.map((m) => `
+            ${metrics.map((m) => `
               <div class="space-y-0.5">
                 <div class="text-xs text-ink-inverse-muted">${esc(m.label)}</div>
                 <div class="tabular-price text-sm sm:text-lg font-semibold text-white">${esc(m.value)}</div>
@@ -1393,7 +1402,7 @@
       `).join("");
     }
 
-    function heroGo(i) { heroIdx = (i + HERO_SLIDES.length) % HERO_SLIDES.length; renderHero(); }
+    function heroGo(i) { if (!HERO_SLIDES.length) return; heroIdx = ((i % HERO_SLIDES.length) + HERO_SLIDES.length) % HERO_SLIDES.length; renderHero(); }
     function heroNext() { heroGo(heroIdx + 1); }
     function heroPrev() { heroGo(heroIdx - 1); }
 
@@ -1423,8 +1432,8 @@
 
     function matchBudget(m, b) {
       if (b === "all") return true;
-      const minP = m.startingPrice;
-      const maxP = m.trims.reduce((mx, t) => Math.max(mx, t.price), minP);
+      const minP = Number(m.startingPrice) || 0;
+      const maxP = (m.trims || []).reduce((mx, t) => Math.max(mx, Number(t.price) || 0), minP);
       if (b === "under-750k") return minP <= 750000;
       if (b === "750k-1m") return maxP >= 750000 && minP <= 1000000;
       if (b === "over-1m") return maxP >= 1000000;
@@ -1543,12 +1552,12 @@
                 <h3 class="font-heading text-xl font-bold text-ink-primary">${esc(m.nameTh)}</h3>
                 <p class="text-sm text-ink-secondary">${esc(m.taglineTh)}</p>
                 <div class="grid grid-cols-2 gap-2 pt-2 border-t border-line-subtle text-xs">
-                  <div><span class="text-ink-muted block">กำลังสูงสุด</span><span class="font-semibold text-ink-primary">${esc(m.specs.maxPower)}</span></div>
-                  <div><span class="text-ink-muted block">แรงบิดสูงสุด</span><span class="font-semibold text-ink-primary">${esc(m.specs.maxTorque)}</span></div>
+                  <div><span class="text-ink-muted block">กำลังสูงสุด</span><span class="font-semibold text-ink-primary">${esc(m.specs?.maxPower || "-")}</span></div>
+                  <div><span class="text-ink-muted block">แรงบิดสูงสุด</span><span class="font-semibold text-ink-primary">${esc(m.specs?.maxTorque || "-")}</span></div>
                 </div>
                 <div class="flex items-center gap-1.5 pt-1">
                   <span class="text-xs text-ink-muted mr-1">สี:</span>
-                  ${m.colors.map((c) => `<span title="${esc(c.nameTh)}" class="w-4 h-4 rounded-full border border-line-strong" style="background:${c.hex}"></span>`).join("")}
+                  ${(m.colors || []).map((c) => `<span title="${esc(c.nameTh)}" class="w-4 h-4 rounded-full border border-line-strong" style="background:${c.hex}"></span>`).join("")}
                 </div>
               </div>
               <div class="space-y-3 pt-3 border-t border-line-subtle">
@@ -1579,7 +1588,7 @@
                   <h3 class="font-heading text-2xl sm:text-3xl font-bold text-ink-primary">${esc(mux.nameTh)}</h3>
                   <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">${esc(mux.descriptionTh)}</p>
                   <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-sm text-ink-primary">
-                    ${mux.keyFeatures.map((f) => `<li>• ${esc(f)}</li>`).join("")}
+                    ${(mux.keyFeatures || []).map((f) => `<li>• ${esc(f)}</li>`).join("")}
                   </ul>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line-subtle">
@@ -1599,7 +1608,7 @@
                 <h3 class="font-heading text-xl font-bold text-ink-primary">รุ่นย่อยและราคา ${esc(mux.name)}</h3>
                 <p class="mt-1 text-sm text-ink-secondary">เลือกรุ่นย่อยเพื่อคำนวณค่างวดหรือขอใบเสนอราคาได้ทันที</p>
                 <div class="mt-5 divide-y divide-line-subtle">
-                  ${mux.trims.map((t) => `
+                  ${(mux.trims || []).map((t) => `
                     <div class="py-4 flex items-center justify-between gap-3">
                       <div>
                         <div class="font-semibold text-sm sm:text-base text-ink-primary">${esc(t.name)} ${t.isPopular ? '<span class="ml-1 inline-flex rounded-full bg-brand-gold-tint text-brand-gold-muted border border-brand-gold/30 px-2 py-0.5 text-[11px]">ยอดนิยม</span>' : ""}</div>
@@ -1654,6 +1663,15 @@
       renderPromotions();
     }
 
+    function openPromoRegister(id) {
+      const p = (DATA.promotions || []).find((x) => x.id === id);
+      if (p && p.category === "service") {
+        openServiceModal();
+      } else {
+        openRegisterModal({ type: "quote", note: p ? p.title : "" });
+      }
+    }
+
     function renderPromotions() {
       const cats = [
         { v: "all", l: "ทั้งหมด" },
@@ -1692,11 +1710,11 @@
               <h3 class="font-heading text-xl sm:text-2xl font-bold text-ink-primary leading-snug">${esc(hero.title)}</h3>
               <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">${esc(hero.description)}</p>
               <ul class="space-y-1 text-xs sm:text-sm text-ink-secondary">
-                ${hero.conditions.map((c) => `<li>• ${esc(c)}</li>`).join("")}
+                ${(hero.conditions || []).map((c) => `<li>• ${esc(c)}</li>`).join("")}
               </ul>
             </div>
             <div class="pt-4 border-t border-line-subtle">
-              <button type="button" onclick="${hero.category === "service" ? "openServiceModal()" : `openRegisterModal({ type: 'quote', note: '${esc(hero.title)}' })`}" class="min-h-[44px] px-5 py-2.5 rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold">
+              <button type="button" onclick="openPromoRegister('${esc(hero.id)}')" class="min-h-[44px] px-5 py-2.5 rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold">
                 ${esc(hero.ctaLabel)}
               </button>
             </div>
@@ -1717,7 +1735,7 @@
               <h3 class="font-heading text-base font-bold text-ink-primary leading-snug">${esc(p.title)}</h3>
               <p class="text-xs sm:text-sm text-ink-secondary line-clamp-2">${esc(p.subtitle)}</p>
             </div>
-            <button type="button" onclick="${p.category === "service" ? "openServiceModal()" : `openRegisterModal({ type: 'quote', note: '${esc(p.title)}' })`}" class="w-full min-h-[40px] rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold">
+            <button type="button" onclick="openPromoRegister('${esc(p.id)}')" class="w-full min-h-[40px] rounded-lg bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold">
               ${esc(p.ctaLabel)}
             </button>
           </div>
@@ -1746,12 +1764,20 @@
 
     function onCalcModelChange() {
       calcUsingCustomPrice = false;
+      const tSel = document.getElementById("calc-trim");
+      const cSel = document.getElementById("calc-color");
+      if (!Array.isArray(DATA.models) || DATA.models.length === 0) {
+        if (tSel) tSel.innerHTML = "";
+        if (cSel) cSel.innerHTML = "";
+        updateCalculator();
+        return;
+      }
       const slug = document.getElementById("calc-model").value;
       const m = DATA.models.find((x) => x.slug === slug) || DATA.models[0];
-      const tSel = document.getElementById("calc-trim");
-      tSel.innerHTML = m.trims.map((t) => `<option value="${t.id}">${esc(t.name)} (${formatBaht(t.price)} บ.)</option>`).join("");
-      const cSel = document.getElementById("calc-color");
-      cSel.innerHTML = m.colors.map((c, idx) => `<option value="${idx}">${esc(c.nameTh)}${c.extraPrice ? ` (+${formatBaht(c.extraPrice)} บ.)` : ""}</option>`).join("");
+      const trims = Array.isArray(m.trims) ? m.trims : [];
+      const colors = Array.isArray(m.colors) ? m.colors : [];
+      tSel.innerHTML = trims.map((t) => `<option value="${t.id}">${esc(t.name)} (${formatBaht(t.price)} บ.)</option>`).join("");
+      cSel.innerHTML = colors.map((c, idx) => `<option value="${idx}">${esc(c.nameTh)}${c.extraPrice ? ` (+${formatBaht(c.extraPrice)} บ.)` : ""}</option>`).join("");
       onCalcTrimChange();
     }
 
@@ -1802,13 +1828,17 @@
       if (calcUsingCustomPrice) {
         return Math.max(0, Number(document.getElementById("calc-custom-price").value) || 0);
       }
+      if (!Array.isArray(DATA.models) || DATA.models.length === 0) return 0;
       const slug = document.getElementById("calc-model").value;
       const trimId = document.getElementById("calc-trim").value;
       const colorIdx = Number(document.getElementById("calc-color").value) || 0;
       const m = DATA.models.find((x) => x.slug === slug) || DATA.models[0];
-      const trim = m.trims.find((t) => t.id === trimId) || m.trims[0];
-      const color = m.colors[colorIdx] || m.colors[0];
-      const total = trim.price + (color?.extraPrice || 0);
+      const trims = Array.isArray(m.trims) ? m.trims : [];
+      const colors = Array.isArray(m.colors) ? m.colors : [];
+      const trim = trims.find((t) => t.id === trimId) || trims[0];
+      const color = colors[colorIdx] || colors[0];
+      const basePrice = trim ? Number(trim.price) || 0 : Number(m.startingPrice) || 0;
+      const total = basePrice + (color?.extraPrice || 0);
       document.getElementById("calc-custom-price").value = total;
       return total;
     }
@@ -1941,8 +1971,16 @@
 
     let reviewIdx = 0;
     function renderReviews() {
+      const featEl = document.getElementById("review-featured");
+      const tabsEl = document.getElementById("review-tabs");
+      if (!Array.isArray(DATA.reviews) || DATA.reviews.length === 0) {
+        if (featEl) featEl.innerHTML = "";
+        if (tabsEl) tabsEl.innerHTML = "";
+        return;
+      }
+      reviewIdx = ((reviewIdx % DATA.reviews.length) + DATA.reviews.length) % DATA.reviews.length;
       const r = DATA.reviews[reviewIdx];
-      document.getElementById("review-featured").innerHTML = `
+      featEl.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 animate-fade">
           <div onclick="openReviewLightbox(${reviewIdx})" class="lg:col-span-6 relative group cursor-zoom-in bg-surface-obsidian aspect-[16/10] lg:aspect-auto lg:min-h-[340px] overflow-hidden">
             <img src="${r.photo}" alt="${esc(r.modelPurchased)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
@@ -1978,8 +2016,8 @@
         </button>
       `).join("");
     }
-    function reviewNext() { reviewIdx = (reviewIdx + 1) % DATA.reviews.length; renderReviews(); }
-    function reviewPrev() { reviewIdx = (reviewIdx - 1 + DATA.reviews.length) % DATA.reviews.length; renderReviews(); }
+    function reviewNext() { if (!DATA.reviews.length) return; reviewIdx = (reviewIdx + 1) % DATA.reviews.length; renderReviews(); }
+    function reviewPrev() { if (!DATA.reviews.length) return; reviewIdx = (reviewIdx - 1 + DATA.reviews.length) % DATA.reviews.length; renderReviews(); }
 
     let expandedNewsId = null;
     function renderNews() {
@@ -1996,7 +2034,7 @@
               <div class="text-xs text-ink-muted">${formatThaiDate(n.publishedAt)}</div>
               <h3 class="font-heading text-lg font-bold text-ink-primary leading-snug">${esc(n.title)}</h3>
               <p class="text-sm text-ink-secondary leading-relaxed">${esc(n.excerpt)}</p>
-              ${isOpen ? `<div class="pt-3 border-t border-line-subtle space-y-2 text-sm text-ink-secondary leading-relaxed">${n.content.map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
+              ${isOpen ? `<div class="pt-3 border-t border-line-subtle space-y-2 text-sm text-ink-secondary leading-relaxed">${(n.content || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
               <div class="pt-3 border-t border-line-subtle">
                 <button type="button" onclick="expandedNewsId = (expandedNewsId==='${n.id}' ? null : '${n.id}'); renderNews();" class="text-sm font-semibold text-brand-red hover:underline">
                   ${isOpen ? "ย่อบทความ ▲" : "อ่านเพิ่มเติม ▼"}
@@ -2256,13 +2294,16 @@
     }
 
     function renderModelModal() {
-      const m = DATA.models.find((x) => x.slug === modalModelState.slug) || DATA.models[0];
-      const color = m.colors[modalModelState.colorIdx] || m.colors[0];
+      const m = (DATA.models || []).find((x) => x.slug === modalModelState.slug) || (DATA.models || [])[0];
+      if (!m) return;
+      const colors = Array.isArray(m.colors) ? m.colors : [];
+      const trims = Array.isArray(m.trims) ? m.trims : [];
+      const color = colors[modalModelState.colorIdx] || colors[0] || { nameTh: "มาตรฐาน", hex: "#FFFFFF" };
       const extra = color?.extraPrice || 0;
-      const gallery = Array.isArray(m.gallery) && m.gallery.length ? m.gallery : [m.image];
+      const gallery = Array.isArray(m.gallery) && m.gallery.length ? m.gallery : [m.image].filter(Boolean);
       const safeIdx = Math.max(0, Math.min(gallery.length - 1, modalModelState.imgIdx || 0));
       modalModelState.imgIdx = safeIdx;
-      const activeImg = gallery[safeIdx] || m.image;
+      const activeImg = gallery[safeIdx] || m.image || "";
 
       openModal(`
         <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-line-subtle bg-surface-canvas">
@@ -2301,7 +2342,7 @@
               <div class="space-y-2">
                 <div class="text-xs font-semibold text-ink-primary">เลือกสีตัวถัง: <span id="mm-color-label" class="text-brand-navy">${esc(color.nameTh)}</span></div>
                 <div class="flex flex-wrap gap-2">
-                  ${m.colors.map((c, i) => `
+                  ${colors.map((c, i) => `
                     <button type="button" data-mm-color="${i}" onclick="selectModelModalColor(${i})" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${i === modalModelState.colorIdx ? "border-brand-red bg-brand-red-tint text-brand-red" : "border-line-subtle bg-white text-ink-secondary"}">
                       <span class="w-3.5 h-3.5 rounded-full border border-line-strong" style="background:${c.hex}"></span>
                       ${esc(c.nameTh)}${c.extraPrice ? ` (+${formatBaht(c.extraPrice)})` : ""}
@@ -2331,7 +2372,7 @@
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-line-subtle">
-                  ${m.trims.map((t) => `
+                  ${trims.map((t) => `
                     <tr>
                       <td class="px-4 py-3 font-semibold text-ink-primary">${esc(t.name)}</td>
                       <td class="px-4 py-3 text-xs text-ink-secondary">${esc(t.engine)} • ${esc(t.transmission)}</td>
@@ -2359,17 +2400,18 @@
     }
 
     function renderCompareModal() {
+      if (!Array.isArray(DATA.models) || DATA.models.length === 0) return;
       const selected = compareSlugs.map((s) => DATA.models.find((m) => m.slug === s) || DATA.models[0]);
       const rows = [
         { label: "ราคาเริ่มต้น", vals: selected.map((m) => `${formatBaht(m.startingPrice)} บาท`), numeric: true },
         { label: "ผ่อนเริ่มต้น", vals: selected.map((m) => `${formatBaht(m.monthlyEstimate)} บ./ด.`), numeric: true },
-        { label: "ประเภทรถ", vals: selected.map((m) => m.categoryLabelTh) },
-        { label: "เครื่องยนต์", vals: selected.map((m) => m.specs.engine) },
-        { label: "กำลังสูงสุด", vals: selected.map((m) => m.specs.maxPower) },
-        { label: "แรงบิดสูงสุด", vals: selected.map((m) => m.specs.maxTorque) },
-        { label: "ระบบเกียร์", vals: selected.map((m) => m.specs.transmission) },
-        { label: "ระบบขับเคลื่อน", vals: selected.map((m) => m.specs.drivetrain) },
-        { label: "การรับประกัน", vals: selected.map((m) => m.specs.warranty) }
+        { label: "ประเภทรถ", vals: selected.map((m) => m.categoryLabelTh || "-") },
+        { label: "เครื่องยนต์", vals: selected.map((m) => m.specs?.engine || "-") },
+        { label: "กำลังสูงสุด", vals: selected.map((m) => m.specs?.maxPower || "-") },
+        { label: "แรงบิดสูงสุด", vals: selected.map((m) => m.specs?.maxTorque || "-") },
+        { label: "ระบบเกียร์", vals: selected.map((m) => m.specs?.transmission || "-") },
+        { label: "ระบบขับเคลื่อน", vals: selected.map((m) => m.specs?.drivetrain || "-") },
+        { label: "การรับประกัน", vals: selected.map((m) => m.specs?.warranty || "-") }
       ].filter((r) => !compareDiffOnly || new Set(r.vals).size > 1);
 
       openModal(`
@@ -2434,7 +2476,7 @@
     // --- Modal 3: Register / Quote / Test Drive ---
     function openRegisterModal(opts = {}) {
       const type = opts.type || "quote";
-      const model = opts.model || DATA.models[0].slug;
+      const model = opts.model || DATA.models[0]?.slug || "";
       const note = opts.note || "";
 
       openModal(`
@@ -2639,9 +2681,11 @@
     // TOPBAR LIVE STATUS & PDPA COOKIE BANNER
     // =========================================================================
     function updateTopbarStatus() {
-      const hq = DATA.branches[0];
+      const hq = (DATA.branches || [])[0];
+      const statusEl = document.getElementById("topbar-status");
+      if (!hq || !hq.salesHours || !statusEl) return;
       const st = getBangkokOpenStatus(hq.salesHours);
-      document.getElementById("topbar-status").innerHTML = `
+      statusEl.innerHTML = `
         <span class="w-2 h-2 rounded-full ${st.isOpen ? "bg-emerald-400" : "bg-amber-400"} shrink-0"></span>
         <span>${st.labelTh} (${st.detailTh})</span>
       `;

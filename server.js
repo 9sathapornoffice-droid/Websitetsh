@@ -64,7 +64,12 @@ function parseCookies(req) {
     if (idx === -1) continue;
     const k = part.slice(0, idx).trim();
     const v = part.slice(idx + 1).trim();
-    if (k) out[k] = decodeURIComponent(v);
+    if (!k) continue;
+    try {
+      out[k] = decodeURIComponent(v);
+    } catch (_) {
+      out[k] = v;
+    }
   }
   return out;
 }
@@ -114,6 +119,16 @@ function sendJson(res, status, data, extraHeaders = {}) {
   res.end(body);
 }
 
+function isPlainObject(val) {
+  return Boolean(val) && typeof val === "object" && !Array.isArray(val);
+}
+
+function httpError(statusCode, message) {
+  const err = new Error(message);
+  err.statusCode = statusCode;
+  return err;
+}
+
 function readJsonBody(req, maxBytes = 15 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
     const chunks = [];
@@ -121,7 +136,7 @@ function readJsonBody(req, maxBytes = 15 * 1024 * 1024) {
     req.on("data", (chunk) => {
       total += chunk.length;
       if (total > maxBytes) {
-        reject(new Error("Payload too large"));
+        reject(httpError(413, "Payload too large"));
         req.destroy();
         return;
       }
@@ -132,7 +147,7 @@ function readJsonBody(req, maxBytes = 15 * 1024 * 1024) {
         const raw = Buffer.concat(chunks).toString("utf8");
         resolve(raw ? JSON.parse(raw) : {});
       } catch (e) {
-        reject(new Error("Invalid JSON"));
+        reject(httpError(400, "Invalid JSON"));
       }
     });
     req.on("error", reject);
@@ -185,20 +200,32 @@ function readLeads() {
 const server = http.createServer(async (req, res) => {
   try {
     const urlObj = new URL(req.url, `http://${req.headers.host || "localhost"}`);
-    const pathname = decodeURIComponent(urlObj.pathname);
+    let pathname;
+    try {
+      pathname = decodeURIComponent(urlObj.pathname);
+    } catch (_) {
+      res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Bad Request");
+      return;
+    }
     const method = req.method.toUpperCase();
 
     // --- API ROUTES ---
     if (pathname.startsWith("/api/")) {
       // Auth status
-      if (pathname === "/api/auth/me" && method === "GET") {
+      if (pathname === "/api/auth/me" && (method === "GET" || method === "HEAD")) {
+        if (method === "HEAD") {
+          res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+          res.end();
+          return;
+        }
         return sendJson(res, 200, { authenticated: isAuthenticated(req) });
       }
 
       // Login
       if (pathname === "/api/auth/login" && method === "POST") {
         const body = await readJsonBody(req, 16 * 1024);
-        if (!body.password || !verifyPassword(body.password)) {
+        if (!isPlainObject(body) || !body.password || !verifyPassword(body.password)) {
           return sendJson(res, 401, { error: "รหัสผ่านไม่ถูกต้อง" });
         }
         const token = createSession();
@@ -238,11 +265,24 @@ const server = http.createServer(async (req, res) => {
       }
 
       // Public GET site-data
-      if (pathname === "/api/site-data" && method === "GET") {
-        if (!fs.existsSync(SITE_DATA_FILE)) {
+      if (pathname === "/api/site-data" && (method === "GET" || method === "HEAD")) {
+        if (method === "HEAD") {
+          res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+          res.end();
+          return;
+        }
+        let data = null;
+        for (const candidate of [SITE_DATA_FILE, DEFAULT_DATA_FILE]) {
+          try {
+            if (fs.existsSync(candidate)) {
+              data = JSON.parse(fs.readFileSync(candidate, "utf8"));
+              break;
+            }
+          } catch (_) {}
+        }
+        if (!data) {
           return sendJson(res, 404, { error: "Site data not found" });
         }
-        const data = JSON.parse(fs.readFileSync(SITE_DATA_FILE, "utf8"));
         return sendJson(res, 200, data);
       }
 
@@ -250,6 +290,9 @@ const server = http.createServer(async (req, res) => {
       if (pathname === "/api/site-data" && method === "PUT") {
         if (!isAuthenticated(req)) return sendJson(res, 401, { error: "กรุณาเข้าสู่ระบบ" });
         const body = await readJsonBody(req);
+        if (!isPlainObject(body)) {
+          return sendJson(res, 400, { error: "รูปแบบข้อมูลไม่ถูกต้อง" });
+        }
         const requiredKeys = ["company", "heroSlides", "models", "promotions", "branches", "salesTeam", "reviews", "news"];
         for (const k of requiredKeys) {
           if (!(k in body)) {
@@ -277,6 +320,9 @@ const server = http.createServer(async (req, res) => {
       if (pathname === "/api/upload" && method === "POST") {
         if (!isAuthenticated(req)) return sendJson(res, 401, { error: "กรุณาเข้าสู่ระบบ" });
         const body = await readJsonBody(req, 15 * 1024 * 1024);
+        if (!isPlainObject(body)) {
+          return sendJson(res, 400, { error: "รูปแบบข้อมูลไม่ถูกต้อง" });
+        }
         const { filename, dataUrl } = body;
         if (!dataUrl || typeof dataUrl !== "string") {
           return sendJson(res, 400, { error: "ไม่พบข้อมูลไฟล์รูปภาพ" });
@@ -332,6 +378,9 @@ const server = http.createServer(async (req, res) => {
       // Public POST lead (from website forms)
       if (pathname === "/api/leads" && method === "POST") {
         const body = await readJsonBody(req, 64 * 1024);
+        if (!isPlainObject(body)) {
+          return sendJson(res, 400, { error: "รูปแบบข้อมูลไม่ถูกต้อง" });
+        }
         const leads = readLeads();
         const lead = {
           id: "lead-" + Date.now() + "-" + crypto.randomBytes(2).toString("hex"),
@@ -370,6 +419,9 @@ const server = http.createServer(async (req, res) => {
 
         if (method === "PATCH") {
           const body = await readJsonBody(req, 32 * 1024);
+          if (!isPlainObject(body)) {
+            return sendJson(res, 400, { error: "รูปแบบข้อมูลไม่ถูกต้อง" });
+          }
           if (body.status && ["new", "contacted", "closed"].includes(body.status)) {
             leads[idx].status = body.status;
           }
@@ -390,6 +442,23 @@ const server = http.createServer(async (req, res) => {
     }
 
     // --- STATIC FILE ROUTES ---
+    if (pathname === "/favicon.ico") {
+      const svgPath = path.join(ROOT_DIR, "public", "favicon.svg");
+      if (fs.existsSync(svgPath)) {
+        res.writeHead(200, { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=604800" });
+        fs.createReadStream(svgPath).pipe(res);
+        return;
+      }
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+    if (pathname === "/robots.txt") {
+      res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" });
+      res.end("User-agent: *\nAllow: /\n");
+      return;
+    }
+
     let relPath = pathname;
     if (relPath === "/") relPath = "/index.html";
     else if (relPath === "/admin" || relPath === "/admin/") relPath = "/admin.html";
@@ -466,9 +535,10 @@ const server = http.createServer(async (req, res) => {
       res.end(content);
     });
   } catch (err) {
-    console.error("Server error:", err);
+    const status = (err && Number(err.statusCode)) || 500;
+    if (status >= 500) console.error("Server error:", err);
     if (!res.headersSent) {
-      sendJson(res, 500, { error: err.message || "Internal server error" });
+      sendJson(res, status, { error: (err && err.message) || "Internal server error" });
     }
   }
 });

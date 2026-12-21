@@ -10,7 +10,9 @@
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api?__route=$1" },
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/admin/", "destination": "/admin.html" },
+    { "source": "/favicon.ico", "destination": "/favicon.svg" }
   ],
   "headers": [
     {

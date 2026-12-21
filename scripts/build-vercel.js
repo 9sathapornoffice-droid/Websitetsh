@@ -34,6 +34,13 @@ for (const htmlFile of ["index.html", "admin.html"]) {
 // 3. Copy public/ -> dist/public/ so ./public/assets/... URLs resolve identically
 copyRecursive(path.join(ROOT, "public"), path.join(DIST, "public"));
 
+// 3b. Copy favicon.svg to dist root and emit robots.txt to prevent 404s
+const faviconSrc = path.join(ROOT, "public", "favicon.svg");
+if (fs.existsSync(faviconSrc)) {
+  fs.copyFileSync(faviconSrc, path.join(DIST, "favicon.svg"));
+}
+fs.writeFileSync(path.join(DIST, "robots.txt"), "User-agent: *\nAllow: /\n", "utf8");
+
 // 4. Copy public site-data JSON files (never admin-config.json, leads.json, or backups/)
 fs.mkdirSync(path.join(DIST, "data"), { recursive: true });
 for (const dataFile of ["site-data.json", "site-data.default.json"]) {

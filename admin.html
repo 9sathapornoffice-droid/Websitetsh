@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ระบบจัดการหลังบ้าน (CMS) | อีซูซุ ตั้งเซียฮวด (ISUZU TSH)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E11D24'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='24' fill='%23FFF'%3ETSH%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kanit:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -312,6 +313,9 @@
         canvas.width = targetW;
         canvas.height = targetH;
         const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          return { filename: file.name, dataUrl: await readFileAsDataUrl(file) };
+        }
         ctx.drawImage(img, 0, 0, targetW, targetH);
 
         const isPng = type === "image/png";
@@ -348,6 +352,18 @@
         showToast("อัปโหลดรูปภาพสำเร็จ (อย่าลืมกดบันทึกทั้งหมด)");
       } catch (err) {
         showToast("อัปโหลดไม่สำเร็จ: " + err.message, "error");
+      } finally {
+        if (inputEl) inputEl.value = "";
+      }
+    }
+
+    let assetPickerList = [];
+    function safeAssetName(p) {
+      const tail = String(p || "").split("path=").pop();
+      try {
+        return decodeURIComponent(tail).split("/").pop() || tail;
+      } catch (_) {
+        return tail.split("/").pop() || tail;
       }
     }
 
@@ -362,12 +378,13 @@
       modal.classList.remove("hidden");
       try {
         const { assets } = await api("/api/assets");
-        grid.innerHTML = assets.map((p) => `
-          <button type="button" onclick="pickAsset('${esc(p)}')" class="group border border-gray-200 hover:border-brand-red rounded-xl overflow-hidden text-left bg-gray-50 transition">
+        assetPickerList = Array.isArray(assets) ? assets : [];
+        grid.innerHTML = assetPickerList.map((p, idx) => `
+          <button type="button" onclick="pickAsset(${idx})" class="group border border-gray-200 hover:border-brand-red rounded-xl overflow-hidden text-left bg-gray-50 transition">
             <div class="aspect-[4/3] bg-gray-100 overflow-hidden flex items-center justify-center">
               <img src="${esc(p)}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition" />
             </div>
-            <div class="p-2 text-[11px] text-gray-600 truncate" title="${esc(p)}">${esc(decodeURIComponent(p.split("path=").pop()).split("/").pop())}</div>
+            <div class="p-2 text-[11px] text-gray-600 truncate" title="${esc(p)}">${esc(safeAssetName(p))}</div>
           </button>
         `).join("");
       } catch (err) {
@@ -375,8 +392,9 @@
       }
     }
 
-    function pickAsset(p) {
-      if (assetPickerCallback) assetPickerCallback(p);
+    function pickAsset(idx) {
+      const p = assetPickerList[idx];
+      if (p && assetPickerCallback) assetPickerCallback(p);
       closeAssetPicker();
     }
 
@@ -429,12 +447,20 @@
 
     async function loadAllData() {
       const [sd, ld] = await Promise.all([api("/api/site-data"), api("/api/leads")]);
-      siteData = sd;
+      siteData = sd && typeof sd === "object" ? sd : {};
+      if (!siteData.company || typeof siteData.company !== "object") siteData.company = {};
+      if (!siteData.company.social || typeof siteData.company.social !== "object") siteData.company.social = {};
+      if (!Array.isArray(siteData.company.highlights)) siteData.company.highlights = [];
+      if (!Array.isArray(siteData.company.values)) siteData.company.values = [];
+      if (!Array.isArray(siteData.company.heritagePosters)) siteData.company.heritagePosters = [];
+      for (const key of ["heroSlides", "models", "promotions", "branches", "salesTeam", "reviews", "news"]) {
+        if (!Array.isArray(siteData[key])) siteData[key] = [];
+      }
       const a = ensureAppearance();
       if (siteData.company && a.heroBgImage !== undefined) {
         siteData.company.heroBgImage = a.heroBgImage;
       }
-      leads = ld.leads || [];
+      leads = Array.isArray(ld?.leads) ? ld.leads : [];
       clearDirty();
     }
 
@@ -1027,12 +1053,12 @@
               <div class="pt-4 border-t border-gray-100 space-y-3">
                 <h4 class="font-heading font-bold text-base">สเปกเด่น (Specs)</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  <div><label class="label">เครื่องยนต์</label><input class="input" value="${esc(m.specs.engine)}" oninput="setByPath('models.${selectedModelIdx}.specs.engine', this.value)" /></div>
-                  <div><label class="label">กำลังสูงสุด</label><input class="input" value="${esc(m.specs.maxPower)}" oninput="setByPath('models.${selectedModelIdx}.specs.maxPower', this.value)" /></div>
-                  <div><label class="label">แรงบิดสูงสุด</label><input class="input" value="${esc(m.specs.maxTorque)}" oninput="setByPath('models.${selectedModelIdx}.specs.maxTorque', this.value)" /></div>
-                  <div><label class="label">ระบบเกียร์</label><input class="input" value="${esc(m.specs.transmission)}" oninput="setByPath('models.${selectedModelIdx}.specs.transmission', this.value)" /></div>
-                  <div><label class="label">ระบบขับเคลื่อน</label><input class="input" value="${esc(m.specs.drivetrain)}" oninput="setByPath('models.${selectedModelIdx}.specs.drivetrain', this.value)" /></div>
-                  <div><label class="label">การรับประกัน</label><input class="input" value="${esc(m.specs.warranty)}" oninput="setByPath('models.${selectedModelIdx}.specs.warranty', this.value)" /></div>
+                  <div><label class="label">เครื่องยนต์</label><input class="input" value="${esc(m.specs?.engine || "")}" oninput="setByPath('models.${selectedModelIdx}.specs.engine', this.value)" /></div>
+                  <div><label class="label">กำลังสูงสุด</label><input class="input" value="${esc(m.specs?.maxPower || "")}" oninput="setByPath('models.${selectedModelIdx}.specs.maxPower', this.value)" /></div>
+                  <div><label class="label">แรงบิดสูงสุด</label><input class="input" value="${esc(m.specs?.maxTorque || "")}" oninput="setByPath('models.${selectedModelIdx}.specs.maxTorque', this.value)" /></div>
+                  <div><label class="label">ระบบเกียร์</label><input class="input" value="${esc(m.specs?.transmission || "")}" oninput="setByPath('models.${selectedModelIdx}.specs.transmission', this.value)" /></div>
+                  <div><label class="label">ระบบขับเคลื่อน</label><input class="input" value="${esc(m.specs?.drivetrain || "")}" oninput="setByPath('models.${selectedModelIdx}.specs.drivetrain', this.value)" /></div>
+                  <div><label class="label">การรับประกัน</label><input class="input" value="${esc(m.specs?.warranty || "")}" oninput="setByPath('models.${selectedModelIdx}.specs.warranty', this.value)" /></div>
                 </div>
               </div>
 
