@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "pnpm install --no-frozen-lockfile",
+  "installCommand": "echo 'Skip install (zero dependencies)'",
   "buildCommand": "node scripts/build-vercel.js",
   "outputDirectory": "dist",
   "functions": {

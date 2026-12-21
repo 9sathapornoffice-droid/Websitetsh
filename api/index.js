@@ -2,13 +2,46 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
-let vercelBlob = null;
-try {
-  vercelBlob = require("@vercel/blob");
-} catch (_) {}
+const vercelBlob = {
+  async list({ prefix = "", limit = 100 } = {}) {
+    const token = process.env.BLOB_READ_WRITE_TOKEN;
+    const qs = new URLSearchParams();
+    if (prefix) qs.set("prefix", prefix);
+    if (limit) qs.set("limit", String(limit));
+    const res = await fetch(`https://blob.vercel-storage.com/?${qs.toString()}`, {
+      headers: { authorization: `Bearer ${token}`, "x-api-version": "7" },
+      cache: "no-store",
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error((data.error && data.error.message) || `Vercel Blob list failed (${res.status})`);
+    return data;
+  },
+  async put(pathname, body, opts = {}) {
+    const token = process.env.BLOB_READ_WRITE_TOKEN;
+    const headers = {
+      authorization: `Bearer ${token}`,
+      "x-api-version": "7",
+      "x-add-random-suffix": opts.addRandomSuffix === false ? "0" : "1",
+    };
+    if (opts.allowOverwrite) headers["x-allow-overwrite"] = "1";
+    if (opts.contentType) headers["x-content-type"] = opts.contentType;
+    if (opts.cacheControlMaxAge !== undefined) {
+      headers["x-cache-control-max-age"] = String(opts.cacheControlMaxAge);
+    }
+    const cleanPath = String(pathname).replace(/^\/+/, "");
+    const res = await fetch(`https://blob.vercel-storage.com/${cleanPath}`, {
+      method: "PUT",
+      headers,
+      body,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error((data.error && data.error.message) || `Vercel Blob put failed (${res.status})`);
+    return data;
+  },
+};
 
 function hasBlob() {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN && vercelBlob);
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 }
 
 const SESSION_COOKIE = "tsh_admin_session";

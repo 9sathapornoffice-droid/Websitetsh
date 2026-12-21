@@ -2,14 +2,10 @@
   "name": "isuzu-tang-sia-huat",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "pnpm@9.15.4",
   "scripts": {
     "cms": "node server.js",
     "start": "node server.js",
     "dev": "node server.js",
     "build": "node scripts/build-vercel.js"
-  },
-  "dependencies": {
-    "@vercel/blob": "^1.1.1"
   }
 }
