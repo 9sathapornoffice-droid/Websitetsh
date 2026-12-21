@@ -443,6 +443,12 @@ const server = http.createServer(async (req, res) => {
 
     // --- STATIC FILE ROUTES ---
     if (pathname === "/favicon.ico") {
+      const pngPath = path.join(ROOT_DIR, "public", "assets", "logo", "tsh-mascot-logo.png");
+      if (fs.existsSync(pngPath)) {
+        res.writeHead(200, { "Content-Type": "image/png", "Cache-Control": "public, max-age=604800" });
+        fs.createReadStream(pngPath).pipe(res);
+        return;
+      }
       const svgPath = path.join(ROOT_DIR, "public", "favicon.svg");
       if (fs.existsSync(svgPath)) {
         res.writeHead(200, { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=604800" });

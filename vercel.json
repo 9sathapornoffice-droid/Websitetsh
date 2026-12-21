@@ -12,7 +12,7 @@
     { "source": "/api/(.*)", "destination": "/api?__route=$1" },
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/admin/", "destination": "/admin.html" },
-    { "source": "/favicon.ico", "destination": "/favicon.svg" }
+    { "source": "/favicon.ico", "destination": "/public/assets/logo/tsh-mascot-logo.png" }
   ],
   "headers": [
     {
