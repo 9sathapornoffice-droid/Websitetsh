@@ -1389,8 +1389,8 @@
                 <span class="tabular-price text-xs text-ink-inverse-muted">${String(heroIdx + 1).padStart(2, "0")} / ${String(HERO_SLIDES.length).padStart(2, "0")}</span>
               </div>
             </div>
-            <div onclick="openHeroLightbox(${heroIdx})" class="relative group cursor-zoom-in aspect-[16/10] w-full rounded-xl overflow-hidden bg-surface-obsidian flex items-center justify-center">
-              <img src="${slide.image}" alt="${esc(slide.title)}" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+            <div onclick="openHeroLightbox(${heroIdx})" class="relative group cursor-zoom-in aspect-[16/9] w-full rounded-xl overflow-hidden bg-surface-obsidian flex items-center justify-center">
+              <img src="${slide.image}" alt="${esc(slide.title)}" decoding="async" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]" />
             </div>
           </div>
         </div>
