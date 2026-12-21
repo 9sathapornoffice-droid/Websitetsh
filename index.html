@@ -792,16 +792,23 @@
 
   <!-- FULL-SCREEN IMAGE LIGHTBOX -->
   <div id="image-lightbox" class="hidden fixed inset-0 z-[70] bg-black/95 flex flex-col items-center justify-between p-4 sm:p-6 select-none" onclick="if(event.target===this) closeLightbox()">
-    <div class="w-full max-w-6xl flex items-center justify-between gap-4 text-white">
+    <div class="w-full max-w-6xl flex items-center justify-between gap-4 text-white z-20">
       <div id="lightbox-counter" class="tabular-price text-xs sm:text-sm font-semibold px-3 py-1 rounded-full bg-white/10">1 / 1</div>
-      <button type="button" onclick="closeLightbox()" aria-label="ปิดรูปภาพ" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center transition-colors">✕</button>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center rounded-full bg-white/10 border border-white/15 p-0.5">
+          <button type="button" onclick="lightboxZoomOut()" aria-label="ซูมออก" title="ซูมออก (-)" class="w-8 h-8 rounded-full hover:bg-white/20 text-white text-base font-bold flex items-center justify-center transition-colors">−</button>
+          <button type="button" id="lightbox-zoom-label" onclick="lightboxZoomReset()" title="รีเซ็ตขนาด (0)" class="tabular-price px-2.5 h-8 text-xs font-semibold text-white/90 hover:text-white">100%</button>
+          <button type="button" onclick="lightboxZoomIn()" aria-label="ซูมเข้า" title="ซูมเข้า (+)" class="w-8 h-8 rounded-full hover:bg-white/20 text-white text-base font-bold flex items-center justify-center transition-colors">+</button>
+        </div>
+        <button type="button" onclick="closeLightbox()" aria-label="ปิดรูปภาพ" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center transition-colors">✕</button>
+      </div>
     </div>
-    <div class="relative flex-1 w-full max-w-6xl flex items-center justify-center my-3" onclick="if(event.target===this) closeLightbox()">
-      <button type="button" id="lightbox-prev" onclick="lightboxPrev()" aria-label="รูปก่อนหน้า" class="hidden absolute left-1 sm:left-3 z-10 w-11 h-11 rounded-full bg-black/55 hover:bg-brand-red text-white text-2xl font-bold flex items-center justify-center border border-white/20 transition-colors">‹</button>
-      <img id="lightbox-img" src="" alt="" decoding="async" class="max-h-[76vh] max-w-[92vw] object-contain rounded-xl shadow-2xl" />
-      <button type="button" id="lightbox-next" onclick="lightboxNext()" aria-label="รูปถัดไป" class="hidden absolute right-1 sm:right-3 z-10 w-11 h-11 rounded-full bg-black/55 hover:bg-brand-red text-white text-2xl font-bold flex items-center justify-center border border-white/20 transition-colors">›</button>
+    <div id="lightbox-stage" class="relative flex-1 w-full max-w-6xl flex items-center justify-center my-3 overflow-hidden" onclick="if(event.target===this) closeLightbox()">
+      <button type="button" id="lightbox-prev" onclick="lightboxPrev()" aria-label="รูปก่อนหน้า" class="hidden absolute left-1 sm:left-3 z-20 w-11 h-11 rounded-full bg-black/55 hover:bg-brand-red text-white text-2xl font-bold flex items-center justify-center border border-white/20 transition-colors">‹</button>
+      <img id="lightbox-img" src="" alt="" decoding="async" class="max-h-[76vh] max-w-[92vw] object-contain rounded-xl shadow-2xl cursor-zoom-in transition-transform duration-150 ease-out" />
+      <button type="button" id="lightbox-next" onclick="lightboxNext()" aria-label="รูปถัดไป" class="hidden absolute right-1 sm:right-3 z-20 w-11 h-11 rounded-full bg-black/55 hover:bg-brand-red text-white text-2xl font-bold flex items-center justify-center border border-white/20 transition-colors">›</button>
     </div>
-    <div class="w-full max-w-5xl flex flex-col items-center gap-3">
+    <div class="w-full max-w-5xl flex flex-col items-center gap-3 z-20">
       <div id="lightbox-caption" class="text-xs sm:text-sm text-white/90 text-center font-medium line-clamp-2"></div>
       <div id="lightbox-thumbs" class="flex flex-wrap items-center justify-center gap-2 max-w-full"></div>
     </div>
@@ -2134,6 +2141,100 @@
     // FULL-SCREEN IMAGE LIGHTBOX
     // =========================================================================
     let lightboxState = { open: false, items: [], idx: 0 };
+    let lightboxZoom = { scale: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0, originX: 0, originY: 0 };
+
+    function applyLightboxTransform() {
+      const imgEl = document.getElementById("lightbox-img");
+      const lblEl = document.getElementById("lightbox-zoom-label");
+      if (!imgEl) return;
+      if (lightboxZoom.scale <= 1) {
+        lightboxZoom.scale = 1;
+        lightboxZoom.x = 0;
+        lightboxZoom.y = 0;
+      }
+      imgEl.style.transform = `translate3d(${lightboxZoom.x}px, ${lightboxZoom.y}px, 0) scale(${lightboxZoom.scale})`;
+      imgEl.style.transition = lightboxZoom.dragging ? "none" : "transform 150ms ease-out";
+      imgEl.classList.toggle("cursor-zoom-in", lightboxZoom.scale === 1);
+      imgEl.classList.toggle("cursor-grab", lightboxZoom.scale > 1 && !lightboxZoom.dragging);
+      imgEl.classList.toggle("cursor-grabbing", lightboxZoom.scale > 1 && lightboxZoom.dragging);
+      if (lblEl) lblEl.textContent = `${Math.round(lightboxZoom.scale * 100)}%`;
+    }
+
+    function lightboxSetZoom(nextScale) {
+      lightboxZoom.scale = Math.max(1, Math.min(3.5, Math.round(nextScale * 100) / 100));
+      applyLightboxTransform();
+    }
+    function lightboxZoomIn() { lightboxSetZoom(lightboxZoom.scale + 0.5); }
+    function lightboxZoomOut() { lightboxSetZoom(lightboxZoom.scale - 0.5); }
+    function lightboxZoomReset() { lightboxZoom.scale = 1; lightboxZoom.x = 0; lightboxZoom.y = 0; applyLightboxTransform(); }
+
+    function initLightboxZoomEvents() {
+      const stage = document.getElementById("lightbox-stage");
+      const imgEl = document.getElementById("lightbox-img");
+      if (!stage || !imgEl || stage.dataset.zoomInit) return;
+      stage.dataset.zoomInit = "1";
+
+      stage.addEventListener("wheel", (e) => {
+        if (!lightboxState.open) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.25 : -0.25;
+        lightboxSetZoom(lightboxZoom.scale + delta);
+      }, { passive: false });
+
+      imgEl.addEventListener("dblclick", (e) => {
+        e.stopPropagation();
+        if (lightboxZoom.scale > 1) lightboxZoomReset();
+        else lightboxSetZoom(2);
+      });
+
+      imgEl.addEventListener("mousedown", (e) => {
+        if (lightboxZoom.scale <= 1 || e.button !== 0) return;
+        e.preventDefault();
+        lightboxZoom.dragging = true;
+        lightboxZoom.startX = e.clientX;
+        lightboxZoom.startY = e.clientY;
+        lightboxZoom.originX = lightboxZoom.x;
+        lightboxZoom.originY = lightboxZoom.y;
+        applyLightboxTransform();
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!lightboxZoom.dragging) return;
+        lightboxZoom.x = lightboxZoom.originX + (e.clientX - lightboxZoom.startX);
+        lightboxZoom.y = lightboxZoom.originY + (e.clientY - lightboxZoom.startY);
+        applyLightboxTransform();
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!lightboxZoom.dragging) return;
+        lightboxZoom.dragging = false;
+        applyLightboxTransform();
+      });
+
+      imgEl.addEventListener("touchstart", (e) => {
+        if (lightboxZoom.scale <= 1 || e.touches.length !== 1) return;
+        lightboxZoom.dragging = true;
+        lightboxZoom.startX = e.touches[0].clientX;
+        lightboxZoom.startY = e.touches[0].clientY;
+        lightboxZoom.originX = lightboxZoom.x;
+        lightboxZoom.originY = lightboxZoom.y;
+        applyLightboxTransform();
+      }, { passive: true });
+
+      imgEl.addEventListener("touchmove", (e) => {
+        if (!lightboxZoom.dragging || e.touches.length !== 1) return;
+        e.preventDefault();
+        lightboxZoom.x = lightboxZoom.originX + (e.touches[0].clientX - lightboxZoom.startX);
+        lightboxZoom.y = lightboxZoom.originY + (e.touches[0].clientY - lightboxZoom.startY);
+        applyLightboxTransform();
+      }, { passive: false });
+
+      imgEl.addEventListener("touchend", () => {
+        if (!lightboxZoom.dragging) return;
+        lightboxZoom.dragging = false;
+        applyLightboxTransform();
+      });
+    }
 
     function openLightbox(imagesArray, startIdx = 0, caption = "") {
       const normalized = (Array.isArray(imagesArray) ? imagesArray : [imagesArray])
@@ -2157,12 +2258,14 @@
       `).join("");
 
       renderLightbox();
+      initLightboxZoomEvents();
     }
 
     function renderLightbox() {
       const { items, idx } = lightboxState;
       const current = items[idx] || items[0];
       if (!current) return;
+      lightboxZoomReset();
       const imgEl = document.getElementById("lightbox-img");
       imgEl.setAttribute("src", current.src);
       imgEl.setAttribute("alt", current.caption || `รูปภาพที่ ${idx + 1}`);
@@ -2182,6 +2285,7 @@
 
     function closeLightbox() {
       lightboxState.open = false;
+      lightboxZoomReset();
       document.getElementById("image-lightbox").classList.add("hidden");
       const modalRoot = document.getElementById("modal-root");
       if (!modalRoot || modalRoot.classList.contains("hidden")) {
