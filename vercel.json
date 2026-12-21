@@ -1,7 +1,8 @@
 {
   "framework": null,
   "installCommand": "echo 'Skip npm install (zero dependencies)'",
-  "buildCommand": "",
+  "buildCommand": "node scripts/build-vercel.js",
+  "outputDirectory": "dist",
   "functions": {
     "api/index.js": {
       "includeFiles": "data/site-data*.json"

@@ -6,6 +6,6 @@
     "cms": "node server.js",
     "start": "node server.js",
     "dev": "node server.js",
-    "build": "node -e \"console.log('Static site ready for deployment')\""
+    "build": "node scripts/build-vercel.js"
   }
 }
