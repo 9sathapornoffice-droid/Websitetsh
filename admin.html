@@ -289,7 +289,7 @@
       });
     }
 
-    async function compressImageFile(file, maxDim = 1600, quality = 0.82) {
+    async function compressImageFile(file, maxDim = 1600, quality = 0.8) {
       const type = (file.type || "").toLowerCase();
       if (!type.startsWith("image/") || type === "image/svg+xml" || type === "image/gif") {
         return { filename: file.name, dataUrl: await readFileAsDataUrl(file) };
@@ -315,11 +315,16 @@
         ctx.drawImage(img, 0, 0, targetW, targetH);
 
         const isPng = type === "image/png";
-        const outType = isPng ? "image/png" : "image/jpeg";
-        const compressed = canvas.toDataURL(outType, isPng ? undefined : quality);
+        let outType = isPng ? "image/png" : "image/jpeg";
+        let compressed = canvas.toDataURL(outType, isPng ? undefined : quality);
+        // Ensure payload stays comfortably under Vercel's 4.5MB serverless limit
+        if (compressed.length > 3.6 * 1024 * 1024) {
+          outType = "image/jpeg";
+          compressed = canvas.toDataURL("image/jpeg", 0.72);
+        }
         const rawDataUrl = await readFileAsDataUrl(file);
-        if (compressed.length < rawDataUrl.length) {
-          const outName = isPng ? file.name : file.name.replace(/\.[^.]+$/, "") + ".jpg";
+        if (compressed.length < rawDataUrl.length || rawDataUrl.length > 3.6 * 1024 * 1024) {
+          const outName = outType === "image/png" ? file.name : file.name.replace(/\.[^.]+$/, "") + ".jpg";
           return { filename: outName, dataUrl: compressed };
         }
         return { filename: file.name, dataUrl: rawDataUrl };
@@ -362,7 +367,7 @@
             <div class="aspect-[4/3] bg-gray-100 overflow-hidden flex items-center justify-center">
               <img src="${esc(p)}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition" />
             </div>
-            <div class="p-2 text-[11px] text-gray-600 truncate" title="${esc(p)}">${esc(p.split("/").pop())}</div>
+            <div class="p-2 text-[11px] text-gray-600 truncate" title="${esc(p)}">${esc(decodeURIComponent(p.split("path=").pop()).split("/").pop())}</div>
           </button>
         `).join("");
       } catch (err) {

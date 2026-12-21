@@ -302,6 +302,26 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { ok: true, path: `./public/assets/uploads/${finalName}` });
       }
 
+      // Public media proxy (compat with Vercel /api/media?path=public/assets/...)
+      if (pathname === "/api/media" && method === "GET") {
+        const reqPath = String(urlObj.searchParams.get("path") || "").replace(/^\.\//, "");
+        if (!/^public\/assets\/[a-zA-Z0-9._/-]+$/.test(reqPath) || reqPath.includes("..")) {
+          return sendJson(res, 400, { error: "Invalid media path" });
+        }
+        const mediaFile = path.resolve(ROOT_DIR, reqPath);
+        if (!mediaFile.startsWith(path.join(ROOT_DIR, "public", "assets")) || !fs.existsSync(mediaFile)) {
+          return sendJson(res, 404, { error: "Media not found" });
+        }
+        const ext = path.extname(mediaFile).toLowerCase();
+        const contentType = MIME_TYPES[ext] || "application/octet-stream";
+        res.writeHead(200, {
+          "Content-Type": contentType,
+          "Cache-Control": "public, max-age=604800",
+        });
+        fs.createReadStream(mediaFile).pipe(res);
+        return;
+      }
+
       // Protected List assets
       if (pathname === "/api/assets" && method === "GET") {
         if (!isAuthenticated(req)) return sendJson(res, 401, { error: "กรุณาเข้าสู่ระบบ" });
