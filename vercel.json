@@ -1,13 +1,14 @@
 {
   "framework": null,
-  "outputDirectory": ".",
+  "installCommand": "echo 'Skip npm install (zero dependencies)'",
+  "buildCommand": "",
   "functions": {
     "api/index.js": {
       "includeFiles": "data/site-data*.json"
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/api/(.*)", "destination": "/api?__route=$1" },
     { "source": "/admin", "destination": "/admin.html" }
   ],
   "headers": [

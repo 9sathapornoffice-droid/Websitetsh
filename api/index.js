@@ -233,8 +233,17 @@ function writeLeads(leads) {
 module.exports = async function handler(req, res) {
   try {
     const urlObj = new URL(req.url, `http://${(req.headers && req.headers.host) || "localhost"}`);
-    const pathname = decodeURIComponent(urlObj.pathname);
+    const routeParam = urlObj.searchParams.get("__route");
+    const pathname = routeParam
+      ? "/api/" + routeParam.replace(/^\/+/, "")
+      : decodeURIComponent(urlObj.pathname);
     const method = (req.method || "GET").toUpperCase();
+
+    if (method === "OPTIONS") {
+      res.writeHead(204, { "Cache-Control": "no-store" });
+      res.end();
+      return;
+    }
 
     // 1. Auth status
     if (pathname === "/api/auth/me" && method === "GET") {
