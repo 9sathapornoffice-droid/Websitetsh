@@ -401,18 +401,48 @@ const server = http.createServer(async (req, res) => {
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || "application/octet-stream";
+    const isDynamic = ext === ".html" || ext === ".json";
+    if (!isDynamic) {
+      const stat = fs.statSync(filePath);
+      const etag = `W/"${stat.size}-${Math.trunc(stat.mtimeMs)}"`;
+      const lastModified = stat.mtime.toUTCString();
+      if (req.headers["if-none-match"] === etag) {
+        res.writeHead(304, {
+          "ETag": etag,
+          "Last-Modified": lastModified,
+          "Cache-Control": "public, max-age=604800",
+        });
+        res.end();
+        return;
+      }
+      fs.readFile(filePath, (err, content) => {
+        if (err) {
+          res.writeHead(500);
+          res.end("Server error");
+          return;
+        }
+        res.writeHead(200, {
+          "Content-Type": contentType,
+          "ETag": etag,
+          "Last-Modified": lastModified,
+          "Cache-Control": "public, max-age=604800",
+        });
+        res.end(content);
+      });
+      return;
+    }
+
     fs.readFile(filePath, (err, content) => {
       if (err) {
         res.writeHead(500);
         res.end("Server error");
         return;
       }
-      const headers = { "Content-Type": contentType };
-      if (ext === ".html" || ext === ".json") {
-        headers["Cache-Control"] = "no-store, no-cache, must-revalidate";
-        headers["Pragma"] = "no-cache";
-      }
-      res.writeHead(200, headers);
+      res.writeHead(200, {
+        "Content-Type": contentType,
+        "Cache-Control": "no-store, no-cache, must-revalidate",
+        "Pragma": "no-cache",
+      });
       res.end(content);
     });
   } catch (err) {

@@ -1,6 +1,6 @@
 {
   "company": {
-    "brandNameTh": "อีซูซุ ตั้งเซียฮวด",
+    "brandNameTh": "อีซูซุตั้งเซียฮวด",
     "brandNameEn": "ISUZU TSH",
     "legalNameTh": "บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด",
     "taglineTh": "โชว์รูมและศูนย์บริการมาตรฐานอีซูซุ ครอบคลุม 5 สาขา นครปฐม–ราชบุรี",
@@ -54,6 +54,23 @@
         "description": "ออกแบบเงื่อนไขไฟแนนซ์ให้เหมาะทั้งพนักงานประจำ เจ้าของกิจการ เกษตรกร และงานขนส่ง"
       }
     ],
+    "heritagePosters": [
+      {
+        "title": "60 ปีสู่ความสำเร็จ (พ.ศ. 2500 – 2528)",
+        "subtitle": "จุดเริ่มต้น หจก. ตั้งเซียฮวด พาณิชย์ ราชบุรี สู่นครปฐมและโชว์รูมสระกะเทียม",
+        "image": "./public/assets/about/tsh-60th-history-01.jpg"
+      },
+      {
+        "title": "วิสัยทัศน์ \"บริการดุจญาติมิตร\"",
+        "subtitle": "สัญลักษณ์กระต่าย 60 ปี การบริหารงาน และกลุ่มธุรกิจในเครือ",
+        "image": "./public/assets/about/tsh-60th-vision-02.jpg"
+      },
+      {
+        "title": "เส้นทาง 5 สาขา นครปฐม–ราชบุรี",
+        "subtitle": "การขยายโชว์รูมครบ 5 สาขา และศูนย์ซ่อมสีและตัวถัง แรบบิทเซอร์วิส",
+        "image": "./public/assets/about/tsh-60th-branches-03.jpg"
+      }
+    ],
     "heroBgImage": "./public/assets/uploads/1797653771450-messageimage_1797649454978.jpg"
   },
   "heroSlides": [
@@ -85,7 +102,7 @@
       "tag": "ครอบครัวพรีเมียม 7 ที่นั่ง",
       "title": "THE NEW ISUZU MU-X",
       "subtitle": "ความหรูหราและนุ่มนวลสำหรับครอบครัว พร้อมระบบช่วยขับขี่ครบครัน มีให้เลือกทั้ง Elegant, Ultimate และ RS 4WD",
-      "image": "./public/assets/models/mux-rs-biturbo-blue.jpg",
+      "image": "./public/assets/uploads/1797665381685-gemini_generated_image_49171fce373c20ad.jpg",
       "metrics": [
         {
           "label": "ราคาเริ่มต้น",
@@ -100,7 +117,7 @@
           "value": "4x2 / 4WD"
         }
       ],
-      "modelSlug": "isuzu-mu-x-rs",
+      "modelSlug": "isuzu-mu-x",
       "hasPrice": true
     },
     {
@@ -108,7 +125,7 @@
       "tag": "4x4 เต็มสมรรถนะ",
       "title": "ISUZU V-CROSS 4x4",
       "subtitle": "สมรรถนะขับเคลื่อน 4 ล้อ เต็มกำลังสำหรับทุกเส้นทางท้าทาย พร้อมโปรโมชันดอกเบี้ยพิเศษและประเมินเทิร์นรถเก่า",
-      "image": "./public/assets/hero/dmax-vcross-banner.jpg",
+      "image": "./public/assets/uploads/1797661111725-01_v-cross-cover-new-3_hires-rgb-copy.jpg",
       "metrics": [
         {
           "label": "ราคาเริ่มต้น",
@@ -167,7 +184,7 @@
       "gallery": [
         "./public/assets/models/dmax-hilander-4d-white-front.png",
         "./public/assets/models/dmax-hilander-4d-gray-front.png",
-        "./public/assets/hero/dmax-lineup-city-banner.jpg"
+        "./public/assets/uploads/1797667899791-03_4door-engine-3_hires-preview-copy.jpg"
       ],
       "brochureUrl": "./public/assets/docs/dmax-4door-catalog.pdf",
       "specs": {
@@ -254,7 +271,7 @@
       "image": "./public/assets/models/dmax-cab4-white-front.png",
       "gallery": [
         "./public/assets/models/dmax-cab4-white-front.png",
-        "./public/assets/hero/dmax-lineup-city-banner.jpg"
+        "./public/assets/uploads/1797668015987-03_4door-engine-3_hires-preview-copy.jpg"
       ],
       "brochureUrl": "./public/assets/docs/dmax-4door-catalog.pdf",
       "specs": {
@@ -534,80 +551,51 @@
       ]
     },
     {
-      "id": "mux-active",
-      "slug": "isuzu-mu-x-active",
-      "name": "THE NEW ISUZU MU-X ACTIVE",
-      "nameTh": "อีซูซุ มิว-เอ็กซ์ Active 7 ที่นั่ง",
+      "id": "mux-the-new",
+      "slug": "isuzu-mu-x",
+      "name": "THE NEW ISUZU MU-X",
+      "nameTh": "อีซูซุ มิว-เอ็กซ์ 7 ที่นั่ง",
       "category": "ppv",
       "categoryLabelTh": "รถอเนกประสงค์ PPV 7 ที่นั่ง",
-      "taglineTh": "รุ่นเริ่มต้นสุดคุ้มค่า ห้องโดยสาร 7 ที่นั่งกว้างสบาย พร้อมช่วงล่างนุ่มนวล",
-      "descriptionTh": "รถอเนกประสงค์ 7 ที่นั่งรุ่นเริ่มต้นที่คุ้มค่าที่สุดของตระกูล MU-X ขับเคลื่อนด้วยขุมพลังดีเซล 2.2 Ddi MAXFORCE ประหยัดน้ำมัน ช่วงล่างคอยล์สปริง 5-Link นุ่มนวล รองรับทุกการเดินทางของครอบครัว",
+      "taglineTh": "ความหรูหราและนุ่มนวลสำหรับครอบครัว พร้อมเทคโนโลยีความปลอดภัยเต็มระบบ",
+      "descriptionTh": "รถอเนกประสงค์ 7 ที่นั่งที่ออกแบบเพื่อความสบายตลอดการเดินทางของทุกคนในครอบครัว ห้องโดยสารเงียบสงบ วัสดุตกแต่งประณีต มีให้เลือกครบทั้งรุ่น Elegant, Ultimate และสปอร์ตพรีเมียม RS 4WD",
       "startingPrice": 1184000,
       "monthlyEstimate": 14900,
-      "badge": "คุ้มค่า 7 ที่นั่ง",
-      "image": "./public/assets/models/mux-active-white.jpg",
+      "badge": "ครอบครัวพรีเมียม",
+      "image": "./public/assets/models/mux-rs-biturbo-blue.jpg",
       "gallery": [
         "./public/assets/models/mux-active-white.jpg",
-        "./public/assets/models/mux-ultimate-4wd-interior-01.jpg"
-      ],
-      "brochureUrl": "",
-      "specs": {
-        "engine": "ดีเซล 2.2 Ddi MAXFORCE",
-        "maxPower": "163 แรงม้า",
-        "maxTorque": "400 นิวตัน-เมตร",
-        "transmission": "เกียร์อัตโนมัติ",
-        "drivetrain": "ขับเคลื่อน 2 ล้อ",
-        "warranty": "รับประกัน 3 ปี หรือ 100,000 กม."
-      },
-      "keyFeatures": [
-        "ห้องโดยสาร 7 ที่นั่ง กว้างสบายทั้ง 3 แถว พร้อมช่องแอร์ครบทุกตำแหน่ง",
-        "เครื่องยนต์ดีเซล 2.2 Ddi MAXFORCE ประหยัดน้ำมันและบำรุงรักษาง่าย",
-        "ช่วงล่างคอยล์สปริง 5-Link นุ่มนวลและยึดเกาะถนนดีเยี่ยม",
-        "ระบบความปลอดภัยมาตรฐานครบครันพร้อมกล้องมองหลัง"
-      ],
-      "colors": [
-        {
-          "nameTh": "ขาวมุกโดโลไมท์",
-          "hex": "#F4F5F7",
-          "extraPrice": 12000
-        },
-        {
-          "nameTh": "เงินโบฮีเมียน เมทัลลิก",
-          "hex": "#B5BAC2"
-        },
-        {
-          "nameTh": "ดำบาวาเรียน ไมก้า",
-          "hex": "#1B1E24"
-        }
-      ],
-      "trims": [
-        {
-          "id": "mux-active-22-4x2",
-          "name": "MU-X Active 2.2 Ddi MAXFORCE 4x2 AT",
-          "engine": "ดีเซล 2.2 Ddi MAXFORCE",
-          "transmission": "เกียร์อัตโนมัติ",
-          "drivetrain": "ขับเคลื่อน 2 ล้อ",
-          "price": 1184000,
-          "isPopular": true
-        }
-      ]
-    },
-    {
-      "id": "mux-elegant",
-      "slug": "isuzu-mu-x-elegant",
-      "name": "THE NEW ISUZU MU-X ELEGANT",
-      "nameTh": "อีซูซุ มิว-เอ็กซ์ Elegant 7 ที่นั่ง",
-      "category": "ppv",
-      "categoryLabelTh": "รถอเนกประสงค์ PPV 7 ที่นั่ง",
-      "taglineTh": "หรูหราลงตัวสำหรับครอบครัว พร้อมเบาะหนังและประตูท้ายเปิด-ปิดไฟฟ้า",
-      "descriptionTh": "รถอเนกประสงค์ 7 ที่นั่งรุ่นยอดนิยมสำหรับครอบครัว ผสานความหรูหราและความสะดวกสบายอย่างลงตัว ภายในตกแต่งประณีตพร้อมประตูท้ายไฟฟ้าและหน้าจอระบบความบันเทิงครบครัน มีให้เลือกทั้งเครื่องยนต์ 2.2 และ 3.0",
-      "startingPrice": 1419000,
-      "monthlyEstimate": 17800,
-      "badge": "ยอดนิยมครอบครัว",
-      "image": "./public/assets/models/mux-elegant-black.jpg",
-      "gallery": [
         "./public/assets/models/mux-elegant-black.jpg",
+        "./public/assets/models/mux-ultimate-white.jpg",
+        "./public/assets/models/mux-rs-biturbo-blue.jpg",
+        "./public/assets/models/mux-rs-4wd-interior-01.jpg",
         "./public/assets/models/mux-ultimate-4wd-interior-01.jpg"
+      ],
+      "collection": [
+        {
+          "title": "THE NEW MU-X ACTIVE",
+          "subtitle": "รุ่นเริ่มต้นคุ้มค่า",
+          "image": "./public/assets/models/mux-active-white.jpg",
+          "galleryIdx": 0
+        },
+        {
+          "title": "THE NEW MU-X ELEGANT",
+          "subtitle": "หรูหราลงตัวสำหรับครอบครัว",
+          "image": "./public/assets/models/mux-elegant-black.jpg",
+          "galleryIdx": 1
+        },
+        {
+          "title": "THE NEW MU-X ULTIMATE",
+          "subtitle": "ฟังก์ชันและเทคโนโลยีครบครัน",
+          "image": "./public/assets/models/mux-ultimate-white.jpg",
+          "galleryIdx": 2
+        },
+        {
+          "title": "THE NEW MU-X 2.2 BITURBO",
+          "subtitle": "ดีไซน์สปอร์ตพรีเมียม RS",
+          "image": "./public/assets/models/mux-rs-biturbo-blue.jpg",
+          "galleryIdx": 3
+        }
       ],
       "brochureUrl": "",
       "specs": {
@@ -615,14 +603,14 @@
         "maxPower": "163 – 190 แรงม้า",
         "maxTorque": "400 – 450 นิวตัน-เมตร",
         "transmission": "เกียร์อัตโนมัติ",
-        "drivetrain": "ขับเคลื่อน 2 ล้อ",
+        "drivetrain": "ขับเคลื่อน 2 ล้อ / 4WD",
         "warranty": "รับประกัน 3 ปี หรือ 100,000 กม."
       },
       "keyFeatures": [
+        "ห้องโดยสาร 7 ที่นั่ง กว้างสบายทั้ง 3 แถว พร้อมช่องแอร์ครบทุกตำแหน่ง",
         "ประตูท้ายเปิด-ปิดด้วยไฟฟ้า เพิ่มความสะดวกขณะถือสัมภาระ",
-        "เบาะนั่งหุ้มหนังปรับไฟฟ้า พร้อมห้องโดยสาร 7 ที่นั่งเงียบสงบ",
-        "ระบบเตือนมุมอับสายตาและช่วยจอดรอบคันเพื่อความมั่นใจ",
-        "เลือกได้ทั้งขุมพลัง 2.2 Ddi MAXFORCE และ 3.0 Ddi MAXFORCE"
+        "เทคโนโลยีช่วยขับขี่และเตือนการชนรอบคันเพิ่มความมั่นใจทุกเส้นทาง",
+        "ช่วงล่างคอยล์สปริง 5-Link นุ่มนวลและยึดเกาะถนนดีเยี่ยม"
       ],
       "colors": [
         {
@@ -631,12 +619,12 @@
           "extraPrice": 12000
         },
         {
-          "nameTh": "ดำบาวาเรียน ไมก้า",
-          "hex": "#1B1E24"
-        },
-        {
           "nameTh": "เทาเอลบรัส โอเพค",
           "hex": "#7D838B"
+        },
+        {
+          "nameTh": "ดำบาวาเรียน ไมก้า",
+          "hex": "#1B1E24"
         },
         {
           "nameTh": "เงินโบฮีเมียน เมทัลลิก",
@@ -645,8 +633,8 @@
       ],
       "trims": [
         {
-          "id": "mux-elegant-22-4x2",
-          "name": "MU-X Elegant 2.2 Ddi MAXFORCE 4x2 AT",
+          "id": "mux-elegant-4x2",
+          "name": "MU-X Elegant 4x2",
           "engine": "ดีเซล 2.2 Ddi MAXFORCE",
           "transmission": "เกียร์อัตโนมัติ",
           "drivetrain": "ขับเคลื่อน 2 ล้อ",
@@ -654,154 +642,28 @@
           "isPopular": true
         },
         {
-          "id": "mux-elegant-30-4x2",
-          "name": "MU-X Elegant 3.0 Ddi MAXFORCE 4x2 AT",
+          "id": "mux-ultimate-4x2",
+          "name": "MU-X Ultimate 4x2",
           "engine": "ดีเซล 3.0 Ddi MAXFORCE",
           "transmission": "เกียร์อัตโนมัติ",
           "drivetrain": "ขับเคลื่อน 2 ล้อ",
-          "price": 1464000
-        }
-      ]
-    },
-    {
-      "id": "mux-ultimate",
-      "slug": "isuzu-mu-x-ultimate",
-      "name": "THE NEW ISUZU MU-X ULTIMATE",
-      "nameTh": "อีซูซุ มิว-เอ็กซ์ Ultimate 7 ที่นั่ง",
-      "category": "ppv",
-      "categoryLabelTh": "รถอเนกประสงค์ PPV 7 ที่นั่ง",
-      "taglineTh": "ฟังก์ชันและเทคโนโลยีช่วยขับขี่ ADAS ครบครัน ยกระดับความสบายทุกที่นั่ง",
-      "descriptionTh": "รุ่นท็อปสายหรูหราสำหรับผู้ที่ต้องการเทคโนโลยีความปลอดภัย ADAS เต็มระบบ พร้อมอุปกรณ์อำนวยความสะดวกระดับพรีเมียม ล้ออัลลอยดีไซน์หรู และห้องโดยสารที่ออกแบบเพื่อการเดินทางไกลอย่างผ่อนคลาย",
-      "startingPrice": 1549000,
-      "monthlyEstimate": 19500,
-      "badge": "ออปชันครบครัน",
-      "image": "./public/assets/models/mux-ultimate-white.jpg",
-      "gallery": [
-        "./public/assets/models/mux-ultimate-white.jpg",
-        "./public/assets/models/mux-ultimate-4wd-interior-01.jpg"
-      ],
-      "brochureUrl": "",
-      "specs": {
-        "engine": "ดีเซล 2.2 Ddi MAXFORCE / 3.0",
-        "maxPower": "163 – 190 แรงม้า",
-        "maxTorque": "400 – 450 นิวตัน-เมตร",
-        "transmission": "เกียร์อัตโนมัติ",
-        "drivetrain": "ขับเคลื่อน 2 ล้อ",
-        "warranty": "รับประกัน 3 ปี หรือ 100,000 กม."
-      },
-      "keyFeatures": [
-        "เทคโนโลยีช่วยขับขี่อัจฉริยะ ADAS พร้อมกล้องหน้าคู่และเรดาร์รอบคัน",
-        "ระบบควบคุมความเร็วอัตโนมัติแบบแปรผัน Stop & Go",
-        "ประตูท้ายไฟฟ้าพร้อมเซ็นเซอร์และเบาะคู่หน้าปรับไฟฟ้า",
-        "ห้องโดยสาร 7 ที่นั่งวัสดุพรีเมียม เงียบสงบทุกย่านความเร็ว"
-      ],
-      "colors": [
-        {
-          "nameTh": "ขาวมุกโดโลไมท์",
-          "hex": "#F4F5F7",
-          "extraPrice": 12000
+          "price": 1594000
         },
         {
-          "nameTh": "เทาเอลบรัส โอเพค",
-          "hex": "#7D838B"
-        },
-        {
-          "nameTh": "ดำบาวาเรียน ไมก้า",
-          "hex": "#1B1E24"
-        },
-        {
-          "nameTh": "เงินโบฮีเมียน เมทัลลิก",
-          "hex": "#B5BAC2"
-        }
-      ],
-      "trims": [
-        {
-          "id": "mux-ultimate-22-4x2",
-          "name": "MU-X Ultimate 2.2 Ddi MAXFORCE 4x2 AT",
-          "engine": "ดีเซล 2.2 Ddi MAXFORCE",
-          "transmission": "เกียร์อัตโนมัติ",
-          "drivetrain": "ขับเคลื่อน 2 ล้อ",
-          "price": 1549000
-        },
-        {
-          "id": "mux-ultimate-30-4x2",
-          "name": "MU-X Ultimate 3.0 Ddi MAXFORCE 4x2 AT",
-          "engine": "ดีเซล 3.0 Ddi MAXFORCE",
-          "transmission": "เกียร์อัตโนมัติ",
-          "drivetrain": "ขับเคลื่อน 2 ล้อ",
-          "price": 1594000,
-          "isPopular": true
-        }
-      ]
-    },
-    {
-      "id": "mux-rs",
-      "slug": "isuzu-mu-x-rs",
-      "name": "THE NEW ISUZU MU-X RS",
-      "nameTh": "อีซูซุ มิว-เอ็กซ์ RS 2.2 / 3.0",
-      "category": "ppv",
-      "categoryLabelTh": "รถอเนกประสงค์ PPV 7 ที่นั่ง",
-      "taglineTh": "ดีไซน์สปอร์ตพรีเมียม RS พร้อมกล้อง 360 องศา และทางเลือกระบบขับเคลื่อน 4WD",
-      "descriptionTh": "รุ่นเรือธงสไตล์สปอร์ตพรีเมียมจาก ISUZU MU-X โดดเด่นด้วยชุดแต่ง RS รอบคัน ภายในโทนเข้มสปอร์ต เทคโนโลยีกล้องมองภาพรอบคัน 360 องศา ระบบช่วยขับขี่ ADAS เต็มรูปแบบ พร้อมรุ่นขับเคลื่อน 4 ล้อ 4WD",
-      "startingPrice": 1659000,
-      "monthlyEstimate": 20900,
-      "badge": "สปอร์ตพรีเมียม RS",
-      "image": "./public/assets/models/mux-rs-biturbo-blue.jpg",
-      "gallery": [
-        "./public/assets/models/mux-rs-biturbo-blue.jpg",
-        "./public/assets/models/mux-rs-4wd-interior-01.jpg"
-      ],
-      "brochureUrl": "",
-      "specs": {
-        "engine": "ดีเซล 3.0 Ddi MAXFORCE",
-        "maxPower": "190 แรงม้า",
-        "maxTorque": "450 นิวตัน-เมตร",
-        "transmission": "เกียร์อัตโนมัติ",
-        "drivetrain": "ขับเคลื่อน 2 ล้อ / 4WD",
-        "warranty": "รับประกัน 3 ปี หรือ 100,000 กม."
-      },
-      "keyFeatures": [
-        "ชุดแต่งสปอร์ต RS เฉพาะรุ่น พร้อมกระจังหน้าและล้ออัลลอยดีไซน์ดุดัน",
-        "กล้องมองภาพรอบคัน 360 องศา พร้อมมุมมองใต้ท้องรถ",
-        "ระบบช่วยขับขี่ ADAS เต็มระบบและพวงมาลัยไฟฟ้าควบคุมแม่นยำ",
-        "มีรุ่นขับเคลื่อน 4 ล้อ 4WD พร้อม Rough Terrain Mode ลุยได้ทุกเส้นทาง"
-      ],
-      "colors": [
-        {
-          "nameTh": "ขาวมุกโดโลไมท์",
-          "hex": "#F4F5F7",
-          "extraPrice": 12000
-        },
-        {
-          "nameTh": "เทาเอลบรัส โอเพค",
-          "hex": "#7D838B"
-        },
-        {
-          "nameTh": "ดำบาวาเรียน ไมก้า",
-          "hex": "#1B1E24"
-        },
-        {
-          "nameTh": "เงินโบฮีเมียน เมทัลลิก",
-          "hex": "#B5BAC2"
-        }
-      ],
-      "trims": [
-        {
-          "id": "mux-rs-30-4x2",
-          "name": "MU-X RS 3.0 Ddi MAXFORCE 4x2 AT",
+          "id": "mux-rs-4x2",
+          "name": "MU-X RS 4x2",
           "engine": "ดีเซล 3.0 Ddi MAXFORCE",
           "transmission": "เกียร์อัตโนมัติ",
           "drivetrain": "ขับเคลื่อน 2 ล้อ",
           "price": 1659000
         },
         {
-          "id": "mux-rs-30-4wd",
-          "name": "MU-X RS 3.0 Ddi MAXFORCE 4WD AT",
+          "id": "mux-rs-4wd",
+          "name": "MU-X RS 4WD",
           "engine": "ดีเซล 3.0 Ddi MAXFORCE",
           "transmission": "เกียร์อัตโนมัติ",
           "drivetrain": "ขับเคลื่อน 4 ล้อ",
-          "price": 1759000,
-          "isPopular": true
+          "price": 1759000
         }
       ]
     }
@@ -869,7 +731,7 @@
         "รายละเอียดของแถมขึ้นอยู่กับรุ่นย่อยที่เลือก"
       ],
       "validUntil": "2026-12-31",
-      "image": "./public/assets/models/mux-ultimate-white.jpg",
+      "image": "./public/assets/promotions/promo-xseries-maibad.jpg",
       "ctaLabel": "สอบถามเงื่อนไข MU-X"
     },
     {
@@ -885,7 +747,7 @@
         "กรุณานัดหมายล่วงหน้าอย่างน้อย 1 วันทำการ"
       ],
       "validUntil": "2026-12-31",
-      "image": "./public/assets/promotions/promo-xseries-maibad.jpg",
+      "image": "./public/assets/uploads/1797663280653-content-11-15-2022-11-10-30-am.jpg",
       "ctaLabel": "จองคิวศูนย์บริการ"
     }
   ],
@@ -1169,7 +1031,7 @@
       "excerpt": "สรุปรายการเอกสารสำคัญสำหรับพนักงานประจำ เจ้าของกิจการ และเกษตรกร เพื่อลดขั้นตอนและรับรถได้ทันใจ",
       "categoryLabelTh": "สาระน่ารู้คนออกรถ",
       "publishedAt": "2026-02-20",
-      "image": "./public/assets/hero/tsh-cover.png",
+      "image": "./public/assets/uploads/1797656925411-content-11-15-2022-11-10-35-am.png",
       "content": [
         "การเตรียมเอกสารให้ครบถ้วนตั้งแต่วันยื่นคำขอสินเชื่อคือหัวใจสำคัญที่ช่วยให้สถาบันการเงินพิจารณาอนุมัติได้รวดเร็วขึ้น โดยไม่เสียเวลาขอเอกสารเพิ่มเติมหลายรอบ",
         "สำหรับพนักงานประจำ ควรเตรียมบัตรประชาชน ทะเบียนบ้าน สลิปเงินเดือนย้อนหลัง 3–6 เดือน หรือหนังสือรับรองเงินเดือน และรายการเดินบัญชีย้อนหลัง 6 เดือน",
@@ -1182,7 +1044,7 @@
       "excerpt": "การดูแลตามระยะด้วยอะไหล่แท้ช่วยยืดอายุเครื่องยนต์ ประหยัดน้ำมัน และลดความเสี่ยงค่าซ่อมใหญ่ในระยะยาว",
       "categoryLabelTh": "ดูแลรักษารถ",
       "publishedAt": "2026-02-05",
-      "image": "./public/assets/hero/isuzu-full-lineup-banner.jpg",
+      "image": "./public/assets/uploads/1797664254189-content-11-15-2022-11-10-25-am.png",
       "content": [
         "เครื่องยนต์ดีเซลอีซูซุขึ้นชื่อเรื่องความทนทานและประหยัดน้ำมัน แต่การเปลี่ยนถ่ายน้ำมันเครื่อง ไส้กรองน้ำมันเครื่อง และตรวจเช็กระบบเบรกตามระยะทุก 10,000 กิโลเมตร หรือ 6 เดือน จะช่วยให้สมรรถนะคงที่เหมือนรถใหม่",
         "ที่ศูนย์บริการ อีซูซุ ตั้งเซียฮวด ลูกค้าสามารถนัดหมายล่วงหน้าเพื่อลดเวลารอคอย พร้อมรับใบประเมินค่าใช้จ่ายอย่างโปร่งใสก่อนเริ่มงานซ่อมทุกครั้ง"
@@ -1194,7 +1056,7 @@
       "excerpt": "เชิญสัมผัสรถยนต์อีซูซุทุกรุ่นทั้ง D-MAX 2.2 Biturbo และ THE NEW MU-X พร้อมรับคำปรึกษาค่างวดแบบส่วนตัว",
       "categoryLabelTh": "กิจกรรมโชว์รูม",
       "publishedAt": "2026-01-18",
-      "image": "./public/assets/hero/dmax-vcross-banner.jpg",
+      "image": "./public/assets/uploads/1797657081241-854337834_1527191492779150_8722634559571.jpg",
       "content": [
         "อีซูซุ ตั้งเซียฮวด เปิดบ้านต้อนรับลูกค้าทุกท่านร่วมกิจกรรมทดลองขับรถยนต์อีซูซุรุ่นยอดนิยม ทั้งกระบะ Hi-Lander, V-Cross 4x4 และรถอเนกประสงค์ 7 ที่นั่ง MU-X",
         "ผู้ร่วมงานสามารถทดลองขับบนเส้นทางจริง พร้อมรับการประเมินค่างวดและตรวจสอบสิทธิ์โปรโมชันประจำเดือนได้ทันทีที่โชว์รูมทั้ง 5 สาขา"
@@ -1260,7 +1122,7 @@
     "heroBgOpacity": 100,
     "heroOverlayOpacity": 40,
     "heroBgPosition": "center",
-    "showHeroGrid": true,
+    "showHeroGrid": false,
     "pageBgColor": "#FFFFFF",
     "sectionAltBgColor": "#F7F7F8",
     "darkBgColor": "#111318"

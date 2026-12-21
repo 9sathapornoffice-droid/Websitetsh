@@ -140,8 +140,7 @@
     }
 
     .modal-backdrop {
-      background-color: rgba(17, 19, 24, 0.72);
-      backdrop-filter: blur(4px);
+      background-color: rgba(17, 19, 24, 0.82);
     }
 
     @keyframes fadeIn {
@@ -785,14 +784,14 @@
   </div>
 
   <!-- FULL-SCREEN IMAGE LIGHTBOX -->
-  <div id="image-lightbox" class="hidden fixed inset-0 z-[70] bg-black/90 backdrop-blur-sm flex flex-col items-center justify-between p-4 sm:p-6 select-none" onclick="if(event.target===this) closeLightbox()">
+  <div id="image-lightbox" class="hidden fixed inset-0 z-[70] bg-black/95 flex flex-col items-center justify-between p-4 sm:p-6 select-none" onclick="if(event.target===this) closeLightbox()">
     <div class="w-full max-w-6xl flex items-center justify-between gap-4 text-white">
       <div id="lightbox-counter" class="tabular-price text-xs sm:text-sm font-semibold px-3 py-1 rounded-full bg-white/10">1 / 1</div>
       <button type="button" onclick="closeLightbox()" aria-label="ปิดรูปภาพ" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center transition-colors">✕</button>
     </div>
     <div class="relative flex-1 w-full max-w-6xl flex items-center justify-center my-3" onclick="if(event.target===this) closeLightbox()">
       <button type="button" id="lightbox-prev" onclick="lightboxPrev()" aria-label="รูปก่อนหน้า" class="hidden absolute left-1 sm:left-3 z-10 w-11 h-11 rounded-full bg-black/55 hover:bg-brand-red text-white text-2xl font-bold flex items-center justify-center border border-white/20 transition-colors">‹</button>
-      <img id="lightbox-img" src="" alt="" class="max-h-[76vh] max-w-[92vw] object-contain rounded-xl shadow-2xl" />
+      <img id="lightbox-img" src="" alt="" decoding="async" class="max-h-[76vh] max-w-[92vw] object-contain rounded-xl shadow-2xl" />
       <button type="button" id="lightbox-next" onclick="lightboxNext()" aria-label="รูปถัดไป" class="hidden absolute right-1 sm:right-3 z-10 w-11 h-11 rounded-full bg-black/55 hover:bg-brand-red text-white text-2xl font-bold flex items-center justify-center border border-white/20 transition-colors">›</button>
     </div>
     <div class="w-full max-w-5xl flex flex-col items-center gap-3">
@@ -1381,7 +1380,7 @@
               <span class="tabular-price text-xs text-ink-inverse-muted">${String(heroIdx + 1).padStart(2, "0")} / ${String(HERO_SLIDES.length).padStart(2, "0")}</span>
             </div>
             <div onclick="openHeroLightbox(${heroIdx})" class="relative group cursor-zoom-in aspect-[16/10] w-full rounded-xl overflow-hidden bg-surface-obsidian flex items-center justify-center">
-              <img src="${slide.image}" alt="${esc(slide.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+              <img src="${slide.image}" alt="${esc(slide.title)}" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
               <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2.5 py-1 text-[11px] font-semibold opacity-80 group-hover:opacity-100 group-hover:bg-brand-red transition-all">🔍 ขยายรูป</span>
             </div>
           </div>
@@ -1400,7 +1399,13 @@
 
     function startHeroAutoplay() {
       stopHeroAutoplay();
-      heroTimer = setInterval(heroNext, 6500);
+      heroTimer = setInterval(() => {
+        if (document.hidden) return;
+        if (typeof lightboxState !== "undefined" && lightboxState.open) return;
+        const modalRoot = document.getElementById("modal-root");
+        if (modalRoot && !modalRoot.classList.contains("hidden")) return;
+        heroNext();
+      }, 6500);
     }
     function stopHeroAutoplay() {
       if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
@@ -1482,7 +1487,7 @@
         <article class="group rounded-2xl border border-line-subtle bg-white overflow-hidden shadow-card hover:shadow-card-hover transition-shadow flex flex-col">
           <div onclick="openModelModal('${m.slug}')" class="cursor-pointer relative studio-backdrop aspect-[16/10] p-4 overflow-hidden flex items-center justify-center">
             <span class="absolute top-3 left-3 z-10 inline-flex items-center rounded-full border border-brand-navy/15 bg-brand-navy-surface text-brand-navy px-3 py-1 text-xs font-semibold">${esc(m.categoryLabelTh)}</span>
-            <img src="${m.image}" alt="${esc(m.nameTh)}" class="w-full h-full ${m.category === "ppv" ? "object-cover rounded-lg" : "object-contain"} transition-transform duration-300 group-hover:scale-[1.03]" />
+            <img src="${m.image}" alt="${esc(m.nameTh)}" loading="lazy" decoding="async" class="w-full h-full ${m.category === "ppv" ? "object-cover rounded-lg" : "object-contain"} transition-transform duration-300 group-hover:scale-[1.03]" />
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-1.5">
@@ -1531,7 +1536,7 @@
                 <span class="inline-flex rounded-full border border-brand-red/20 bg-brand-red-tint text-brand-red px-2.5 py-1 text-xs font-semibold">${esc(m.badge)}</span>
                 <span class="inline-flex rounded-full border border-line-subtle bg-surface-muted text-ink-secondary px-2.5 py-1 text-xs font-semibold">${esc(m.categoryLabelTh)}</span>
               </div>
-              <img src="${m.image}" alt="${esc(m.nameTh)}" class="w-full h-full object-contain pt-5 transition-transform duration-300 group-hover:scale-[1.03]" />
+              <img src="${m.image}" alt="${esc(m.nameTh)}" loading="lazy" decoding="async" class="w-full h-full object-contain pt-5 transition-transform duration-300 group-hover:scale-[1.03]" />
             </div>
             <div class="p-5 flex-1 flex flex-col justify-between gap-4">
               <div class="space-y-2.5">
@@ -1567,7 +1572,7 @@
             <div class="lg:col-span-7 rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden flex flex-col">
               <div onclick="openModelModal('${mux.slug}')" class="cursor-pointer relative aspect-[16/10] studio-backdrop overflow-hidden">
                 <span class="absolute top-4 left-4 z-10 inline-flex rounded-full bg-brand-red text-white px-3 py-1 text-xs font-semibold">${esc(mux.badge)}</span>
-                <img src="${mux.image}" alt="${esc(mux.nameTh)}" class="w-full h-full object-cover" />
+                <img src="${mux.image}" alt="${esc(mux.nameTh)}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
               </div>
               <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-5">
                 <div class="space-y-3">
@@ -1625,7 +1630,7 @@
                 ${mux.collection.map((item) => `
                   <article onclick="openModelModal('${mux.slug}', ${item.galleryIdx})" class="group cursor-pointer rounded-2xl border border-line-subtle bg-white shadow-card hover:shadow-card-hover transition-all overflow-hidden flex flex-col">
                     <div class="relative aspect-[4/3] bg-surface-canvas overflow-hidden">
-                      <img src="${item.image}" alt="${esc(item.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" />
+                      <img src="${item.image}" alt="${esc(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" />
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between gap-1">
                       <h4 class="font-heading text-base font-bold text-ink-primary group-hover:text-brand-red transition-colors">${esc(item.title)}</h4>
@@ -1671,7 +1676,7 @@
       const heroHtml = `
         <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           <div onclick="openPromoLightbox('${esc(hero.id)}')" class="lg:col-span-5 relative group cursor-zoom-in bg-surface-obsidian min-h-[240px] flex items-center justify-center overflow-hidden">
-            <img src="${hero.image}" alt="${esc(hero.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+            <img src="${hero.image}" alt="${esc(hero.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
             <div class="absolute top-3 left-3 flex flex-wrap gap-2">
               <span class="inline-flex rounded-full bg-brand-red text-white px-3 py-1 text-xs font-semibold">${esc(hero.categoryLabelTh)}</span>
               <span class="inline-flex rounded-full bg-white/95 text-ink-primary px-3 py-1 text-xs font-semibold">ถึง ${formatThaiDate(hero.validUntil)}</span>
@@ -1702,7 +1707,7 @@
       const restHtml = rest.length ? `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">` + rest.map((p) => `
         <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden flex flex-col">
           <div onclick="openPromoLightbox('${esc(p.id)}')" class="relative group cursor-zoom-in aspect-[16/10] bg-surface-obsidian overflow-hidden">
-            <img src="${p.image}" alt="${esc(p.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+            <img src="${p.image}" alt="${esc(p.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
             <span class="absolute top-2.5 left-2.5 inline-flex rounded-full bg-brand-navy/90 text-white px-2.5 py-1 text-[11px] font-semibold">ถึง ${formatThaiDate(p.validUntil)}</span>
             <span class="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2 py-0.5 text-[10px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">🔍 ขยาย</span>
           </div>
@@ -1897,8 +1902,8 @@
               ${posters.map((p, idx) => `
                 <article onclick="openHeritageLightbox(${idx})" class="group cursor-zoom-in rounded-2xl border border-line-subtle bg-surface-canvas shadow-card hover:shadow-card-hover transition-all overflow-hidden flex flex-col">
                   <div class="relative aspect-[2/3] bg-surface-obsidian overflow-hidden">
-                    <img src="${esc(p.image)}" alt="${esc(p.title)}" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]" />
-                    <span class="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/70 text-white px-3 py-1 text-xs font-semibold backdrop-blur-sm group-hover:bg-brand-red transition-colors">🔍 คลิกดูภาพเต็ม</span>
+                    <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]" />
+                    <span class="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/75 text-white px-3 py-1 text-xs font-semibold group-hover:bg-brand-red transition-colors">🔍 คลิกดูภาพเต็ม</span>
                   </div>
                   <div class="p-5 bg-white flex-1 flex flex-col justify-between gap-1.5">
                     <h4 class="font-heading text-base sm:text-lg font-bold text-ink-primary group-hover:text-brand-red transition-colors">${esc(p.title)}</h4>
@@ -1916,7 +1921,7 @@
       document.getElementById("sales-team-grid").innerHTML = DATA.team.map((t) => `
         <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden flex flex-col">
           <div class="relative aspect-[4/3] bg-brand-navy-surface overflow-hidden">
-            <img src="${t.photo}" alt="${esc(t.nameTh)}" class="w-full h-full object-cover object-top" />
+            <img src="${t.photo}" alt="${esc(t.nameTh)}" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
             <span class="absolute bottom-3 left-3 inline-flex rounded-full bg-brand-navy text-white px-2.5 py-1 text-[11px] font-semibold">${esc(t.branchNameTh)}</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -1940,7 +1945,7 @@
       document.getElementById("review-featured").innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 animate-fade">
           <div onclick="openReviewLightbox(${reviewIdx})" class="lg:col-span-6 relative group cursor-zoom-in bg-surface-obsidian aspect-[16/10] lg:aspect-auto lg:min-h-[340px] overflow-hidden">
-            <img src="${r.photo}" alt="${esc(r.modelPurchased)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+            <img src="${r.photo}" alt="${esc(r.modelPurchased)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
             <span class="absolute top-4 left-4 inline-flex rounded-full bg-emerald-600 text-white px-3 py-1 text-xs font-semibold">ส่งมอบจริง</span>
             <span class="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2.5 py-1 text-xs font-semibold opacity-85 group-hover:opacity-100 group-hover:bg-brand-red transition-all">🔍 ขยายดูรูปเต็ม</span>
           </div>
@@ -1983,7 +1988,7 @@
         return `
           <article class="rounded-2xl border border-line-subtle bg-white shadow-card overflow-hidden flex flex-col">
             <div onclick="openNewsLightbox('${esc(n.id)}')" class="relative group cursor-zoom-in aspect-[16/10] bg-surface-muted overflow-hidden">
-              <img src="${n.image}" alt="${esc(n.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+              <img src="${n.image}" alt="${esc(n.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
               <span class="absolute top-3 left-3 inline-flex rounded-full bg-brand-navy text-white px-2.5 py-1 text-xs font-semibold">${esc(n.categoryLabelTh)}</span>
               <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2.5 py-1 text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">🔍 ดูรูปเต็ม</span>
             </div>
@@ -2093,6 +2098,18 @@
       lightboxState = { open: true, items: normalized, idx: safeIdx };
       document.getElementById("image-lightbox").classList.remove("hidden");
       document.body.style.overflow = "hidden";
+
+      const hasMulti = normalized.length > 1;
+      document.getElementById("lightbox-prev").classList.toggle("hidden", !hasMulti);
+      document.getElementById("lightbox-next").classList.toggle("hidden", !hasMulti);
+      const thumbsEl = document.getElementById("lightbox-thumbs");
+      thumbsEl.innerHTML = !hasMulti ? "" : normalized.map((item, i) => `
+        <button type="button" data-lb-idx="${i}" onclick="lightboxGo(${i})" aria-label="ดูรูปที่ ${i + 1}"
+          class="w-16 h-11 sm:w-20 sm:h-12 rounded-lg overflow-hidden border-2 transition-colors border-white/25 opacity-60 hover:opacity-100">
+          <img src="${esc(item.src)}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+        </button>
+      `).join("");
+
       renderLightbox();
     }
 
@@ -2106,21 +2123,15 @@
       document.getElementById("lightbox-counter").textContent = `${idx + 1} / ${items.length}`;
       document.getElementById("lightbox-caption").textContent = current.caption || "";
 
-      const hasMulti = items.length > 1;
-      document.getElementById("lightbox-prev").classList.toggle("hidden", !hasMulti);
-      document.getElementById("lightbox-next").classList.toggle("hidden", !hasMulti);
-
-      const thumbsEl = document.getElementById("lightbox-thumbs");
-      if (!hasMulti) {
-        thumbsEl.innerHTML = "";
-      } else {
-        thumbsEl.innerHTML = items.map((item, i) => `
-          <button type="button" onclick="lightboxGo(${i})" aria-label="ดูรูปที่ ${i + 1}"
-            class="w-16 h-11 sm:w-20 sm:h-12 rounded-lg overflow-hidden border-2 transition-all ${i === idx ? "border-brand-red ring-2 ring-brand-red/40 scale-105 opacity-100" : "border-white/25 opacity-60 hover:opacity-100"}">
-            <img src="${esc(item.src)}" alt="" class="w-full h-full object-cover" />
-          </button>
-        `).join("");
-      }
+      document.querySelectorAll("#lightbox-thumbs [data-lb-idx]").forEach((btn) => {
+        const isActive = Number(btn.getAttribute("data-lb-idx")) === idx;
+        btn.classList.toggle("border-brand-red", isActive);
+        btn.classList.toggle("ring-2", isActive);
+        btn.classList.toggle("ring-brand-red/40", isActive);
+        btn.classList.toggle("opacity-100", isActive);
+        btn.classList.toggle("border-white/25", !isActive);
+        btn.classList.toggle("opacity-60", !isActive);
+      });
     }
 
     function closeLightbox() {
@@ -2183,12 +2194,65 @@
       renderModelModal();
     }
 
-    function stepModelModalImg(delta) {
+    function selectModelModalImg(idx) {
       const m = DATA.models.find((x) => x.slug === modalModelState.slug) || DATA.models[0];
       const gallery = Array.isArray(m?.gallery) && m.gallery.length ? m.gallery : [m?.image].filter(Boolean);
-      if (gallery.length <= 1) return;
-      modalModelState.imgIdx = (modalModelState.imgIdx + delta + gallery.length) % gallery.length;
-      renderModelModal();
+      if (!gallery.length) return;
+      const safeIdx = ((idx % gallery.length) + gallery.length) % gallery.length;
+      modalModelState.imgIdx = safeIdx;
+      const activeImg = gallery[safeIdx] || m.image;
+
+      const mainImg = document.getElementById("mm-main-img");
+      if (mainImg) {
+        mainImg.setAttribute("src", activeImg);
+        mainImg.className = `w-full h-full ${activeImg.endsWith(".jpg") ? "object-cover rounded-lg" : "object-contain"} transition-transform duration-300 group-hover:scale-[1.02]`;
+      }
+      const badge = document.getElementById("mm-zoom-badge");
+      if (badge) badge.textContent = `🔍 ขยายดูรูปเต็ม (${safeIdx + 1}/${gallery.length})`;
+
+      document.querySelectorAll("[data-mm-thumb]").forEach((btn) => {
+        const isActive = Number(btn.getAttribute("data-mm-thumb")) === safeIdx;
+        btn.classList.toggle("border-brand-red", isActive);
+        btn.classList.toggle("ring-2", isActive);
+        btn.classList.toggle("ring-brand-red/20", isActive);
+        btn.classList.toggle("border-line-subtle", !isActive);
+      });
+    }
+
+    function stepModelModalImg(delta) {
+      selectModelModalImg((modalModelState.imgIdx || 0) + delta);
+    }
+
+    function selectModelModalColor(idx) {
+      const m = DATA.models.find((x) => x.slug === modalModelState.slug) || DATA.models[0];
+      if (!m || !Array.isArray(m.colors) || !m.colors.length) return;
+      const safeIdx = Math.max(0, Math.min(m.colors.length - 1, Number(idx) || 0));
+      modalModelState.colorIdx = safeIdx;
+      const color = m.colors[safeIdx] || m.colors[0];
+      const extra = color?.extraPrice || 0;
+
+      const cLabel = document.getElementById("mm-color-label");
+      if (cLabel) cLabel.textContent = color.nameTh;
+      const pLabel = document.getElementById("mm-price-label");
+      if (pLabel) pLabel.textContent = `ราคาเริ่มต้น (รวมสี${color.nameTh})`;
+      const pVal = document.getElementById("mm-price-value");
+      if (pVal) pVal.innerHTML = `${formatBaht(m.startingPrice + extra)} <span class="text-sm font-medium text-ink-secondary">บาท</span>`;
+      const pNote = document.getElementById("mm-price-note");
+      if (pNote) pNote.textContent = extra > 0 ? `*รวมค่าสีพิเศษ +${formatBaht(extra)} บาท` : "สีมาตรฐานไม่มีค่าใช้จ่ายเพิ่ม";
+
+      document.querySelectorAll("[data-mm-color]").forEach((btn) => {
+        const isActive = Number(btn.getAttribute("data-mm-color")) === safeIdx;
+        btn.classList.toggle("border-brand-red", isActive);
+        btn.classList.toggle("bg-brand-red-tint", isActive);
+        btn.classList.toggle("text-brand-red", isActive);
+        btn.classList.toggle("border-line-subtle", !isActive);
+        btn.classList.toggle("bg-white", !isActive);
+        btn.classList.toggle("text-ink-secondary", !isActive);
+      });
+      document.querySelectorAll("[data-mm-trim-price]").forEach((td) => {
+        const base = Number(td.getAttribute("data-mm-trim-price")) || 0;
+        td.textContent = formatBaht(base + extra);
+      });
     }
 
     function renderModelModal() {
@@ -2211,18 +2275,18 @@
         <div class="p-6 max-h-[82vh] overflow-y-auto space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-6 space-y-3">
-              <div onclick="openModelGalleryLightbox('${esc(m.slug)}', ${safeIdx})" class="relative group cursor-zoom-in studio-backdrop rounded-xl border border-line-subtle aspect-[16/10] p-4 flex items-center justify-center overflow-hidden">
-                <img src="${activeImg}" alt="${esc(m.nameTh)}" class="w-full h-full ${activeImg.endsWith(".jpg") ? "object-cover rounded-lg" : "object-contain"} transition-transform duration-300 group-hover:scale-[1.02]" />
+              <div onclick="openModelGalleryLightbox(modalModelState.slug, modalModelState.imgIdx)" class="relative group cursor-zoom-in studio-backdrop rounded-xl border border-line-subtle aspect-[16/10] p-4 flex items-center justify-center overflow-hidden">
+                <img id="mm-main-img" src="${activeImg}" alt="${esc(m.nameTh)}" decoding="async" class="w-full h-full ${activeImg.endsWith(".jpg") ? "object-cover rounded-lg" : "object-contain"} transition-transform duration-300 group-hover:scale-[1.02]" />
                 ${gallery.length > 1 ? `
-                  <button type="button" onclick="event.stopPropagation(); stepModelModalImg(-1);" aria-label="รูปก่อนหน้า" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-surface-obsidian/70 hover:bg-brand-red text-white text-xl font-bold flex items-center justify-center shadow-md transition-colors">‹</button>
-                  <button type="button" onclick="event.stopPropagation(); stepModelModalImg(1);" aria-label="รูปถัดไป" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-surface-obsidian/70 hover:bg-brand-red text-white text-xl font-bold flex items-center justify-center shadow-md transition-colors">›</button>
+                  <button type="button" onclick="event.stopPropagation(); stepModelModalImg(-1);" aria-label="รูปก่อนหน้า" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-surface-obsidian/75 hover:bg-brand-red text-white text-xl font-bold flex items-center justify-center shadow-md transition-colors">‹</button>
+                  <button type="button" onclick="event.stopPropagation(); stepModelModalImg(1);" aria-label="รูปถัดไป" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-surface-obsidian/75 hover:bg-brand-red text-white text-xl font-bold flex items-center justify-center shadow-md transition-colors">›</button>
                 ` : ""}
-                <span class="pointer-events-none absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-surface-obsidian/80 text-white px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm group-hover:bg-brand-red transition-colors">🔍 ขยายดูรูปเต็ม (${safeIdx + 1}/${gallery.length})</span>
+                <span id="mm-zoom-badge" class="pointer-events-none absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-surface-obsidian/85 text-white px-2.5 py-1 text-[11px] font-semibold group-hover:bg-brand-red transition-colors">🔍 ขยายดูรูปเต็ม (${safeIdx + 1}/${gallery.length})</span>
               </div>
               <div class="flex flex-wrap gap-2">
                 ${gallery.map((g, i) => `
-                  <button type="button" onclick="modalModelState.imgIdx=${i}; renderModelModal();" class="w-20 h-14 rounded-lg border-2 overflow-hidden shrink-0 transition-all ${i === safeIdx ? "border-brand-red ring-2 ring-brand-red/20" : "border-line-subtle hover:border-brand-navy"}">
-                    <img src="${g}" alt="มุมมอง ${i + 1}" class="w-full h-full object-cover" />
+                  <button type="button" data-mm-thumb="${i}" onclick="selectModelModalImg(${i})" class="w-20 h-14 rounded-lg border-2 overflow-hidden shrink-0 transition-colors ${i === safeIdx ? "border-brand-red ring-2 ring-brand-red/20" : "border-line-subtle hover:border-brand-navy"}">
+                    <img src="${g}" alt="มุมมอง ${i + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
                   </button>
                 `).join("")}
               </div>
@@ -2230,15 +2294,15 @@
             <div class="lg:col-span-6 space-y-4">
               <p class="text-sm text-ink-secondary leading-relaxed">${esc(m.descriptionTh)}</p>
               <div class="rounded-xl bg-surface-canvas p-4 space-y-2">
-                <div class="text-xs text-ink-secondary">ราคาเริ่มต้น (รวมสี${esc(color.nameTh)})</div>
-                <div class="tabular-price font-heading text-3xl font-bold text-brand-red">${formatBaht(m.startingPrice + extra)} <span class="text-sm font-medium text-ink-secondary">บาท</span></div>
-                <div class="text-xs text-ink-muted">${extra > 0 ? `*รวมค่าสีพิเศษ +${formatBaht(extra)} บาท` : "สีมาตรฐานไม่มีค่าใช้จ่ายเพิ่ม"}</div>
+                <div id="mm-price-label" class="text-xs text-ink-secondary">ราคาเริ่มต้น (รวมสี${esc(color.nameTh)})</div>
+                <div id="mm-price-value" class="tabular-price font-heading text-3xl font-bold text-brand-red">${formatBaht(m.startingPrice + extra)} <span class="text-sm font-medium text-ink-secondary">บาท</span></div>
+                <div id="mm-price-note" class="text-xs text-ink-muted">${extra > 0 ? `*รวมค่าสีพิเศษ +${formatBaht(extra)} บาท` : "สีมาตรฐานไม่มีค่าใช้จ่ายเพิ่ม"}</div>
               </div>
               <div class="space-y-2">
-                <div class="text-xs font-semibold text-ink-primary">เลือกสีตัวถัง: <span class="text-brand-navy">${esc(color.nameTh)}</span></div>
+                <div class="text-xs font-semibold text-ink-primary">เลือกสีตัวถัง: <span id="mm-color-label" class="text-brand-navy">${esc(color.nameTh)}</span></div>
                 <div class="flex flex-wrap gap-2">
                   ${m.colors.map((c, i) => `
-                    <button type="button" onclick="modalModelState.colorIdx=${i}; renderModelModal();" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${i === modalModelState.colorIdx ? "border-brand-red bg-brand-red-tint text-brand-red" : "border-line-subtle bg-white text-ink-secondary"}">
+                    <button type="button" data-mm-color="${i}" onclick="selectModelModalColor(${i})" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${i === modalModelState.colorIdx ? "border-brand-red bg-brand-red-tint text-brand-red" : "border-line-subtle bg-white text-ink-secondary"}">
                       <span class="w-3.5 h-3.5 rounded-full border border-line-strong" style="background:${c.hex}"></span>
                       ${esc(c.nameTh)}${c.extraPrice ? ` (+${formatBaht(c.extraPrice)})` : ""}
                     </button>
@@ -2271,7 +2335,7 @@
                     <tr>
                       <td class="px-4 py-3 font-semibold text-ink-primary">${esc(t.name)}</td>
                       <td class="px-4 py-3 text-xs text-ink-secondary">${esc(t.engine)} • ${esc(t.transmission)}</td>
-                      <td class="px-4 py-3 text-right tabular-price font-bold text-ink-primary">${formatBaht(t.price + extra)}</td>
+                      <td data-mm-trim-price="${t.price}" class="px-4 py-3 text-right tabular-price font-bold text-ink-primary">${formatBaht(t.price + extra)}</td>
                       <td class="px-4 py-3 text-right">
                         <button type="button" onclick="jumpToCalculator('${m.slug}','${t.id}')" class="text-xs font-semibold text-brand-red hover:underline">คำนวณค่างวด</button>
                       </td>
@@ -2336,7 +2400,7 @@
                         ${DATA.models.map((opt) => `<option value="${opt.slug}" ${opt.slug === m.slug ? "selected" : ""}>${esc(opt.nameTh)}</option>`).join("")}
                       </select>
                       <div class="studio-backdrop rounded-lg h-24 p-2 flex items-center justify-center">
-                        <img src="${m.image}" alt="${esc(m.nameTh)}" class="max-h-full object-contain" />
+                        <img src="${m.image}" alt="${esc(m.nameTh)}" loading="lazy" decoding="async" class="max-h-full object-contain" />
                       </div>
                     </th>
                   `).join("")}
@@ -2616,11 +2680,15 @@
       label.textContent = shouldOpen ? "ปิด" : "ติดต่อเรา";
     }
 
+    let lastCmsSnapshot = "";
     async function loadCmsSiteData() {
       try {
         const res = await fetch("/api/site-data", { cache: "no-store" });
-        if (!res.ok) return;
+        if (!res.ok) return false;
         const remote = await res.json();
+        const snap = JSON.stringify(remote);
+        if (snap === lastCmsSnapshot) return false;
+        lastCmsSnapshot = snap;
         if (remote.company) DATA.company = remote.company;
         if (Array.isArray(remote.models)) DATA.models = remote.models;
         if (Array.isArray(remote.promotions)) DATA.promotions = remote.promotions;
@@ -2633,8 +2701,10 @@
           HERO_SLIDES.splice(0, HERO_SLIDES.length, ...remote.heroSlides);
         }
         if (remote.appearance) DATA.appearance = remote.appearance;
+        return true;
       } catch (_) {
         // Fallback to embedded default DATA when opened offline
+        return false;
       }
     }
 
@@ -2797,8 +2867,8 @@
     }
 
     async function refreshFromCms() {
-      await loadCmsSiteData();
-      renderAllSections();
+      const changed = await loadCmsSiteData();
+      if (changed) renderAllSections();
     }
 
     // =========================================================================

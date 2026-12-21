@@ -125,7 +125,7 @@
       "tag": "4x4 เต็มสมรรถนะ",
       "title": "ISUZU V-CROSS 4x4",
       "subtitle": "สมรรถนะขับเคลื่อน 4 ล้อ เต็มกำลังสำหรับทุกเส้นทางท้าทาย พร้อมโปรโมชันดอกเบี้ยพิเศษและประเมินเทิร์นรถเก่า",
-      "image": "./public/assets/uploads/1797661111725-01_v-cross-cover-new-3_hires-rgb-copy.jpg",
+      "image": "./public/assets/uploads/1797669065157-01_v-cross-cover-new-3_hires-rgb-copy.jpg",
       "metrics": [
         {
           "label": "ราคาเริ่มต้น",
@@ -184,7 +184,7 @@
       "gallery": [
         "./public/assets/models/dmax-hilander-4d-white-front.png",
         "./public/assets/models/dmax-hilander-4d-gray-front.png",
-        "./public/assets/hero/dmax-lineup-city-banner.jpg"
+        "./public/assets/uploads/1797668784852-03_4door-engine-3_hires-preview-copy.jpg"
       ],
       "brochureUrl": "./public/assets/docs/dmax-4door-catalog.pdf",
       "specs": {
@@ -271,7 +271,7 @@
       "image": "./public/assets/models/dmax-cab4-white-front.png",
       "gallery": [
         "./public/assets/models/dmax-cab4-white-front.png",
-        "./public/assets/hero/dmax-lineup-city-banner.jpg"
+        "./public/assets/uploads/1797668843216-03_4door-engine-3_hires-preview-copy.jpg"
       ],
       "brochureUrl": "./public/assets/docs/dmax-4door-catalog.pdf",
       "specs": {
