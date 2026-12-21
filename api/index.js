@@ -137,7 +137,8 @@ function buildCookieHeader(req, value, maxAgeSec) {
   const isHttps =
     req.headers &&
     String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim() === "https";
-  return `${SESSION_COOKIE}=${value}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAgeSec}${isHttps ? "; Secure" : ""}`;
+  const maxAgePart = maxAgeSec === 0 ? "; Max-Age=0" : "";
+  return `${SESSION_COOKIE}=${value}; HttpOnly; SameSite=Lax; Path=/${maxAgePart}${isHttps ? "; Secure" : ""}`;
 }
 
 function sendJson(res, status, data, extraHeaders = {}) {

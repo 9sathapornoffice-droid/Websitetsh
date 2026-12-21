@@ -206,7 +206,7 @@ const server = http.createServer(async (req, res) => {
           res,
           200,
           { ok: true },
-          { "Set-Cookie": `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_TTL_MS / 1000}` }
+          { "Set-Cookie": `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/` }
         );
       }
 

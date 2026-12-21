@@ -65,7 +65,7 @@
       <form id="login-form" class="space-y-4">
         <div>
           <label class="label">รหัสผ่านผู้ดูแลระบบ</label>
-          <input id="login-password" type="password" class="input" placeholder="กรอกรหัสผ่าน" required autofocus />
+          <input id="login-password" type="password" autocomplete="new-password" class="input" placeholder="กรอกรหัสผ่าน" required autofocus />
         </div>
         <div id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
         <button type="submit" class="btn btn-primary w-full py-2.5 text-base">เข้าสู่ระบบ</button>
@@ -388,17 +388,14 @@
     // =========================================================================
     // AUTH & DATA LOADING
     // =========================================================================
+    // Require password every time /admin is opened or refreshed
     async function checkAuth() {
+      document.getElementById("login-view").classList.remove("hidden");
+      document.getElementById("app-view").classList.add("hidden");
       try {
-        const { authenticated } = await api("/api/auth/me");
-        if (authenticated) {
-          await enterApp();
-        } else {
-          document.getElementById("login-view").classList.remove("hidden");
-          document.getElementById("app-view").classList.add("hidden");
-        }
-      } catch (err) {
-        showToast("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", "error");
+        await api("/api/auth/logout", { method: "POST" });
+      } catch (_) {
+        // Ignore logout error on initial load
       }
     }
 
