@@ -28,3 +28,8 @@ next-env.d.ts
 
 # drive working downloads (copied selectively to public/assets)
 /drive-assets/
+
+# private CMS runtime files (keep data/site-data.json and data/site-data.default.json tracked)
+/data/admin-config.json
+/data/leads.json
+/data/backups/
