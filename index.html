@@ -2135,6 +2135,21 @@
       `, "max-w-4xl");
     }
 
+    function getYoutubeId(url) {
+      const m = String(url || "").trim().match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function getAutoVideoThumbnail(v) {
+      const customThumb = String(v?.thumbnail || "").trim();
+      const isDefaultPlaceholder = !customThumb || customThumb === "./public/assets/hero/tsh-cover.png";
+      const ytId = getYoutubeId(v?.videoUrl);
+      if (ytId && isDefaultPlaceholder) {
+        return `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+      }
+      return customThumb || "./public/assets/hero/tsh-cover.png";
+    }
+
     function renderVideos() {
       const sec = document.getElementById("videos");
       const grid = document.getElementById("videos-grid");
@@ -2142,15 +2157,23 @@
       const list = Array.isArray(DATA.videos) ? DATA.videos : [];
       if (sec) sec.classList.toggle("hidden", list.length === 0);
       if (!list.length) { grid.innerHTML = ""; return; }
-      grid.innerHTML = list.map((v) => `
+      grid.innerHTML = list.map((v) => {
+        const isDirectVideo = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(String(v.videoUrl || "").trim());
+        const thumbUrl = getAutoVideoThumbnail(v);
+        const mediaHtml = (isDirectVideo && (!v.thumbnail || v.thumbnail === "./public/assets/hero/tsh-cover.png"))
+          ? `<video src="${esc(v.videoUrl)}#t=0.5" muted playsinline preload="metadata" class="w-full h-full object-cover opacity-90 group-hover:opacity-100"></video>`
+          : `<img src="${esc(thumbUrl)}" alt="${esc(v.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04] opacity-90 group-hover:opacity-100" />`;
+        return `
         <article onclick="openVideoModal('${esc(v.id)}')" class="group cursor-pointer rounded-2xl border border-line-subtle bg-white shadow-card hover:shadow-card-hover transition-all overflow-hidden flex flex-col">
-          <div class="relative aspect-video bg-surface-obsidian overflow-hidden flex items-center justify-center">
-            <img src="${esc(v.thumbnail || "./public/assets/hero/tsh-cover.png")}" alt="${esc(v.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04] opacity-90 group-hover:opacity-100" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-            <span class="absolute top-3 left-3 inline-flex rounded-full bg-brand-red text-white px-2.5 py-1 text-[11px] font-semibold shadow">${esc(v.categoryLabelTh || "วิดีโอ")}</span>
-            ${v.duration ? `<span class="tabular-price absolute bottom-3 right-3 inline-flex rounded-md bg-black/75 text-white px-2 py-0.5 text-[11px] font-semibold">${esc(v.duration)}</span>` : ""}
-            <div class="w-14 h-14 rounded-full bg-brand-red/95 group-hover:bg-brand-red text-white flex items-center justify-center shadow-xl transition-transform duration-200 group-hover:scale-110 z-10">
-              <svg class="w-6 h-6 ml-0.5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <div class="relative aspect-video bg-surface-obsidian overflow-hidden">
+            ${mediaHtml}
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+            <span class="absolute top-3 left-3 z-10 inline-flex rounded-full bg-brand-red text-white px-2.5 py-1 text-[11px] font-semibold shadow">${esc(v.categoryLabelTh || "วิดีโอ")}</span>
+            ${v.duration ? `<span class="tabular-price absolute bottom-3 right-3 z-10 inline-flex rounded-md bg-black/75 text-white px-2 py-0.5 text-[11px] font-semibold">${esc(v.duration)}</span>` : ""}
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
+              <div class="w-14 h-14 rounded-full bg-brand-red/95 group-hover:bg-brand-red text-white flex items-center justify-center shadow-xl transition-transform duration-200 group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </div>
             </div>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-2">
@@ -2158,7 +2181,8 @@
             <p class="text-xs sm:text-sm text-ink-secondary line-clamp-2">${esc(v.description || "")}</p>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
     }
 
     let expandedNewsId = null;

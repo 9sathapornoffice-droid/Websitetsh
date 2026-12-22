@@ -1352,6 +1352,38 @@
     }
 
     // 9.5 VIDEOS
+    function getYoutubeThumb(url) {
+      const m = String(url || "").trim().match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` : "";
+    }
+
+    function onVideoUrlInput(idx, val) {
+      setByPath(`videos.${idx}.videoUrl`, val);
+      const v = siteData.videos[idx];
+      if (!v) return;
+      const ytThumb = getYoutubeThumb(val);
+      const curThumb = String(v.thumbnail || "").trim();
+      if (ytThumb && (!curThumb || curThumb === "./public/assets/hero/tsh-cover.png" || curThumb.includes("i.ytimg.com/vi/"))) {
+        setByPath(`videos.${idx}.thumbnail`, ytThumb);
+        renderTab();
+      }
+    }
+
+    function useVideoAutoThumb(idx) {
+      const v = siteData.videos[idx];
+      if (!v) return;
+      const ytThumb = getYoutubeThumb(v.videoUrl);
+      if (ytThumb) {
+        setByPath(`videos.${idx}.thumbnail`, ytThumb);
+        renderTab();
+        showToast("ดึงรูปปกจาก YouTube แล้ว");
+      } else {
+        setByPath(`videos.${idx}.thumbnail`, "");
+        renderTab();
+        showToast("ตั้งค่าใช้ปกอัตโนมัติจากวิดีโอแล้ว");
+      }
+    }
+
     function renderVideos() {
       if (!Array.isArray(siteData.videos)) siteData.videos = [];
       return `
@@ -1359,9 +1391,9 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="font-heading text-2xl font-bold">วิดีโอแนะนำรถและกิจกรรม (${siteData.videos.length})</h2>
-              <p class="text-sm text-gray-500">วางลิงก์ YouTube, TikTok, Facebook Video/Reels หรือไฟล์ .mp4 โดยตรง ระบบจะฝังตัวเล่นวิดีโอให้อัตโนมัติ</p>
+              <p class="text-sm text-gray-500">วางลิงก์ YouTube, TikTok, Facebook หรือ .mp4 — ระบบดึงรูปปกจากวิดีโอให้อัตโนมัติ (YouTube / MP4) ไม่ต้องอัปโหลดรูปปกใหม่</p>
             </div>
-            <button type="button" onclick="siteData.videos.push({id:'vid-'+Date.now(),title:'วิดีโอใหม่',categoryLabelTh:'รีวิวรถใหม่',duration:'02:00',description:'',videoUrl:'',thumbnail:'./public/assets/hero/tsh-cover.png'});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มวิดีโอ</button>
+            <button type="button" onclick="siteData.videos.push({id:'vid-'+Date.now(),title:'วิดีโอใหม่',categoryLabelTh:'รีวิวรถใหม่',duration:'',description:'',videoUrl:'',thumbnail:''});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มวิดีโอ</button>
           </div>
           ${siteData.videos.length === 0 ? `<div class="card text-center py-10 text-gray-500">ยังไม่มีวิดีโอ กด "+ เพิ่มวิดีโอ" เพื่อเพิ่มคลิปแรกได้เลย</div>` : siteData.videos.map((v, i) => `
             <div class="card space-y-4">
@@ -1377,10 +1409,10 @@
                 <div class="md:col-span-3"><label class="label">ชื่อวิดีโอ</label><input class="input" value="${esc(v.title)}" oninput="setByPath('videos.${i}.title', this.value)" /></div>
                 <div><label class="label">หมวดหมู่ (เช่น รีวิวรถใหม่ / ส่งมอบรถ)</label><input class="input" value="${esc(v.categoryLabelTh || "")}" oninput="setByPath('videos.${i}.categoryLabelTh', this.value)" /></div>
                 <div><label class="label">ความยาว (เช่น 02:30)</label><input class="input" value="${esc(v.duration || "")}" oninput="setByPath('videos.${i}.duration', this.value)" placeholder="02:30" /></div>
-                <div></div>
-                <div class="md:col-span-3"><label class="label">ลิงก์วิดีโอ (YouTube / TikTok / Facebook / .mp4)</label><input class="input" value="${esc(v.videoUrl || "")}" oninput="setByPath('videos.${i}.videoUrl', this.value)" placeholder="https://www.youtube.com/watch?v=... หรือ https://www.tiktok.com/@isuzu_tsh/video/..." /></div>
+                <div class="flex items-end"><button type="button" onclick="useVideoAutoThumb(${i})" class="btn btn-outline btn-sm w-full">🎬 ดึงปกจากวิดีโออัตโนมัติ</button></div>
+                <div class="md:col-span-3"><label class="label">ลิงก์วิดีโอ (YouTube / TikTok / Facebook / .mp4)</label><input class="input" value="${esc(v.videoUrl || "")}" oninput="onVideoUrlInput(${i}, this.value)" placeholder="https://www.youtube.com/watch?v=... หรือ https://www.tiktok.com/@isuzu_tsh/video/..." /></div>
                 <div class="md:col-span-3"><label class="label">คำอธิบายสั้น</label><textarea rows="2" class="input" oninput="setByPath('videos.${i}.description', this.value)">${esc(v.description || "")}</textarea></div>
-                <div class="md:col-span-3">${imageFieldHtml(`videos.${i}.thumbnail`, "รูปปกวิดีโอ")}</div>
+                <div class="md:col-span-3">${imageFieldHtml(`videos.${i}.thumbnail`, "รูปปกวิดีโอ (เว้นว่างไว้เพื่อดึงจากวิดีโออัตโนมัติ)")}</div>
               </div>
             </div>
           `).join("")}
