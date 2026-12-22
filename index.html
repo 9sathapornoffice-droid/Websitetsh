@@ -813,7 +813,7 @@
   </div>
 
   <!-- SHARED MODAL HOST -->
-  <div id="modal-root" class="hidden fixed inset-0 z-50 modal-backdrop overflow-y-auto p-4 sm:p-6 flex items-start sm:items-center justify-center" onclick="if(event.target===this) closeModal()">
+  <div id="modal-root" class="hidden fixed inset-0 z-50 modal-backdrop overflow-y-auto p-4 sm:p-6 flex items-start sm:items-center justify-center" onclick="if(!event.target.closest('#modal-panel')) closeModal()">
     <div id="modal-panel" class="relative w-full max-w-4xl rounded-2xl bg-white text-ink-primary shadow-card-hover overflow-hidden my-auto animate-fade"></div>
   </div>
 
@@ -2260,7 +2260,10 @@
     }
 
     function closeModal() {
-      document.getElementById("modal-root").classList.add("hidden");
+      const root = document.getElementById("modal-root");
+      const panel = document.getElementById("modal-panel");
+      if (root) root.classList.add("hidden");
+      if (panel) panel.innerHTML = "";
       document.body.style.overflow = "";
     }
 
