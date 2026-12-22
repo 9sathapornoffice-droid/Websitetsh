@@ -152,6 +152,7 @@
       { id: "branches", label: "สาขาทั้ง 5 สาขา", icon: "📍" },
       { id: "team", label: "ทีมที่ปรึกษาการขาย", icon: "👥" },
       { id: "reviews", label: "รีวิวลูกค้า", icon: "⭐" },
+      { id: "videos", label: "วิดีโอแนะนำรถ", icon: "🎬" },
       { id: "news", label: "ข่าวและบทความ", icon: "📰" },
       { id: "settings", label: "ตั้งค่า & สำรองข้อมูล", icon: "⚙️" },
     ];
@@ -453,7 +454,7 @@
       if (!Array.isArray(siteData.company.highlights)) siteData.company.highlights = [];
       if (!Array.isArray(siteData.company.values)) siteData.company.values = [];
       if (!Array.isArray(siteData.company.heritagePosters)) siteData.company.heritagePosters = [];
-      for (const key of ["heroSlides", "models", "promotions", "branches", "salesTeam", "reviews", "news"]) {
+      for (const key of ["heroSlides", "models", "promotions", "branches", "salesTeam", "reviews", "videos", "news"]) {
         if (!Array.isArray(siteData[key])) siteData[key] = [];
       }
       const a = ensureAppearance();
@@ -531,6 +532,7 @@
         case "branches": el.innerHTML = renderBranches(); break;
         case "team": el.innerHTML = renderTeam(); break;
         case "reviews": el.innerHTML = renderReviews(); break;
+        case "videos": el.innerHTML = renderVideos(); break;
         case "news": el.innerHTML = renderNews(); break;
         case "settings": el.innerHTML = renderSettings(); break;
       }
@@ -1342,6 +1344,43 @@
                 <div><label class="label">วันที่ส่งมอบ</label><input type="date" class="input" value="${esc(r.deliveryDate)}" onchange="setByPath('reviews.${i}.deliveryDate', this.value)" /></div>
                 <div class="md:col-span-3"><label class="label">ข้อความรีวิว</label><textarea rows="2" class="input" oninput="setByPath('reviews.${i}.quote', this.value)">${esc(r.quote)}</textarea></div>
                 <div class="md:col-span-3">${imageFieldHtml(`reviews.${i}.photo`, "ภาพส่งมอบรถ")}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // 9.5 VIDEOS
+    function renderVideos() {
+      if (!Array.isArray(siteData.videos)) siteData.videos = [];
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-2xl font-bold">วิดีโอแนะนำรถและกิจกรรม (${siteData.videos.length})</h2>
+              <p class="text-sm text-gray-500">วางลิงก์ YouTube, TikTok, Facebook Video/Reels หรือไฟล์ .mp4 โดยตรง ระบบจะฝังตัวเล่นวิดีโอให้อัตโนมัติ</p>
+            </div>
+            <button type="button" onclick="siteData.videos.push({id:'vid-'+Date.now(),title:'วิดีโอใหม่',categoryLabelTh:'รีวิวรถใหม่',duration:'02:00',description:'',videoUrl:'',thumbnail:'./public/assets/hero/tsh-cover.png'});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มวิดีโอ</button>
+          </div>
+          ${siteData.videos.length === 0 ? `<div class="card text-center py-10 text-gray-500">ยังไม่มีวิดีโอ กด "+ เพิ่มวิดีโอ" เพื่อเพิ่มคลิปแรกได้เลย</div>` : siteData.videos.map((v, i) => `
+            <div class="card space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-2">
+                <h3 class="font-heading font-bold text-lg">${i + 1}. ${esc(v.title)}</h3>
+                <div class="flex gap-1.5">
+                  ${i > 0 ? `<button type="button" onclick="const t=siteData.videos[${i}];siteData.videos.splice(${i},1);siteData.videos.splice(${i-1},0,t);markDirty();renderTab();" class="btn btn-outline btn-sm">↑ ขึ้น</button>` : ""}
+                  ${i < siteData.videos.length - 1 ? `<button type="button" onclick="const t=siteData.videos[${i}];siteData.videos.splice(${i},1);siteData.videos.splice(${i+1},0,t);markDirty();renderTab();" class="btn btn-outline btn-sm">↓ ลง</button>` : ""}
+                  <button type="button" onclick="if(confirm('ลบวิดีโอนี้?')){siteData.videos.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบ</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-3"><label class="label">ชื่อวิดีโอ</label><input class="input" value="${esc(v.title)}" oninput="setByPath('videos.${i}.title', this.value)" /></div>
+                <div><label class="label">หมวดหมู่ (เช่น รีวิวรถใหม่ / ส่งมอบรถ)</label><input class="input" value="${esc(v.categoryLabelTh || "")}" oninput="setByPath('videos.${i}.categoryLabelTh', this.value)" /></div>
+                <div><label class="label">ความยาว (เช่น 02:30)</label><input class="input" value="${esc(v.duration || "")}" oninput="setByPath('videos.${i}.duration', this.value)" placeholder="02:30" /></div>
+                <div></div>
+                <div class="md:col-span-3"><label class="label">ลิงก์วิดีโอ (YouTube / TikTok / Facebook / .mp4)</label><input class="input" value="${esc(v.videoUrl || "")}" oninput="setByPath('videos.${i}.videoUrl', this.value)" placeholder="https://www.youtube.com/watch?v=... หรือ https://www.tiktok.com/@isuzu_tsh/video/..." /></div>
+                <div class="md:col-span-3"><label class="label">คำอธิบายสั้น</label><textarea rows="2" class="input" oninput="setByPath('videos.${i}.description', this.value)">${esc(v.description || "")}</textarea></div>
+                <div class="md:col-span-3">${imageFieldHtml(`videos.${i}.thumbnail`, "รูปปกวิดีโอ")}</div>
               </div>
             </div>
           `).join("")}

@@ -218,6 +218,7 @@
         <a href="#promotions" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">โปรโมชัน</a>
         <a href="#calculator" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">คำนวณค่างวด</a>
         <a href="#after-sales" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">ศูนย์บริการ</a>
+        <a href="#videos" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">วิดีโอ</a>
         <a href="#branches" class="px-3 py-2 rounded-lg text-sm font-medium text-ink-primary hover:bg-surface-canvas hover:text-brand-red transition-colors">สาขาของเรา</a>
       </nav>
 
@@ -239,6 +240,7 @@
       <a href="#promotions" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">โปรโมชันประจำเดือน</a>
       <a href="#calculator" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">คำนวณค่างวด</a>
       <a href="#after-sales" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">บริการหลังการขาย</a>
+      <a href="#videos" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">วิดีโอแนะนำรถ</a>
       <a href="#branches" onclick="toggleMobileDrawer(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink-primary hover:bg-surface-canvas">แผนที่และ 5 สาขา</a>
       <div class="pt-2 border-t border-line-subtle grid grid-cols-2 gap-2">
         <button type="button" onclick="toggleMobileDrawer(false); openRegisterModal({ type: 'quote' });" class="min-h-[44px] rounded-lg bg-brand-red text-white text-sm font-semibold">ขอใบเสนอราคา</button>
@@ -637,6 +639,31 @@
             </ul>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9.5: VIDEO SHOWCASE -->
+    <section id="videos" aria-label="วิดีโอแนะนำรถและรีวิว" class="bg-white py-16 lg:py-24 border-b border-line-subtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-ink-primary">
+              วิดีโอแนะนำรถและกิจกรรม
+            </h2>
+            <p class="text-sm sm:text-base text-ink-secondary">
+              ชมคลิปรีวิวรถอีซูซุตัวจริง บรรยากาศส่งมอบรถ และเทคนิคดูแลรถจากทีมงาน อีซูซุ ตั้งเซียฮวด
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.tiktok.com/@isuzu_tsh?_r=1&_t=ZS-9CLYPbUkCmX" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-lg bg-surface-obsidian hover:bg-surface-charcoal text-white text-xs sm:text-sm font-semibold transition-colors">
+              ดูคลิปเพิ่มใน TikTok
+            </a>
+            <a href="https://www.facebook.com/Isuzutsh?locale=th_TH" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-lg bg-[#1877F2] hover:bg-[#166FE5] text-white text-xs sm:text-sm font-semibold transition-colors">
+              ดูคลิปเพิ่มใน Facebook
+            </a>
+          </div>
+        </div>
+        <div id="videos-grid" class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
@@ -1235,6 +1262,11 @@
         { id: "news-01", title: "เตรียมเอกสารจัดไฟแนนซ์ออกรถอีซูซุอย่างไรให้อนุมัติไวใน 1–3 วัน", excerpt: "สรุปรายการเอกสารสำคัญสำหรับพนักงานประจำ เจ้าของกิจการ และเกษตรกร เพื่อลดขั้นตอนและรับรถได้ทันใจ", categoryLabelTh: "สาระน่ารู้คนออกรถ", publishedAt: "2026-02-20", image: "./public/assets/hero/tsh-cover.png", content: ["การเตรียมเอกสารให้ครบถ้วนตั้งแต่วันยื่นคำขอสินเชื่อคือหัวใจสำคัญที่ช่วยให้สถาบันการเงินพิจารณาอนุมัติได้รวดเร็วขึ้น โดยไม่เสียเวลาขอเอกสารเพิ่มเติมหลายรอบ", "สำหรับพนักงานประจำ ควรเตรียมบัตรประชาชน ทะเบียนบ้าน สลิปเงินเดือนย้อนหลัง 3–6 เดือน หรือหนังสือรับรองเงินเดือน และรายการเดินบัญชีย้อนหลัง 6 เดือน", "สำหรับเจ้าของกิจการและเกษตรกร สามารถใช้ทะเบียนการค้า ใบเสร็จรับซื้อ-ขาย สมุดทะเบียนเกษตรกร หรือหลักฐานรายรับประกอบการเดินบัญชี โดยทีมที่ปรึกษาการขายของ อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา พร้อมช่วยตรวจเช็กเอกสารล่วงหน้าก่อนยื่นจริงทุกเคส"] },
         { id: "news-02", title: "เช็กระยะรถกระบะดีเซลทุก 10,000 กม. ตรวจอะไรบ้างและช่วยประหยัดอย่างไร", excerpt: "การดูแลตามระยะด้วยอะไหล่แท้ช่วยยืดอายุเครื่องยนต์ ประหยัดน้ำมัน และลดความเสี่ยงค่าซ่อมใหญ่ในระยะยาว", categoryLabelTh: "ดูแลรักษารถ", publishedAt: "2026-02-05", image: "./public/assets/hero/isuzu-full-lineup-banner.jpg", content: ["เครื่องยนต์ดีเซลอีซูซุขึ้นชื่อเรื่องความทนทานและประหยัดน้ำมัน แต่การเปลี่ยนถ่ายน้ำมันเครื่อง ไส้กรองน้ำมันเครื่อง และตรวจเช็กระบบเบรกตามระยะทุก 10,000 กิโลเมตร หรือ 6 เดือน จะช่วยให้สมรรถนะคงที่เหมือนรถใหม่", "ที่ศูนย์บริการ อีซูซุ ตั้งเซียฮวด ลูกค้าสามารถนัดหมายล่วงหน้าเพื่อลดเวลารอคอย พร้อมรับใบประเมินค่าใช้จ่ายอย่างโปร่งใสก่อนเริ่มงานซ่อมทุกครั้ง"] },
         { id: "news-03", title: "กิจกรรมทดลองขับ ณ โชว์รูม อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา นครปฐม–ราชบุรี", excerpt: "เชิญสัมผัสรถยนต์อีซูซุทุกรุ่นทั้ง D-MAX 2.2 Biturbo และ THE NEW MU-X พร้อมรับคำปรึกษาค่างวดแบบส่วนตัว", categoryLabelTh: "กิจกรรมโชว์รูม", publishedAt: "2026-01-18", image: "./public/assets/hero/dmax-vcross-banner.jpg", content: ["อีซูซุ ตั้งเซียฮวด เปิดบ้านต้อนรับลูกค้าทุกท่านร่วมกิจกรรมทดลองขับรถยนต์อีซูซุรุ่นยอดนิยม ทั้งกระบะ Hi-Lander, V-Cross 4x4 และรถอเนกประสงค์ 7 ที่นั่ง MU-X", "ผู้ร่วมงานสามารถทดลองขับบนเส้นทางจริง พร้อมรับการประเมินค่างวดและตรวจสอบสิทธิ์โปรโมชันประจำเดือนได้ทันทีที่โชว์รูมทั้ง 5 สาขา"] }
+      ],
+      videos: [
+        { id: "vid-01", title: "พาชม NEW ISUZU D-MAX 2.2 Ddi MAXFORCE ตัวจริงที่โชว์รูม", categoryLabelTh: "รีวิวรถใหม่", duration: "02:30", description: "เจาะลึกดีไซน์ภายนอก ภายใน และสมรรถนะเครื่องยนต์ใหม่ 2.2 Ddi MAXFORCE พร้อมข้อเสนอพิเศษ 5 สาขา", videoUrl: "https://www.tiktok.com/@isuzu_tsh?_r=1&_t=ZS-9CLYPbUkCmX", thumbnail: "./public/assets/hero/tsh-cover.png" },
+        { id: "vid-02", title: "รีวิว THE NEW ISUZU MU-X รถครอบครัว 7 ที่นั่งสุดพรีเมียม", categoryLabelTh: "MU-X 7 ที่นั่ง", duration: "03:15", description: "สัมผัสความนุ่มนวล ห้องโดยสารกว้างสบาย และระบบช่วยขับขี่ครบครัน ทั้งรุ่น Active, Elegant, Ultimate และ RS", videoUrl: "https://www.facebook.com/Isuzutsh?locale=th_TH", thumbnail: "./public/assets/models/mux-rs-biturbo-blue.jpg" },
+        { id: "vid-03", title: "บรรยากาศส่งมอบรถจริงและกิจกรรมโชว์รูม อีซูซุ ตั้งเซียฮวด", categoryLabelTh: "ส่งมอบ & กิจกรรม", duration: "01:45", description: "ชมบรรยากาศความประทับใจจากลูกค้าทั้ง 5 สาขา นครปฐม–ราชบุรี พร้อมบริการดูแลหลังการขายครบวงจร", videoUrl: "https://www.tiktok.com/@isuzu_tsh?_r=1&_t=ZS-9CLYPbUkCmX", thumbnail: "./public/assets/hero/tsh-showroom-bg.jpg?v=2" }
       ]
     };
 
@@ -2033,6 +2065,101 @@
     }
     function reviewNext() { if (!DATA.reviews.length) return; reviewIdx = (reviewIdx + 1) % DATA.reviews.length; renderReviews(); }
     function reviewPrev() { if (!DATA.reviews.length) return; reviewIdx = (reviewIdx - 1 + DATA.reviews.length) % DATA.reviews.length; renderReviews(); }
+
+    function parseVideoEmbed(url) {
+      const raw = String(url || "").trim();
+      if (!raw) return null;
+      // YouTube (watch?v=, youtu.be/, shorts/, embed/)
+      const ytMatch = raw.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (ytMatch) {
+        return { type: "iframe", aspect: "aspect-video", src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0` };
+      }
+      // TikTok specific video URL
+      const ttMatch = raw.match(/tiktok\.com\/.*\/video\/(\d+)/);
+      if (ttMatch) {
+        return { type: "iframe", aspect: "aspect-[9/16] max-w-[360px] mx-auto", src: `https://www.tiktok.com/embed/v2/${ttMatch[1]}` };
+      }
+      // Facebook specific video / reel URL
+      if (/facebook\.com\/.*(?:videos|reel|watch)|fb\.watch\//i.test(raw)) {
+        return { type: "iframe", aspect: "aspect-video", src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(raw)}&show_text=false&autoplay=true` };
+      }
+      // Direct video file (MP4, WebM, MOV, or Vercel Blob video)
+      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(raw)) {
+        return { type: "video", aspect: "aspect-video", src: raw };
+      }
+      return { type: "external", src: raw };
+    }
+
+    function openVideoModal(id) {
+      const list = Array.isArray(DATA.videos) ? DATA.videos : [];
+      const v = list.find((x) => x.id === id);
+      if (!v) return;
+      const embed = parseVideoEmbed(v.videoUrl);
+      if (!embed) {
+        openModal(`
+          <div class="p-6 text-center space-y-3">
+            <h3 class="font-heading text-xl font-bold text-ink-primary">${esc(v.title)}</h3>
+            <p class="text-sm text-ink-secondary">ยังไม่ได้ใส่ลิงก์วิดีโอสำหรับคลิปนี้ สามารถเพิ่มลิงก์ YouTube / TikTok / Facebook / MP4 ได้ที่ระบบหลังบ้าน</p>
+            <button type="button" onclick="closeModal()" class="min-h-[40px] px-5 rounded-lg bg-brand-navy text-white text-sm font-semibold">ปิด</button>
+          </div>
+        `, "max-w-lg");
+        return;
+      }
+      if (embed.type === "external") {
+        window.open(embed.src, "_blank", "noopener,noreferrer");
+        return;
+      }
+      const playerHtml = embed.type === "video"
+        ? `<video src="${esc(embed.src)}" controls autoplay playsinline controlsList="nodownload" oncontextmenu="return false" class="w-full h-full object-contain bg-black rounded-xl"></video>`
+        : `<iframe src="${esc(embed.src)}" title="${esc(v.title)}" class="w-full h-full border-0 rounded-xl bg-black" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+
+      openModal(`
+        <div class="flex items-center justify-between gap-4 px-5 py-4 border-b border-line-subtle bg-surface-canvas">
+          <div class="min-w-0">
+            <span class="inline-flex rounded-full bg-brand-red-tint text-brand-red px-2.5 py-0.5 text-[11px] font-semibold">${esc(v.categoryLabelTh || "วิดีโอ")}</span>
+            <h3 class="font-heading text-lg font-bold text-ink-primary truncate mt-1">${esc(v.title)}</h3>
+          </div>
+          <button type="button" onclick="closeModal()" aria-label="ปิด" class="w-9 h-9 shrink-0 rounded-lg border border-line-strong bg-white text-ink-primary hover:bg-surface-muted font-bold">✕</button>
+        </div>
+        <div class="p-5 bg-surface-obsidian">
+          <div class="${embed.aspect} w-full overflow-hidden rounded-xl bg-black">
+            ${playerHtml}
+          </div>
+        </div>
+        <div class="px-5 py-4 bg-white flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs sm:text-sm text-ink-secondary flex-1 min-w-[200px]">${esc(v.description || "")}</p>
+          <a href="${esc(v.videoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-lg border border-line-strong hover:border-brand-navy text-xs font-semibold text-ink-primary">
+            เปิดดูในแอปต้นทาง ↗
+          </a>
+        </div>
+      `, "max-w-4xl");
+    }
+
+    function renderVideos() {
+      const sec = document.getElementById("videos");
+      const grid = document.getElementById("videos-grid");
+      if (!grid) return;
+      const list = Array.isArray(DATA.videos) ? DATA.videos : [];
+      if (sec) sec.classList.toggle("hidden", list.length === 0);
+      if (!list.length) { grid.innerHTML = ""; return; }
+      grid.innerHTML = list.map((v) => `
+        <article onclick="openVideoModal('${esc(v.id)}')" class="group cursor-pointer rounded-2xl border border-line-subtle bg-white shadow-card hover:shadow-card-hover transition-all overflow-hidden flex flex-col">
+          <div class="relative aspect-video bg-surface-obsidian overflow-hidden flex items-center justify-center">
+            <img src="${esc(v.thumbnail || "./public/assets/hero/tsh-cover.png")}" alt="${esc(v.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04] opacity-90 group-hover:opacity-100" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+            <span class="absolute top-3 left-3 inline-flex rounded-full bg-brand-red text-white px-2.5 py-1 text-[11px] font-semibold shadow">${esc(v.categoryLabelTh || "วิดีโอ")}</span>
+            ${v.duration ? `<span class="tabular-price absolute bottom-3 right-3 inline-flex rounded-md bg-black/75 text-white px-2 py-0.5 text-[11px] font-semibold">${esc(v.duration)}</span>` : ""}
+            <div class="w-14 h-14 rounded-full bg-brand-red/95 group-hover:bg-brand-red text-white flex items-center justify-center shadow-xl transition-transform duration-200 group-hover:scale-110 z-10">
+              <svg class="w-6 h-6 ml-0.5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+            <h3 class="font-heading text-base sm:text-lg font-bold text-ink-primary group-hover:text-brand-red transition-colors leading-snug">${esc(v.title)}</h3>
+            <p class="text-xs sm:text-sm text-ink-secondary line-clamp-2">${esc(v.description || "")}</p>
+          </div>
+        </article>
+      `).join("");
+    }
 
     let expandedNewsId = null;
     function renderNews() {
@@ -2852,6 +2979,7 @@
         if (Array.isArray(remote.salesTeam)) DATA.team = remote.salesTeam;
         else if (Array.isArray(remote.team)) DATA.team = remote.team;
         if (Array.isArray(remote.reviews)) DATA.reviews = remote.reviews;
+        if (Array.isArray(remote.videos)) DATA.videos = remote.videos;
         if (Array.isArray(remote.news)) DATA.news = remote.news;
         if (Array.isArray(remote.heroSlides)) {
           HERO_SLIDES.splice(0, HERO_SLIDES.length, ...remote.heroSlides);
@@ -3018,6 +3146,7 @@
       renderWhyUs();
       renderSalesTeam();
       renderReviews();
+      renderVideos();
       renderNews();
       renderBranches();
     }

@@ -1126,5 +1126,34 @@
     "pageBgColor": "#FFFFFF",
     "sectionAltBgColor": "#F7F7F8",
     "darkBgColor": "#111318"
-  }
+  },
+  "videos": [
+    {
+      "id": "vid-01",
+      "title": "พาชม NEW ISUZU D-MAX 2.2 Ddi MAXFORCE ตัวจริงที่โชว์รูม",
+      "categoryLabelTh": "รีวิวรถใหม่",
+      "duration": "02:30",
+      "description": "เจาะลึกดีไซน์ภายนอก ภายใน และสมรรถนะเครื่องยนต์ใหม่ 2.2 Ddi MAXFORCE พร้อมข้อเสนอพิเศษ 5 สาขา",
+      "videoUrl": "https://www.tiktok.com/@isuzu_tsh?_r=1&_t=ZS-9CLYPbUkCmX",
+      "thumbnail": "./public/assets/hero/tsh-cover.png"
+    },
+    {
+      "id": "vid-02",
+      "title": "รีวิว THE NEW ISUZU MU-X รถครอบครัว 7 ที่นั่งสุดพรีเมียม",
+      "categoryLabelTh": "MU-X 7 ที่นั่ง",
+      "duration": "03:15",
+      "description": "สัมผัสความนุ่มนวล ห้องโดยสารกว้างสบาย และระบบช่วยขับขี่ครบครัน ทั้งรุ่น Active, Elegant, Ultimate และ RS",
+      "videoUrl": "https://www.facebook.com/Isuzutsh?locale=th_TH",
+      "thumbnail": "./public/assets/models/mux-rs-biturbo-blue.jpg"
+    },
+    {
+      "id": "vid-03",
+      "title": "บรรยากาศส่งมอบรถจริงและกิจกรรมโชว์รูม อีซูซุ ตั้งเซียฮวด",
+      "categoryLabelTh": "ส่งมอบ & กิจกรรม",
+      "duration": "01:45",
+      "description": "ชมบรรยากาศความประทับใจจากลูกค้าทั้ง 5 สาขา นครปฐม–ราชบุรี พร้อมบริการดูแลหลังการขายครบวงจร",
+      "videoUrl": "https://www.tiktok.com/@isuzu_tsh?_r=1&_t=ZS-9CLYPbUkCmX",
+      "thumbnail": "./public/assets/hero/tsh-showroom-bg.jpg?v=2"
+    }
+  ]
 }
