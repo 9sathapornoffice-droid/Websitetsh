@@ -803,9 +803,9 @@
         <button type="button" onclick="closeLightbox()" aria-label="ปิดรูปภาพ" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center transition-colors">✕</button>
       </div>
     </div>
-    <div id="lightbox-stage" class="relative flex-1 w-full max-w-6xl flex items-center justify-center my-3 overflow-hidden" onclick="if(event.target===this) closeLightbox()">
+    <div id="lightbox-stage" class="relative flex-1 w-full min-h-0 flex items-center justify-center my-3 overflow-hidden" onclick="if(event.target===this) closeLightbox()">
       <button type="button" id="lightbox-prev" onclick="lightboxPrev()" aria-label="รูปก่อนหน้า" class="hidden absolute left-1 sm:left-3 z-20 w-11 h-11 rounded-full bg-black/55 hover:bg-brand-red text-white text-2xl font-bold flex items-center justify-center border border-white/20 transition-colors">‹</button>
-      <img id="lightbox-img" src="" alt="" decoding="async" class="max-h-[76vh] max-w-[92vw] object-contain rounded-xl shadow-2xl cursor-zoom-in transition-transform duration-150 ease-out" />
+      <img id="lightbox-img" src="" alt="" decoding="async" class="max-h-full max-w-full w-auto h-auto object-contain rounded-xl shadow-2xl cursor-zoom-in transition-transform duration-150 ease-out" />
       <button type="button" id="lightbox-next" onclick="lightboxNext()" aria-label="รูปถัดไป" class="hidden absolute right-1 sm:right-3 z-20 w-11 h-11 rounded-full bg-black/55 hover:bg-brand-red text-white text-2xl font-bold flex items-center justify-center border border-white/20 transition-colors">›</button>
     </div>
     <div class="w-full max-w-5xl flex flex-col items-center gap-3 z-20">
