@@ -1357,30 +1357,63 @@
       return m ? `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` : "";
     }
 
+    function detectVideoOrientation(url) {
+      const s = String(url || "").trim();
+      if (/tiktok\.com|youtube\.com\/shorts\/|facebook\.com\/reel\//i.test(s)) return "vertical";
+      return "horizontal";
+    }
+
+    let videoMetaTimers = {};
     function onVideoUrlInput(idx, val) {
       setByPath(`videos.${idx}.videoUrl`, val);
       const v = siteData.videos[idx];
       if (!v) return;
+      if (!v.orientation || v.orientation === "auto") {
+        setByPath(`videos.${idx}.orientation`, detectVideoOrientation(val));
+      }
       const ytThumb = getYoutubeThumb(val);
       const curThumb = String(v.thumbnail || "").trim();
       if (ytThumb && (!curThumb || curThumb === "./public/assets/hero/tsh-cover.png" || curThumb.includes("i.ytimg.com/vi/"))) {
         setByPath(`videos.${idx}.thumbnail`, ytThumb);
         renderTab();
+        return;
+      }
+      // Auto-fetch TikTok / short-link thumbnail via /api/video-meta
+      if (/tiktok\.com/i.test(val)) {
+        clearTimeout(videoMetaTimers[idx]);
+        videoMetaTimers[idx] = setTimeout(() => useVideoAutoThumb(idx, true), 500);
       }
     }
 
-    function useVideoAutoThumb(idx) {
+    async function useVideoAutoThumb(idx, silent = false) {
       const v = siteData.videos[idx];
-      if (!v) return;
-      const ytThumb = getYoutubeThumb(v.videoUrl);
-      if (ytThumb) {
-        setByPath(`videos.${idx}.thumbnail`, ytThumb);
-        renderTab();
-        showToast("ดึงรูปปกจาก YouTube แล้ว");
-      } else {
-        setByPath(`videos.${idx}.thumbnail`, "");
-        renderTab();
-        showToast("ตั้งค่าใช้ปกอัตโนมัติจากวิดีโอแล้ว");
+      if (!v || !v.videoUrl) {
+        if (!silent) showToast("กรุณาวางลิงก์วิดีโอก่อน", "error");
+        return;
+      }
+      try {
+        if (!silent) showToast("กำลังดึงรูปปกจากวิดีโอ...", "info");
+        const meta = await api(`/api/video-meta?url=${encodeURIComponent(v.videoUrl)}`);
+        if (meta.orientation) {
+          setByPath(`videos.${idx}.orientation`, meta.orientation);
+        }
+        if (meta.thumbnailUrl) {
+          setByPath(`videos.${idx}.thumbnail`, meta.thumbnailUrl);
+          renderTab();
+          if (!silent) showToast(`ดึงรูปปกจาก ${meta.platform || "วิดีโอ"} เรียบร้อยแล้ว`);
+        } else {
+          const ytThumb = getYoutubeThumb(v.videoUrl);
+          if (ytThumb) {
+            setByPath(`videos.${idx}.thumbnail`, ytThumb);
+            renderTab();
+            if (!silent) showToast("ดึงรูปปกจาก YouTube แล้ว");
+          } else {
+            renderTab();
+            if (!silent) showToast("ไม่พบรูปปกอัตโนมัติสำหรับลิงก์นี้ (สามารถอัปโหลดรูปปกเองได้)", "info");
+          }
+        }
+      } catch (err) {
+        if (!silent) showToast("ดึงปกไม่สำเร็จ: " + err.message, "error");
       }
     }
 
@@ -1391,28 +1424,40 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="font-heading text-2xl font-bold">วิดีโอแนะนำรถและกิจกรรม (${siteData.videos.length})</h2>
-              <p class="text-sm text-gray-500">วางลิงก์ YouTube, TikTok, Facebook หรือ .mp4 — ระบบดึงรูปปกจากวิดีโอให้อัตโนมัติ (YouTube / MP4) ไม่ต้องอัปโหลดรูปปกใหม่</p>
+              <p class="text-sm text-gray-500">วางลิงก์ YouTube, TikTok (รองรับ vt.tiktok.com), Facebook Reels/Video หรือ .mp4 — ระบบแยกรูปแบบแนวนอน (16:9) และแนวตั้ง (9:16) พร้อมดึงรูปปกให้อัตโนมัติ</p>
             </div>
-            <button type="button" onclick="siteData.videos.push({id:'vid-'+Date.now(),title:'วิดีโอใหม่',categoryLabelTh:'รีวิวรถใหม่',duration:'',description:'',videoUrl:'',thumbnail:''});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มวิดีโอ</button>
+            <button type="button" onclick="siteData.videos.push({id:'vid-'+Date.now(),title:'วิดีโอใหม่',categoryLabelTh:'รีวิวรถใหม่',orientation:'auto',duration:'',description:'',videoUrl:'',thumbnail:''});markDirty();renderTab();" class="btn btn-navy">+ เพิ่มวิดีโอ</button>
           </div>
           ${siteData.videos.length === 0 ? `<div class="card text-center py-10 text-gray-500">ยังไม่มีวิดีโอ กด "+ เพิ่มวิดีโอ" เพื่อเพิ่มคลิปแรกได้เลย</div>` : siteData.videos.map((v, i) => `
             <div class="card space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-2">
-                <h3 class="font-heading font-bold text-lg">${i + 1}. ${esc(v.title)}</h3>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-heading font-bold text-lg">${i + 1}. ${esc(v.title)}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${(v.orientation === "vertical" || (!v.orientation && detectVideoOrientation(v.videoUrl) === "vertical")) ? "bg-purple-100 text-purple-700" : "bg-blue-100 text-blue-700"}">
+                    ${(v.orientation === "vertical" || (!v.orientation && detectVideoOrientation(v.videoUrl) === "vertical")) ? "📱 แนวตั้ง 9:16" : "🖥️ แนวนอน 16:9"}
+                  </span>
+                </div>
                 <div class="flex gap-1.5">
                   ${i > 0 ? `<button type="button" onclick="const t=siteData.videos[${i}];siteData.videos.splice(${i},1);siteData.videos.splice(${i-1},0,t);markDirty();renderTab();" class="btn btn-outline btn-sm">↑ ขึ้น</button>` : ""}
                   ${i < siteData.videos.length - 1 ? `<button type="button" onclick="const t=siteData.videos[${i}];siteData.videos.splice(${i},1);siteData.videos.splice(${i+1},0,t);markDirty();renderTab();" class="btn btn-outline btn-sm">↓ ลง</button>` : ""}
                   <button type="button" onclick="if(confirm('ลบวิดีโอนี้?')){siteData.videos.splice(${i},1);markDirty();renderTab();}" class="btn btn-danger btn-sm">ลบ</button>
                 </div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="md:col-span-3"><label class="label">ชื่อวิดีโอ</label><input class="input" value="${esc(v.title)}" oninput="setByPath('videos.${i}.title', this.value)" /></div>
-                <div><label class="label">หมวดหมู่ (เช่น รีวิวรถใหม่ / ส่งมอบรถ)</label><input class="input" value="${esc(v.categoryLabelTh || "")}" oninput="setByPath('videos.${i}.categoryLabelTh', this.value)" /></div>
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="md:col-span-4"><label class="label">ชื่อวิดีโอ</label><input class="input" value="${esc(v.title)}" oninput="setByPath('videos.${i}.title', this.value)" /></div>
+                <div><label class="label">รูปแบบวิดีโอ</label>
+                  <select class="input" onchange="setByPath('videos.${i}.orientation', this.value); renderTab();">
+                    <option value="auto" ${(!v.orientation || v.orientation === "auto") ? "selected" : ""}>อัตโนมัติ (ตามลิงก์)</option>
+                    <option value="horizontal" ${v.orientation === "horizontal" ? "selected" : ""}>แนวนอน (16:9 YouTube)</option>
+                    <option value="vertical" ${v.orientation === "vertical" ? "selected" : ""}>แนวตั้ง (9:16 TikTok/Reels)</option>
+                  </select>
+                </div>
+                <div><label class="label">หมวดหมู่</label><input class="input" value="${esc(v.categoryLabelTh || "")}" oninput="setByPath('videos.${i}.categoryLabelTh', this.value)" /></div>
                 <div><label class="label">ความยาว (เช่น 02:30)</label><input class="input" value="${esc(v.duration || "")}" oninput="setByPath('videos.${i}.duration', this.value)" placeholder="02:30" /></div>
-                <div class="flex items-end"><button type="button" onclick="useVideoAutoThumb(${i})" class="btn btn-outline btn-sm w-full">🎬 ดึงปกจากวิดีโออัตโนมัติ</button></div>
-                <div class="md:col-span-3"><label class="label">ลิงก์วิดีโอ (YouTube / TikTok / Facebook / .mp4)</label><input class="input" value="${esc(v.videoUrl || "")}" oninput="onVideoUrlInput(${i}, this.value)" placeholder="https://www.youtube.com/watch?v=... หรือ https://www.tiktok.com/@isuzu_tsh/video/..." /></div>
-                <div class="md:col-span-3"><label class="label">คำอธิบายสั้น</label><textarea rows="2" class="input" oninput="setByPath('videos.${i}.description', this.value)">${esc(v.description || "")}</textarea></div>
-                <div class="md:col-span-3">${imageFieldHtml(`videos.${i}.thumbnail`, "รูปปกวิดีโอ (เว้นว่างไว้เพื่อดึงจากวิดีโออัตโนมัติ)")}</div>
+                <div class="flex items-end"><button type="button" onclick="useVideoAutoThumb(${i})" class="btn btn-outline btn-sm w-full">🎬 ดึงปกจากวิดีโอ</button></div>
+                <div class="md:col-span-4"><label class="label">ลิงก์วิดีโอ (YouTube / TikTok / vt.tiktok.com / Facebook / .mp4)</label><input class="input" value="${esc(v.videoUrl || "")}" oninput="onVideoUrlInput(${i}, this.value)" placeholder="https://www.youtube.com/watch?v=... หรือ https://vt.tiktok.com/..." /></div>
+                <div class="md:col-span-4"><label class="label">คำอธิบายสั้น</label><textarea rows="2" class="input" oninput="setByPath('videos.${i}.description', this.value)">${esc(v.description || "")}</textarea></div>
+                <div class="md:col-span-4">${imageFieldHtml(`videos.${i}.thumbnail`, "รูปปกวิดีโอ (ดึงอัตโนมัติจาก YouTube / TikTok / MP4)")}</div>
               </div>
             </div>
           `).join("")}

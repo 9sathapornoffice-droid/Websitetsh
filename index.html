@@ -663,7 +663,7 @@
             </a>
           </div>
         </div>
-        <div id="videos-grid" class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        <div id="videos-grid" class="mt-10 space-y-12"></div>
       </div>
     </section>
 
@@ -2066,35 +2066,90 @@
     function reviewNext() { if (!DATA.reviews.length) return; reviewIdx = (reviewIdx + 1) % DATA.reviews.length; renderReviews(); }
     function reviewPrev() { if (!DATA.reviews.length) return; reviewIdx = (reviewIdx - 1 + DATA.reviews.length) % DATA.reviews.length; renderReviews(); }
 
-    function parseVideoEmbed(url) {
+    const videoMetaCache = {};
+    function isVerticalVideo(v) {
+      if (v?.orientation === "vertical") return true;
+      if (v?.orientation === "horizontal") return false;
+      const url = String(v?.videoUrl || "").trim();
+      return /tiktok\.com|youtube\.com\/shorts\/|facebook\.com\/reel\//i.test(url);
+    }
+
+    function parseVideoEmbed(url, verticalHint = false) {
       const raw = String(url || "").trim();
       if (!raw) return null;
       // YouTube (watch?v=, youtu.be/, shorts/, embed/)
       const ytMatch = raw.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
       if (ytMatch) {
-        return { type: "iframe", aspect: "aspect-video", src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0` };
+        const isShort = verticalHint || /youtube\.com\/shorts\//i.test(raw);
+        return {
+          type: "iframe",
+          vertical: isShort,
+          aspect: isShort ? "aspect-[9/16] max-w-[360px] mx-auto" : "aspect-video",
+          src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`,
+        };
       }
       // TikTok specific video URL
       const ttMatch = raw.match(/tiktok\.com\/.*\/video\/(\d+)/);
       if (ttMatch) {
-        return { type: "iframe", aspect: "aspect-[9/16] max-w-[360px] mx-auto", src: `https://www.tiktok.com/embed/v2/${ttMatch[1]}` };
+        return {
+          type: "iframe",
+          vertical: true,
+          aspect: "aspect-[9/16] max-w-[360px] mx-auto",
+          src: `https://www.tiktok.com/player/v1/${ttMatch[1]}?music_info=1&description=1`,
+        };
+      }
+      // TikTok short link (vt.tiktok.com / vm.tiktok.com) -> resolved asynchronously
+      if (/^(https?:\/\/)?(vt|vm)\.tiktok\.com\//i.test(raw)) {
+        return { type: "tiktok-short", vertical: true, aspect: "aspect-[9/16] max-w-[360px] mx-auto", src: raw };
       }
       // Facebook specific video / reel URL
       if (/facebook\.com\/.*(?:videos|reel|watch)|fb\.watch\//i.test(raw)) {
-        return { type: "iframe", aspect: "aspect-video", src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(raw)}&show_text=false&autoplay=true` };
+        const isReel = verticalHint || /facebook\.com\/reel\//i.test(raw);
+        return {
+          type: "iframe",
+          vertical: isReel,
+          aspect: isReel ? "aspect-[9/16] max-w-[360px] mx-auto" : "aspect-video",
+          src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(raw)}&show_text=false&autoplay=true`,
+        };
       }
-      // Direct video file (MP4, WebM, MOV, or Vercel Blob video)
+      // Direct video file (MP4, WebM, MOV)
       if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(raw)) {
-        return { type: "video", aspect: "aspect-video", src: raw };
+        return {
+          type: "video",
+          vertical: verticalHint,
+          aspect: verticalHint ? "aspect-[9/16] max-w-[360px] mx-auto" : "aspect-video",
+          src: raw,
+        };
       }
-      return { type: "external", src: raw };
+      return { type: "external", vertical: verticalHint, src: raw };
     }
 
-    function openVideoModal(id) {
+    async function openVideoModal(id) {
       const list = Array.isArray(DATA.videos) ? DATA.videos : [];
       const v = list.find((x) => x.id === id);
       if (!v) return;
-      const embed = parseVideoEmbed(v.videoUrl);
+      const vertical = isVerticalVideo(v);
+      let embed = parseVideoEmbed(v.videoUrl, vertical);
+
+      if (embed && embed.type === "tiktok-short") {
+        let meta = videoMetaCache[v.videoUrl];
+        if (!meta) {
+          try {
+            const res = await fetch(`/api/video-meta?url=${encodeURIComponent(v.videoUrl)}`);
+            if (res.ok) {
+              meta = await res.json();
+              videoMetaCache[v.videoUrl] = meta;
+            }
+          } catch (_) {}
+        }
+        if (meta && meta.embedUrl) {
+          embed = { type: "iframe", vertical: true, aspect: "aspect-[9/16] max-w-[360px] mx-auto", src: meta.embedUrl };
+        } else {
+          window.open(v.videoUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+      }
+
       if (!embed) {
         openModal(`
           <div class="p-6 text-center space-y-3">
@@ -2121,18 +2176,18 @@
           </div>
           <button type="button" onclick="closeModal()" aria-label="ปิด" class="w-9 h-9 shrink-0 rounded-lg border border-line-strong bg-white text-ink-primary hover:bg-surface-muted font-bold">✕</button>
         </div>
-        <div class="p-5 bg-surface-obsidian">
+        <div class="p-4 sm:p-5 bg-surface-obsidian">
           <div class="${embed.aspect} w-full overflow-hidden rounded-xl bg-black">
             ${playerHtml}
           </div>
         </div>
         <div class="px-5 py-4 bg-white flex flex-wrap items-center justify-between gap-3">
-          <p class="text-xs sm:text-sm text-ink-secondary flex-1 min-w-[200px]">${esc(v.description || "")}</p>
+          <p class="text-xs sm:text-sm text-ink-secondary flex-1 min-w-[180px]">${esc(v.description || "")}</p>
           <a href="${esc(v.videoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-lg border border-line-strong hover:border-brand-navy text-xs font-semibold text-ink-primary">
             เปิดดูในแอปต้นทาง ↗
           </a>
         </div>
-      `, "max-w-4xl");
+      `, embed.vertical ? "max-w-md" : "max-w-4xl");
     }
 
     function getYoutubeId(url) {
@@ -2143,11 +2198,33 @@
     function getAutoVideoThumbnail(v) {
       const customThumb = String(v?.thumbnail || "").trim();
       const isDefaultPlaceholder = !customThumb || customThumb === "./public/assets/hero/tsh-cover.png";
+      if (!isDefaultPlaceholder) return customThumb;
       const ytId = getYoutubeId(v?.videoUrl);
-      if (ytId && isDefaultPlaceholder) {
-        return `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
-      }
-      return customThumb || "./public/assets/hero/tsh-cover.png";
+      if (ytId) return `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+      const cached = videoMetaCache[v?.videoUrl];
+      if (cached && cached.thumbnailUrl) return cached.thumbnailUrl;
+      return "./public/assets/hero/tsh-cover.png";
+    }
+
+    function hydrateMissingVideoThumbs(list) {
+      list.forEach((v) => {
+        const url = String(v?.videoUrl || "").trim();
+        const customThumb = String(v?.thumbnail || "").trim();
+        const needsThumb = !customThumb || customThumb === "./public/assets/hero/tsh-cover.png";
+        if (!url || !needsThumb || !/tiktok\.com/i.test(url) || videoMetaCache[url]) return;
+        videoMetaCache[url] = { loading: true };
+        fetch(`/api/video-meta?url=${encodeURIComponent(url)}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((meta) => {
+            if (!meta) return;
+            videoMetaCache[url] = meta;
+            if (meta.thumbnailUrl) {
+              const img = document.querySelector(`[data-vid-thumb="${CSS.escape(v.id)}"]`);
+              if (img) img.setAttribute("src", meta.thumbnailUrl);
+            }
+          })
+          .catch(() => {});
+      });
     }
 
     function renderVideos() {
@@ -2157,32 +2234,93 @@
       const list = Array.isArray(DATA.videos) ? DATA.videos : [];
       if (sec) sec.classList.toggle("hidden", list.length === 0);
       if (!list.length) { grid.innerHTML = ""; return; }
-      grid.innerHTML = list.map((v) => {
+
+      const horizontalList = list.filter((v) => !isVerticalVideo(v));
+      const verticalList = list.filter((v) => isVerticalVideo(v));
+
+      const renderHorizontalCard = (v) => {
         const isDirectVideo = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(String(v.videoUrl || "").trim());
         const thumbUrl = getAutoVideoThumbnail(v);
         const mediaHtml = (isDirectVideo && (!v.thumbnail || v.thumbnail === "./public/assets/hero/tsh-cover.png"))
           ? `<video src="${esc(v.videoUrl)}#t=0.5" muted playsinline preload="metadata" class="w-full h-full object-cover opacity-90 group-hover:opacity-100"></video>`
-          : `<img src="${esc(thumbUrl)}" alt="${esc(v.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04] opacity-90 group-hover:opacity-100" />`;
+          : `<img data-vid-thumb="${esc(v.id)}" src="${esc(thumbUrl)}" alt="${esc(v.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04] opacity-90 group-hover:opacity-100" />`;
         return `
-        <article onclick="openVideoModal('${esc(v.id)}')" class="group cursor-pointer rounded-2xl border border-line-subtle bg-white shadow-card hover:shadow-card-hover transition-all overflow-hidden flex flex-col">
-          <div class="relative aspect-video bg-surface-obsidian overflow-hidden">
+          <article onclick="openVideoModal('${esc(v.id)}')" class="group cursor-pointer rounded-2xl border border-line-subtle bg-white shadow-card hover:shadow-card-hover transition-all overflow-hidden flex flex-col">
+            <div class="relative aspect-video bg-surface-obsidian overflow-hidden">
+              ${mediaHtml}
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <span class="absolute top-3 left-3 z-10 inline-flex rounded-full bg-brand-red text-white px-2.5 py-1 text-[11px] font-semibold shadow">${esc(v.categoryLabelTh || "วิดีโอ")}</span>
+              ${v.duration ? `<span class="tabular-price absolute bottom-3 right-3 z-10 inline-flex rounded-md bg-black/75 text-white px-2 py-0.5 text-[11px] font-semibold">${esc(v.duration)}</span>` : ""}
+              <div class="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
+                <div class="w-14 h-14 rounded-full bg-brand-red/95 group-hover:bg-brand-red text-white flex items-center justify-center shadow-xl transition-transform duration-200 group-hover:scale-110">
+                  <svg class="w-6 h-6 ml-0.5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+              <h3 class="font-heading text-base sm:text-lg font-bold text-ink-primary group-hover:text-brand-red transition-colors leading-snug">${esc(v.title)}</h3>
+              ${v.description ? `<p class="text-xs sm:text-sm text-ink-secondary line-clamp-2">${esc(v.description)}</p>` : ""}
+            </div>
+          </article>
+        `;
+      };
+
+      const renderVerticalCard = (v) => {
+        const isDirectVideo = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(String(v.videoUrl || "").trim());
+        const thumbUrl = getAutoVideoThumbnail(v);
+        const mediaHtml = (isDirectVideo && (!v.thumbnail || v.thumbnail === "./public/assets/hero/tsh-cover.png"))
+          ? `<video src="${esc(v.videoUrl)}#t=0.5" muted playsinline preload="metadata" class="w-full h-full object-cover"></video>`
+          : `<img data-vid-thumb="${esc(v.id)}" src="${esc(thumbUrl)}" alt="${esc(v.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" />`;
+        return `
+          <article onclick="openVideoModal('${esc(v.id)}')" class="group cursor-pointer rounded-2xl border border-line-subtle bg-surface-obsidian shadow-card hover:shadow-card-hover transition-all overflow-hidden relative aspect-[9/16]">
             ${mediaHtml}
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-            <span class="absolute top-3 left-3 z-10 inline-flex rounded-full bg-brand-red text-white px-2.5 py-1 text-[11px] font-semibold shadow">${esc(v.categoryLabelTh || "วิดีโอ")}</span>
-            ${v.duration ? `<span class="tabular-price absolute bottom-3 right-3 z-10 inline-flex rounded-md bg-black/75 text-white px-2 py-0.5 text-[11px] font-semibold">${esc(v.duration)}</span>` : ""}
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/30"></div>
+            <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
+              <span class="inline-flex rounded-full bg-brand-red text-white px-2.5 py-0.5 text-[11px] font-semibold shadow">${esc(v.categoryLabelTh || "คลิปสั้น")}</span>
+              ${v.duration ? `<span class="tabular-price inline-flex rounded-md bg-black/70 text-white px-2 py-0.5 text-[11px] font-semibold">${esc(v.duration)}</span>` : ""}
+            </div>
             <div class="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
-              <div class="w-14 h-14 rounded-full bg-brand-red/95 group-hover:bg-brand-red text-white flex items-center justify-center shadow-xl transition-transform duration-200 group-hover:scale-110">
+              <div class="w-14 h-14 rounded-full bg-brand-red/90 group-hover:bg-brand-red text-white flex items-center justify-center shadow-2xl transition-transform duration-200 group-hover:scale-110">
                 <svg class="w-6 h-6 ml-0.5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
               </div>
             </div>
+            <div class="absolute bottom-0 inset-x-0 p-4 z-10 space-y-1">
+              <h3 class="font-heading text-sm sm:text-base font-bold text-white group-hover:text-brand-red-tint transition-colors leading-snug line-clamp-2 drop-shadow">${esc(v.title)}</h3>
+              ${v.description ? `<p class="text-[11px] sm:text-xs text-white/80 line-clamp-1">${esc(v.description)}</p>` : ""}
+            </div>
+          </article>
+        `;
+      };
+
+      const sections = [];
+      if (horizontalList.length) {
+        sections.push(`
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-6 rounded-full bg-brand-red"></span>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-ink-primary">วิดีโอรีวิวและพาชมรถ (แนวนอน)</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${horizontalList.map(renderHorizontalCard).join("")}
+            </div>
           </div>
-          <div class="p-5 flex-1 flex flex-col justify-between gap-2">
-            <h3 class="font-heading text-base sm:text-lg font-bold text-ink-primary group-hover:text-brand-red transition-colors leading-snug">${esc(v.title)}</h3>
-            <p class="text-xs sm:text-sm text-ink-secondary line-clamp-2">${esc(v.description || "")}</p>
+        `);
+      }
+      if (verticalList.length) {
+        sections.push(`
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-6 rounded-full bg-brand-navy"></span>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-ink-primary">คลิปสั้น TikTok &amp; Reels (แนวตั้ง)</h3>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+              ${verticalList.map(renderVerticalCard).join("")}
+            </div>
           </div>
-        </article>
-      `;
-      }).join("");
+        `);
+      }
+      grid.innerHTML = sections.join("");
+      hydrateMissingVideoThumbs(list);
     }
 
     let expandedNewsId = null;

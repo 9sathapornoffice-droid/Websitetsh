@@ -279,6 +279,82 @@ function listLocalAssets(dir, baseDir) {
   return results;
 }
 
+// --- Safe Video Metadata Lookup (YouTube / TikTok / Facebook) ---
+async function fetchVideoMeta(rawUrl) {
+  const input = String(rawUrl || "").trim();
+  if (!input) return { thumbnailUrl: "", embedUrl: "", orientation: "horizontal", platform: "unknown" };
+  let parsed;
+  try {
+    parsed = new URL(input);
+  } catch (_) {
+    return { thumbnailUrl: "", embedUrl: "", orientation: "horizontal", platform: "unknown" };
+  }
+  const host = parsed.hostname.toLowerCase();
+
+  if (host.includes("youtube.com") || host === "youtu.be") {
+    const isShorts = /\/shorts\//i.test(parsed.pathname);
+    const m = input.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    const id = m ? m[1] : "";
+    return {
+      platform: "youtube",
+      orientation: isShorts ? "vertical" : "horizontal",
+      thumbnailUrl: id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "",
+      embedUrl: id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0` : "",
+      videoId: id,
+    };
+  }
+
+  if (host === "tiktok.com" || host.endsWith(".tiktok.com")) {
+    let resolvedUrl = input;
+    try {
+      if (host.startsWith("vt.") || host.startsWith("vm.")) {
+        const r = await fetch(input, { redirect: "follow", headers: { "User-Agent": "Mozilla/5.0" } });
+        if (r.url) resolvedUrl = r.url;
+      }
+    } catch (_) {}
+
+    let videoId = "";
+    const idMatch = resolvedUrl.match(/\/video\/(\d+)/) || resolvedUrl.match(/\/photo\/(\d+)/);
+    if (idMatch) videoId = idMatch[1];
+
+    let thumbnailUrl = "";
+    let title = "";
+    try {
+      const oeRes = await fetch(`https://www.tiktok.com/oembed?url=${encodeURIComponent(resolvedUrl)}`, {
+        headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+      });
+      if (oeRes.ok) {
+        const oe = await oeRes.json();
+        if (oe.thumbnail_url) thumbnailUrl = oe.thumbnail_url;
+        if (oe.title) title = oe.title;
+        if (!videoId && oe.embed_product_id) videoId = String(oe.embed_product_id);
+      }
+    } catch (_) {}
+
+    return {
+      platform: "tiktok",
+      orientation: "vertical",
+      thumbnailUrl,
+      title,
+      videoId,
+      resolvedUrl,
+      embedUrl: videoId ? `https://www.tiktok.com/player/v1/${videoId}?music_info=1&description=1` : "",
+    };
+  }
+
+  if (host === "facebook.com" || host.endsWith(".facebook.com") || host === "fb.watch") {
+    const isReel = /\/reel\//i.test(parsed.pathname);
+    return {
+      platform: "facebook",
+      orientation: isReel ? "vertical" : "horizontal",
+      thumbnailUrl: "",
+      embedUrl: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(input)}&show_text=false&autoplay=true`,
+    };
+  }
+
+  return { thumbnailUrl: "", embedUrl: "", orientation: "horizontal", platform: "direct" };
+}
+
 // --- Ephemeral Leads Store (/tmp only, never committed to GitHub) ---
 function readLeads() {
   try {
@@ -324,6 +400,13 @@ module.exports = async function handler(req, res) {
         return;
       }
       return sendJson(res, 200, { authenticated: isAuthenticated(req) });
+    }
+
+    // 1.5 Video metadata proxy (TikTok / YouTube / Facebook oEmbed)
+    if (pathname === "/api/video-meta" && method === "GET") {
+      const targetUrl = urlObj.searchParams.get("url") || "";
+      const meta = await fetchVideoMeta(targetUrl);
+      return sendJson(res, 200, meta, { "Cache-Control": "public, max-age=3600" });
     }
 
     // 2. Login
