@@ -987,6 +987,80 @@
               </div>
             </div>
           </div>
+
+          <!-- Festival / Seasonal Effects -->
+          ${(() => {
+            if (!a.festivalEffect || typeof a.festivalEffect !== "object") {
+              a.festivalEffect = { preset: "auto", intensity: "medium", speed: 1, showBanner: false, bannerText: "🎉 สุขสันต์เทศกาลแห่งความสุข จาก อีซูซุ ตั้งเซียฮวด (ISUZU TSH) ทั้ง 5 สาขา" };
+            }
+            const fe = a.festivalEffect;
+            const presets = [
+              { id: "off", label: "ปิดเอฟเฟกต์", icon: "⛔", hint: "ปกติ" },
+              { id: "auto", label: "อัตโนมัติตามวัน", icon: "🗓️", hint: "เปลี่ยนเองตามปฏิทินไทย" },
+              { id: "christmas", label: "คริสต์มาส", icon: "🎄", hint: "หิมะโปรยปราย" },
+              { id: "newyear", label: "ปีใหม่", icon: "🎆", hint: "พลุ & กระดาษสีทอง" },
+              { id: "cny", label: "ตรุษจีน", icon: "🧧", hint: "อั่งเปา & ประกายทอง" },
+              { id: "valentine", label: "วาเลนไทน์", icon: "💖", hint: "หัวใจลอยละมุน" },
+              { id: "songkran", label: "สงกรานต์", icon: "💦", hint: "หยดน้ำ & ดอกมะลิ" },
+              { id: "loykrathong", label: "ลอยกระทง", icon: "🏮", hint: "โคมลอยแสงทอง" },
+              { id: "halloween", label: "ฮาโลวีน", icon: "🎃", hint: "ประกายส้ม-ม่วง" },
+            ];
+            const sampleBanners = {
+              christmas: "🎄 สุขสันต์วันคริสต์มาส จาก อีซูซุ ตั้งเซียฮวด (ISUZU TSH) ทั้ง 5 สาขา นครปฐม–ราชบุรี",
+              newyear: "🎆 สวัสดีปีใหม่! ขอให้ทุกท่านเดินทางปลอดภัยตลอดปี จาก อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา",
+              cny: "🧧 ซินเจียยู่อี่ ซินนี้ฮวดไช้ เฮงๆ รวยๆ ตลอดปี จาก อีซูซุ ตั้งเซียฮวด (ISUZU TSH)",
+              valentine: "💖 สุขสันต์วันวาเลนไทน์ ส่งมอบความสุขทุกเส้นทาง จาก อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา",
+              songkran: "💦 สุขสันต์วันสงกรานต์ เดินทางกลับบ้านปลอดภัย แวะเช็กรถก่อนเดินทางได้ที่ อีซูซุ ตั้งเซียฮวด",
+              loykrathong: "🏮 สุขสันต์วันลอยกระทง อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา ยินดีให้บริการ",
+              halloween: "🎃 สุขสันต์วันฮาโลวีน! พบข้อเสนอพิเศษสุดคุ้มได้ที่ อีซูซุ ตั้งเซียฮวด ทั้ง 5 สาขา",
+            };
+            return `
+              <div class="card space-y-5">
+                <div>
+                  <h3 class="font-heading font-bold text-lg">3. เอฟเฟกต์หน้าเว็บตามเทศกาล (Festival Effects)</h3>
+                  <p class="text-xs text-gray-500">เลือกเทศกาลที่ต้องการแสดงเอฟเฟกต์บนหน้าเว็บ หรือตั้งเป็น "อัตโนมัติตามวัน" ให้เปลี่ยนเองตามปฏิทินตลอดทั้งปี</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                  ${presets.map((p) => `
+                    <button type="button" onclick="setByPath('appearance.festivalEffect.preset', '${p.id}'); ${sampleBanners[p.id] ? `if(!siteData.appearance.festivalEffect.bannerText || siteData.appearance.festivalEffect.bannerText.includes('อีซูซุ ตั้งเซียฮวด')) setByPath('appearance.festivalEffect.bannerText', '${sampleBanners[p.id]}');` : ""} renderTab();"
+                      class="p-3 rounded-xl border text-left transition ${fe.preset === p.id ? "border-brand-red bg-red-50 ring-2 ring-brand-red/20" : "border-gray-200 bg-white hover:border-brand-navy"}">
+                      <div class="text-xl">${p.icon}</div>
+                      <div class="font-heading font-bold text-sm mt-1 text-gray-900">${p.label}</div>
+                      <div class="text-[11px] text-gray-500">${p.hint}</div>
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
+                  <div>
+                    <label class="label">ความหนาแน่นของเอฟเฟกต์</label>
+                    <select class="input" onchange="setByPath('appearance.festivalEffect.intensity', this.value); renderTab();">
+                      <option value="light" ${fe.intensity === "light" ? "selected" : ""}>เบา (สบายตา ไม่บังเนื้อหา)</option>
+                      <option value="medium" ${(!fe.intensity || fe.intensity === "medium") ? "selected" : ""}>ปานกลาง (แนะนำ)</option>
+                      <option value="heavy" ${fe.intensity === "heavy" ? "selected" : ""}>จัดเต็ม (คึกคักพิเศษ)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="label">ความเร็วเอฟเฟกต์</label>
+                    <select class="input" onchange="setByPath('appearance.festivalEffect.speed', Number(this.value)); renderTab();">
+                      <option value="0.65" ${Number(fe.speed) === 0.65 ? "selected" : ""}>ช้า / ละมุน</option>
+                      <option value="1" ${(!fe.speed || Number(fe.speed) === 1) ? "selected" : ""}>ปกติ (แนะนำ)</option>
+                      <option value="1.5" ${Number(fe.speed) === 1.5 ? "selected" : ""}>เร็ว / สนุกสนาน</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-gray-100 space-y-3">
+                  <div class="flex items-center gap-2.5">
+                    <input id="toggle-festival-banner" type="checkbox" class="w-4 h-4 accent-brand-red" ${fe.showBanner ? "checked" : ""} onchange="setByPath('appearance.festivalEffect.showBanner', this.checked); renderTab();" />
+                    <label for="toggle-festival-banner" class="text-sm font-semibold text-gray-800 cursor-pointer">แสดงแถบข้อความอวยพรเทศกาลด้านบนสุดของหน้าเว็บ</label>
+                  </div>
+                  <div>
+                    <label class="label">ข้อความอวยพรเทศกาล</label>
+                    <input class="input" value="${esc(fe.bannerText || "")}" oninput="setByPath('appearance.festivalEffect.bannerText', this.value)" placeholder="เช่น 🎄 สุขสันต์วันคริสต์มาสและสวัสดีปีใหม่ จาก อีซูซุ ตั้งเซียฮวด" />
+                  </div>
+                </div>
+              </div>
+            `;
+          })()}
         </div>
       `;
     }

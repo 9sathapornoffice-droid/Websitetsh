@@ -1125,7 +1125,14 @@
     "showHeroGrid": false,
     "pageBgColor": "#FFFFFF",
     "sectionAltBgColor": "#F7F7F8",
-    "darkBgColor": "#111318"
+    "darkBgColor": "#111318",
+    "festivalEffect": {
+      "preset": "auto",
+      "intensity": "medium",
+      "speed": 1,
+      "showBanner": false,
+      "bannerText": "🎄 สุขสันต์วันคริสต์มาสและสวัสดีปีใหม่ จาก อีซูซุ ตั้งเซียฮวด (ISUZU TSH) ทั้ง 5 สาขา"
+    }
   },
   "videos": [
     {
