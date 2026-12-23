@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ระบบจัดการหลังบ้าน (CMS) | อีซูซุ ตั้งเซียฮวด (ISUZU TSH)</title>
-  <link rel="icon" type="image/png" href="./public/assets/logo/tsh-mascot-logo.png" />
+  <link id="admin-favicon" rel="icon" type="image/png" href="./public/assets/logo/tsh-mascot-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kanit:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -59,7 +59,7 @@
   <div id="login-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-surface-obsidian via-brand-navy to-surface-obsidian">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 space-y-6">
       <div class="text-center space-y-2">
-        <img src="./public/assets/logo/tsh-mascot-logo.png" alt="ISUZU TSH" class="h-20 w-auto mx-auto object-contain" />
+        <img id="admin-login-logo" src="./public/assets/logo/tsh-mascot-logo.png" alt="ISUZU TSH" class="h-20 w-auto mx-auto object-contain" />
         <h1 class="font-heading text-2xl font-bold text-gray-900">ระบบจัดการหลังบ้าน</h1>
         <p class="text-sm text-gray-500">อีซูซุ ตั้งเซียฮวด (ISUZU TSH) CMS</p>
       </div>
@@ -83,7 +83,7 @@
     <header class="sticky top-0 z-30 bg-white border-b border-gray-200 px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <button type="button" onclick="toggleSidebar()" class="lg:hidden btn btn-outline btn-sm">☰</button>
-        <img src="./public/assets/logo/tsh-mascot-logo.png" alt="ISUZU TSH" class="h-10 w-auto object-contain shrink-0" />
+        <img id="admin-topbar-logo" src="./public/assets/logo/tsh-mascot-logo.png" alt="ISUZU TSH" class="h-10 w-auto object-contain shrink-0" />
         <div>
           <div class="font-heading font-bold text-base leading-tight">ISUZU TSH Admin CMS</div>
           <div class="text-[11px] text-gray-500">จัดการเนื้อหาเว็บไซต์ทั้งหมดแบบเรียลไทม์</div>
@@ -523,7 +523,18 @@
         siteData.company.heroBgImage = a.heroBgImage;
       }
       leads = Array.isArray(ld?.leads) ? ld.leads : [];
+      applyAdminLogo(siteData.company?.logoUrl);
       clearDirty();
+    }
+
+    function applyAdminLogo(url) {
+      const logo = url || "./public/assets/logo/tsh-mascot-logo.png";
+      const topLogo = document.getElementById("admin-topbar-logo");
+      if (topLogo) topLogo.setAttribute("src", logo);
+      const loginLogo = document.getElementById("admin-login-logo");
+      if (loginLogo) loginLogo.setAttribute("src", logo);
+      const fav = document.getElementById("admin-favicon");
+      if (fav) fav.setAttribute("href", logo);
     }
 
     async function saveSiteData() {
@@ -544,6 +555,7 @@
       btn.textContent = "กำลังบันทึก...";
       try {
         await api("/api/site-data", { method: "PUT", body: JSON.stringify(siteData) });
+        applyAdminLogo(siteData.company?.logoUrl);
         clearDirty();
         notifySiteUpdated();
         showToast("บันทึกข้อมูลทั้งหมดเรียบร้อยแล้ว! หน้าเว็บอัปเดตทันที");
@@ -755,6 +767,7 @@
         <div class="space-y-6">
           <h2 class="font-heading text-2xl font-bold">ข้อมูลบริษัท & ช่องทางโซเชียล</h2>
           <div class="card grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="md:col-span-2 pb-3 border-b border-gray-100">${imageFieldHtml("company.logoUrl", "โลโก้เว็บไซต์ (แสดงที่แถบเมนูด้านบน, Footer, ไอคอนแท็บเบราว์เซอร์ และหลังบ้าน)")}</div>
             <div><label class="label">ชื่อแบรนด์ (ไทย)</label><input class="input" value="${esc(c.brandNameTh)}" oninput="setByPath('company.brandNameTh', this.value)" /></div>
             <div><label class="label">ชื่อแบรนด์ (อังกฤษ)</label><input class="input" value="${esc(c.brandNameEn)}" oninput="setByPath('company.brandNameEn', this.value)" /></div>
             <div class="md:col-span-2"><label class="label">ชื่อนิติบุคคล</label><input class="input" value="${esc(c.legalNameTh)}" oninput="setByPath('company.legalNameTh', this.value)" /></div>

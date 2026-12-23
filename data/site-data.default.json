@@ -71,7 +71,8 @@
         "image": "./public/assets/about/tsh-60th-branches-03.jpg"
       }
     ],
-    "heroBgImage": "./public/assets/hero/tsh-showroom-bg.jpg?v=2"
+    "heroBgImage": "./public/assets/hero/tsh-showroom-bg.jpg?v=2",
+    "logoUrl": "./public/assets/logo/tsh-mascot-logo.png"
   },
   "heroSlides": [
     {

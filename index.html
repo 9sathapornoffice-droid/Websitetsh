@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>อีซูซุ ตั้งเซียฮวด (ISUZU TSH) | ตัวแทนจำหน่ายรถยนต์อีซูซุ นครปฐม–ราชบุรี 5 สาขา</title>
-  <link rel="icon" type="image/png" href="./public/assets/logo/tsh-mascot-logo.png" />
+  <link id="site-favicon" rel="icon" type="image/png" href="./public/assets/logo/tsh-mascot-logo.png" />
   <meta name="description" content="บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด (ISUZU TSH) ตัวแทนจำหน่ายรถยนต์อีซูซุและศูนย์บริการครบวงจร 5 สาขา นครปฐม–ราชบุรี โทร 098-289-6888 LINE @ISUZUTSH" />
 
   <!-- Google Fonts: Kanit, Noto Sans Thai, Inter -->
@@ -204,7 +204,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-4">
       <!-- Brand Wordmark -->
       <a href="#top" class="flex items-center gap-3 shrink-0 group">
-        <img src="./public/assets/logo/tsh-mascot-logo.png" alt="ISUZU TSH" class="h-12 w-auto object-contain shrink-0" />
+        <img id="nav-brand-logo" src="./public/assets/logo/tsh-mascot-logo.png" alt="ISUZU TSH" class="h-12 w-auto object-contain shrink-0" />
         <div class="leading-tight">
           <div id="nav-brand-name" class="font-heading text-base sm:text-lg font-bold text-ink-primary group-hover:text-brand-red transition-colors">
             อีซูซุ ตั้งเซียฮวด
@@ -710,7 +710,7 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
         <div class="md:col-span-5 space-y-4">
           <div class="flex items-center gap-3">
-            <img src="./public/assets/logo/tsh-mascot-logo.png" alt="ISUZU TSH" class="h-12 w-auto object-contain shrink-0" />
+            <img id="footer-brand-logo" src="./public/assets/logo/tsh-mascot-logo.png" alt="ISUZU TSH" class="h-12 w-auto object-contain shrink-0" />
             <div>
               <div id="footer-brand-title" class="font-heading text-lg font-bold text-white">อีซูซุ ตั้งเซียฮวด (ISUZU TSH)</div>
               <div id="footer-legal-name" class="text-xs text-ink-inverse-muted">บริษัท อีซูซุตั้งเซียฮวดนครปฐม จำกัด</div>
@@ -3181,6 +3181,15 @@
       if (metaDesc && (c.shortDescriptionTh || c.taglineTh)) {
         metaDesc.setAttribute("content", c.shortDescriptionTh || c.taglineTh);
       }
+
+      // Logo & favicon hydration
+      const logoUrl = c.logoUrl || "./public/assets/logo/tsh-mascot-logo.png";
+      const navLogo = document.getElementById("nav-brand-logo");
+      if (navLogo) navLogo.setAttribute("src", logoUrl);
+      const footerLogo = document.getElementById("footer-brand-logo");
+      if (footerLogo) footerLogo.setAttribute("src", logoUrl);
+      const favEl = document.getElementById("site-favicon");
+      if (favEl) favEl.setAttribute("href", logoUrl);
 
       // Navbar, Topbar, Why Us, Promotions, Footer text hydration
       setText("nav-brand-name", c.brandNameTh);
