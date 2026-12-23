@@ -261,19 +261,24 @@
       const val = getByPath(pathStr) || "";
       const safeId = "img-" + pathStr.replace(/[^a-zA-Z0-9]/g, "_");
       return `
-        <div class="space-y-1.5">
+        <div class="space-y-1.5" onpaste="handleImagePaste(event, '${pathStr}')">
           <label class="label">${esc(labelText)}</label>
           <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-            <div id="${safeId}" class="w-28 h-20 rounded-lg border border-gray-200 bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
-              ${val ? `<img src="${esc(val)}" alt="preview" loading="lazy" decoding="async" class="w-full h-full object-cover" onerror="this.style.opacity=0.2" />` : `<span class="text-[11px] text-gray-400">ไม่มีรูป</span>`}
+            <div id="${safeId}" tabindex="0" title="คลิกแล้วกด Ctrl+V เพื่อวางรูปที่แคปมา หรือลากไฟล์รูปมาวางที่นี่"
+              ondragover="event.preventDefault(); this.classList.add('border-brand-red','ring-2','ring-brand-red/30');"
+              ondragleave="this.classList.remove('border-brand-red','ring-2','ring-brand-red/30');"
+              ondrop="handleImageFileDrop(event, '${pathStr}', this)"
+              class="w-28 h-20 rounded-lg border-2 border-dashed border-gray-300 hover:border-brand-navy focus:border-brand-red focus:outline-none bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center cursor-pointer transition">
+              ${val ? `<img src="${esc(val)}" alt="preview" loading="lazy" decoding="async" class="w-full h-full object-cover" onerror="this.style.opacity=0.2" />` : `<span class="text-[11px] text-gray-400 text-center px-1">ไม่มีรูป<br/>(Ctrl+V วางได้)</span>`}
             </div>
             <div class="flex-1 w-full space-y-2">
-              <input type="text" class="input text-xs" value="${esc(val)}" oninput="setByPath('${pathStr}', this.value)" onchange="setByPath('${pathStr}', this.value); updateImageFieldPreview('${safeId}', this.value);" placeholder="./public/assets/..." />
+              <input type="text" class="input text-xs" value="${esc(val)}" oninput="setByPath('${pathStr}', this.value)" onchange="setByPath('${pathStr}', this.value); updateImageFieldPreview('${safeId}', this.value);" placeholder="./public/assets/... หรือกด Ctrl+V วางรูปที่แคปมาได้เลย" />
               <div class="flex flex-wrap gap-2">
                 <label class="btn btn-navy btn-sm cursor-pointer">
                   📤 อัปโหลดรูปใหม่
                   <input type="file" accept="image/*" class="hidden" onchange="uploadImageForPath('${pathStr}', this)" />
                 </label>
+                <button type="button" onclick="pasteImageFromClipboard('${pathStr}')" class="btn btn-outline btn-sm" title="วางรูปที่แคปไว้ในคลิปบอร์ดทันที">📋 วางรูปที่แคปมา</button>
                 <button type="button" onclick="openAssetPicker('${pathStr}')" class="btn btn-outline btn-sm">🗂️ เลือกรูปที่มีอยู่</button>
               </div>
             </div>
@@ -338,23 +343,79 @@
       }
     }
 
-    async function uploadImageForPath(pathStr, inputEl) {
-      const file = inputEl.files && inputEl.files[0];
+    async function uploadImageFileForPath(pathStr, file) {
       if (!file) return;
       try {
         showToast("กำลังย่อขนาดและอัปโหลดรูปภาพ...", "info");
-        const { filename, dataUrl } = await compressImageFile(file, 1600, 0.82);
+        const namedFile = file.name
+          ? file
+          : new File([file], `screenshot-${Date.now()}.${(file.type || "image/png").split("/")[1] || "png"}`, { type: file.type || "image/png" });
+        const { filename, dataUrl } = await compressImageFile(namedFile, 1600, 0.82);
         const res = await api("/api/upload", {
           method: "POST",
           body: JSON.stringify({ filename, dataUrl }),
         });
         setByPath(pathStr, res.path);
         renderTab();
-        showToast("อัปโหลดรูปภาพสำเร็จ (อย่าลืมกดบันทึกทั้งหมด)");
+        showToast("วางและอัปโหลดรูปภาพสำเร็จ! (อย่าลืมกดบันทึกทั้งหมด)");
       } catch (err) {
         showToast("อัปโหลดไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    async function uploadImageForPath(pathStr, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      try {
+        await uploadImageFileForPath(pathStr, file);
       } finally {
         if (inputEl) inputEl.value = "";
+      }
+    }
+
+    async function handleImagePaste(event, pathStr) {
+      const items = event.clipboardData && event.clipboardData.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith("image/")) {
+          event.preventDefault();
+          const file = item.getAsFile();
+          if (file) await uploadImageFileForPath(pathStr, file);
+          return;
+        }
+      }
+    }
+
+    async function handleImageFileDrop(event, pathStr, el) {
+      event.preventDefault();
+      if (el) el.classList.remove("border-brand-red", "ring-2", "ring-brand-red/30");
+      const files = event.dataTransfer && event.dataTransfer.files;
+      if (files && files[0] && files[0].type && files[0].type.startsWith("image/")) {
+        event.stopPropagation();
+        await uploadImageFileForPath(pathStr, files[0]);
+      }
+    }
+
+    async function pasteImageFromClipboard(pathStr) {
+      if (!navigator.clipboard || typeof navigator.clipboard.read !== "function") {
+        showToast("เบราว์เซอร์นี้ไม่รองรับปุ่มวางอัตโนมัติ ให้คลิกในช่องรูปแล้วกด Ctrl+V ได้เลยครับ", "info");
+        return;
+      }
+      try {
+        const clipItems = await navigator.clipboard.read();
+        for (const ci of clipItems) {
+          const imgType = ci.types.find((t) => t.startsWith("image/"));
+          if (imgType) {
+            const blob = await ci.getType(imgType);
+            const ext = imgType.split("/")[1] || "png";
+            const file = new File([blob], `screenshot-${Date.now()}.${ext}`, { type: imgType });
+            await uploadImageFileForPath(pathStr, file);
+            return;
+          }
+        }
+        showToast("ไม่พบรูปภาพในคลิปบอร์ด ลองแคปรูป (Win+Shift+S) ก่อนแล้วกดวางใหม่ครับ", "error");
+      } catch (err) {
+        showToast("กรุณาอนุญาตสิทธิ์คลิปบอร์ด หรือคลิกในช่องลิงก์รูปแล้วกด Ctrl+V ได้เลยครับ", "info");
       }
     }
 
