@@ -1287,7 +1287,30 @@
                         </div>
                         <div class="md:col-span-1"><button type="button" onclick="siteData.models[${selectedModelIdx}].trims.splice(${ti},1);markDirty();renderTab();" class="btn btn-danger btn-sm w-full">ลบ</button></div>
                       </div>
-                      ${imageFieldHtml(`models.${selectedModelIdx}.trims.${ti}.image`, `รูปรุ่นย่อย ${t.name || ""} (กดสลับรุ่นย่อยแล้วรูปเปลี่ยนทันที)`)}
+                      ${imageFieldHtml(`models.${selectedModelIdx}.trims.${ti}.image`, `รูปหลักรุ่นย่อย ${t.name || ""} (กดสลับรุ่นย่อยแล้วรูปเปลี่ยนทันที)`)}
+                      <div class="pt-2 border-t border-gray-200/80 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-xs font-semibold text-gray-600">รูปเพิ่มเติมของรุ่นย่อยนี้ (${Array.isArray(t.images) ? t.images.length : 0} รูป — มุมด้านหลัง / ภายใน ฯลฯ)</span>
+                          <button type="button" onclick="if(!Array.isArray(siteData.models[${selectedModelIdx}].trims[${ti}].images)) siteData.models[${selectedModelIdx}].trims[${ti}].images=[]; siteData.models[${selectedModelIdx}].trims[${ti}].images.push(''); markDirty(); renderTab();" class="btn btn-outline btn-sm">+ เพิ่มรูปรุ่นย่อยนี้</button>
+                        </div>
+                        ${Array.isArray(t.images) && t.images.length ? `
+                          <div class="space-y-2 pl-2 border-l-2 border-brand-red/30">
+                            ${t.images.map((timg, tii) => `
+                              <div class="p-2.5 rounded-lg border border-gray-200 bg-white space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                  <span class="text-[11px] font-bold text-gray-500">รูปเพิ่มเติม #${tii + 1}</span>
+                                  <div class="flex gap-1">
+                                    ${tii > 0 ? `<button type="button" onclick="const arr=siteData.models[${selectedModelIdx}].trims[${ti}].images;const x=arr[${tii}];arr.splice(${tii},1);arr.splice(${tii-1},0,x);markDirty();renderTab();" class="btn btn-outline btn-sm">↑</button>` : ""}
+                                    ${tii < t.images.length - 1 ? `<button type="button" onclick="const arr=siteData.models[${selectedModelIdx}].trims[${ti}].images;const x=arr[${tii}];arr.splice(${tii},1);arr.splice(${tii+1},0,x);markDirty();renderTab();" class="btn btn-outline btn-sm">↓</button>` : ""}
+                                    <button type="button" onclick="siteData.models[${selectedModelIdx}].trims[${ti}].images.splice(${tii},1);markDirty();renderTab();" class="btn btn-danger btn-sm">ลบ</button>
+                                  </div>
+                                </div>
+                                ${imageFieldHtml(`models.${selectedModelIdx}.trims.${ti}.images.${tii}`, `ลิงก์รูปเพิ่มเติม #${tii + 1}`)}
+                              </div>
+                            `).join("")}
+                          </div>
+                        ` : ""}
+                      </div>
                     </div>
                   `).join("")}
                 </div>

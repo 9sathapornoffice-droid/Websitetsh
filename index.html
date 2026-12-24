@@ -1736,16 +1736,26 @@
 
     function getCfgGallery(m, color, trim) {
       const base = [];
-      const primary = cfgState.lastPicked === "color"
-        ? [color?.image, trim?.image]
-        : [trim?.image, color?.image];
-      primary.forEach((img) => {
+      const trimExtras = Array.isArray(trim?.images) ? trim.images.filter(Boolean) : [];
+      const hasTrimGallery = Boolean(trim?.image || trimExtras.length);
+
+      if (cfgState.lastPicked === "color" && color?.image) {
+        base.push(color.image);
+      }
+      if (trim?.image && !base.includes(trim.image)) base.push(trim.image);
+      trimExtras.forEach((img) => {
         if (img && !base.includes(img)) base.push(img);
       });
-      if (m.image && !base.includes(m.image)) base.push(m.image);
-      (m.gallery || []).forEach((g) => {
-        if (g && !base.includes(g)) base.push(g);
-      });
+      if (color?.image && !base.includes(color.image)) base.push(color.image);
+
+      // If this trim has its own dedicated multi-photo set, keep the strip focused on it;
+      // otherwise include the model's shared gallery too.
+      if (!hasTrimGallery || base.length < 2) {
+        if (m.image && !base.includes(m.image)) base.push(m.image);
+        (m.gallery || []).forEach((g) => {
+          if (g && !base.includes(g)) base.push(g);
+        });
+      }
       return base;
     }
 
@@ -1760,7 +1770,7 @@
       const m = getCfgModel();
       const trims = Array.isArray(m?.trims) ? m.trims : [];
       const trim = trims[idx];
-      if (trim && trim.image) {
+      if (trim && (trim.image || (Array.isArray(trim.images) && trim.images.some(Boolean)))) {
         cfgState.viewIdx = 0;
         renderConfigurator();
         return;
