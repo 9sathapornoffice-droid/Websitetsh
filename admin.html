@@ -1290,16 +1290,22 @@
               <!-- Colors -->
               <div class="pt-4 border-t border-gray-100 space-y-3">
                 <div class="flex items-center justify-between">
-                  <h4 class="font-heading font-bold text-base">สีตัวถัง (${(m.colors || []).length})</h4>
-                  <button type="button" onclick="siteData.models[${selectedModelIdx}].colors.push({nameTh:'สีใหม่',hex:'#FFFFFF'});markDirty();renderTab();" class="btn btn-outline btn-sm">+ เพิ่มสี</button>
+                  <div>
+                    <h4 class="font-heading font-bold text-base">สีตัวถัง (${(m.colors || []).length})</h4>
+                    <p class="text-[11px] text-gray-500">ใส่รูปประจำสีได้ (วางรูปแคป Ctrl+V หรืออัปโหลด) เพื่อให้ลูกค้ากดสลับสีแล้วเห็นรถเปลี่ยนสีจริงในหน้า ABSOLUTE CHOICE</p>
+                  </div>
+                  <button type="button" onclick="siteData.models[${selectedModelIdx}].colors.push({nameTh:'สีใหม่',hex:'#FFFFFF',image:''});markDirty();renderTab();" class="btn btn-outline btn-sm">+ เพิ่มสี</button>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <div class="grid grid-cols-1 gap-3">
                   ${(m.colors || []).map((c, ci) => `
-                    <div class="p-2.5 rounded-lg border border-gray-200 bg-gray-50 flex items-center gap-2">
-                      <input type="color" class="w-9 h-9 rounded cursor-pointer border" value="${esc(c.hex)}" oninput="setByPath('models.${selectedModelIdx}.colors.${ci}.hex', this.value)" />
-                      <input class="input text-xs flex-1" value="${esc(c.nameTh)}" oninput="setByPath('models.${selectedModelIdx}.colors.${ci}.nameTh', this.value)" placeholder="ชื่อสี" />
-                      <input type="number" class="input text-xs w-24" value="${esc(c.extraPrice || 0)}" oninput="setByPath('models.${selectedModelIdx}.colors.${ci}.extraPrice', Number(this.value) || undefined)" placeholder="+บาท" title="ค่าสีพิเศษ (บาท)" />
-                      <button type="button" onclick="siteData.models[${selectedModelIdx}].colors.splice(${ci},1);markDirty();renderTab();" class="btn btn-danger btn-sm">✕</button>
+                    <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 space-y-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <input type="color" class="w-9 h-9 rounded cursor-pointer border" value="${esc(c.hex)}" oninput="setByPath('models.${selectedModelIdx}.colors.${ci}.hex', this.value)" />
+                        <input class="input text-xs flex-1 min-w-[140px]" value="${esc(c.nameTh)}" oninput="setByPath('models.${selectedModelIdx}.colors.${ci}.nameTh', this.value)" placeholder="ชื่อสี" />
+                        <input type="number" class="input text-xs w-28" value="${esc(c.extraPrice || 0)}" oninput="setByPath('models.${selectedModelIdx}.colors.${ci}.extraPrice', Number(this.value) || undefined)" placeholder="+บาท" title="ค่าสีพิเศษ (บาท)" />
+                        <button type="button" onclick="siteData.models[${selectedModelIdx}].colors.splice(${ci},1);markDirty();renderTab();" class="btn btn-danger btn-sm">ลบสีนี้</button>
+                      </div>
+                      ${imageFieldHtml(`models.${selectedModelIdx}.colors.${ci}.image`, `รูปรถสี${c.nameTh || ""} (ถ้ามี — กดสลับสีแล้วรูปเปลี่ยนทันที)`)}
                     </div>
                   `).join("")}
                 </div>
