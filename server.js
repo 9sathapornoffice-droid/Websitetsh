@@ -218,8 +218,11 @@ const server = http.createServer(async (req, res) => {
         let meta = { thumbnailUrl: "", embedUrl: "", orientation: "horizontal", platform: "unknown" };
         try {
           const parsed = new URL(input);
+          if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+            return sendJson(res, 200, meta);
+          }
           const host = parsed.hostname.toLowerCase();
-          if (host.includes("youtube.com") || host === "youtu.be") {
+          if (host === "youtube.com" || host.endsWith(".youtube.com") || host === "youtu.be") {
             const isShorts = /\/shorts\//i.test(parsed.pathname);
             const m = input.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
             const id = m ? m[1] : "";
@@ -234,7 +237,11 @@ const server = http.createServer(async (req, res) => {
             let resolvedUrl = input;
             try {
               if (host.startsWith("vt.") || host.startsWith("vm.")) {
-                const r = await fetch(input, { redirect: "follow", headers: { "User-Agent": "Mozilla/5.0" } });
+                const r = await fetch(input, {
+                  redirect: "follow",
+                  headers: { "User-Agent": "Mozilla/5.0" },
+                  signal: AbortSignal.timeout(5000),
+                });
                 if (r.url) resolvedUrl = r.url;
               }
             } catch (_) {}
@@ -246,6 +253,7 @@ const server = http.createServer(async (req, res) => {
             try {
               const oeRes = await fetch(`https://www.tiktok.com/oembed?url=${encodeURIComponent(resolvedUrl)}`, {
                 headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+                signal: AbortSignal.timeout(5000),
               });
               if (oeRes.ok) {
                 const oe = await oeRes.json();
@@ -463,6 +471,18 @@ const server = http.createServer(async (req, res) => {
         };
         leads.unshift(lead);
         writeJsonAtomic(LEADS_FILE, leads);
+        if (process.env.LEADS_WEBHOOK_URL) {
+          try {
+            await fetch(process.env.LEADS_WEBHOOK_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(lead),
+              signal: AbortSignal.timeout(4000),
+            });
+          } catch (err) {
+            console.error("Leads webhook delivery failed:", err.message);
+          }
+        }
         return sendJson(res, 201, { ok: true, lead });
       }
 
@@ -525,7 +545,15 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === "/robots.txt") {
       res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" });
-      res.end("User-agent: *\nAllow: /\n");
+      res.end("User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: https://websitetsh.vercel.app/sitemap.xml\n");
+      return;
+    }
+    if (pathname === "/sitemap.xml") {
+      const lastmod = new Date().toISOString().slice(0, 10);
+      res.writeHead(200, { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=86400" });
+      res.end(
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://websitetsh.vercel.app/</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`
+      );
       return;
     }
 

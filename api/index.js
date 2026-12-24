@@ -289,9 +289,12 @@ async function fetchVideoMeta(rawUrl) {
   } catch (_) {
     return { thumbnailUrl: "", embedUrl: "", orientation: "horizontal", platform: "unknown" };
   }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    return { thumbnailUrl: "", embedUrl: "", orientation: "horizontal", platform: "unknown" };
+  }
   const host = parsed.hostname.toLowerCase();
 
-  if (host.includes("youtube.com") || host === "youtu.be") {
+  if (host === "youtube.com" || host.endsWith(".youtube.com") || host === "youtu.be") {
     const isShorts = /\/shorts\//i.test(parsed.pathname);
     const m = input.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
     const id = m ? m[1] : "";
@@ -308,7 +311,11 @@ async function fetchVideoMeta(rawUrl) {
     let resolvedUrl = input;
     try {
       if (host.startsWith("vt.") || host.startsWith("vm.")) {
-        const r = await fetch(input, { redirect: "follow", headers: { "User-Agent": "Mozilla/5.0" } });
+        const r = await fetch(input, {
+          redirect: "follow",
+          headers: { "User-Agent": "Mozilla/5.0" },
+          signal: AbortSignal.timeout(5000),
+        });
         if (r.url) resolvedUrl = r.url;
       }
     } catch (_) {}
@@ -322,6 +329,7 @@ async function fetchVideoMeta(rawUrl) {
     try {
       const oeRes = await fetch(`https://www.tiktok.com/oembed?url=${encodeURIComponent(resolvedUrl)}`, {
         headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+        signal: AbortSignal.timeout(5000),
       });
       if (oeRes.ok) {
         const oe = await oeRes.json();
@@ -739,6 +747,18 @@ module.exports = async function handler(req, res) {
       };
       leads.unshift(lead);
       writeLeads(leads);
+      if (process.env.LEADS_WEBHOOK_URL) {
+        try {
+          await fetch(process.env.LEADS_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(lead),
+            signal: AbortSignal.timeout(4000),
+          });
+        } catch (err) {
+          console.error("Leads webhook delivery failed:", err.message);
+        }
+      }
       return sendJson(res, 201, { ok: true, lead, storage: "ephemeral" });
     }
 
