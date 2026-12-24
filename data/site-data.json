@@ -206,13 +206,11 @@
         {
           "nameTh": "ขาวมุกโดโลไมท์",
           "hex": "#F4F5F7",
-          "extraPrice": 7000,
-          "image": "./public/assets/models/dmax-hilander-4d-white-front.png"
+          "extraPrice": 7000
         },
         {
           "nameTh": "เทาเอลบรัส โอเพค",
-          "hex": "#7D838B",
-          "image": "./public/assets/models/dmax-hilander-4d-gray-front.png"
+          "hex": "#7D838B"
         },
         {
           "nameTh": "เงินโบฮีเมียน เมทัลลิก",
@@ -518,8 +516,7 @@
         {
           "nameTh": "ขาวมุกโดโลไมท์",
           "hex": "#F4F5F7",
-          "extraPrice": 7000,
-          "image": "./public/assets/models/dmax-vcross-white-front.png"
+          "extraPrice": 7000
         },
         {
           "nameTh": "ดำบาวาเรียน ไมก้า",
@@ -620,8 +617,7 @@
         {
           "nameTh": "ขาวมุกโดโลไมท์",
           "hex": "#F4F5F7",
-          "extraPrice": 12000,
-          "image": "./public/assets/models/mux-ultimate-white.jpg"
+          "extraPrice": 12000
         },
         {
           "nameTh": "เทาเอลบรัส โอเพค",
@@ -629,8 +625,7 @@
         },
         {
           "nameTh": "ดำบาวาเรียน ไมก้า",
-          "hex": "#1B1E24",
-          "image": "./public/assets/models/mux-elegant-black.jpg"
+          "hex": "#1B1E24"
         },
         {
           "nameTh": "เงินโบฮีเมียน เมทัลลิก",
