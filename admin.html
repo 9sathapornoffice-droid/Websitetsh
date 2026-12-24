@@ -1267,21 +1267,27 @@
               <!-- Trims -->
               <div class="pt-4 border-t border-gray-100 space-y-3">
                 <div class="flex items-center justify-between">
-                  <h4 class="font-heading font-bold text-base">รุ่นย่อยและราคา (Trims: ${(m.trims || []).length})</h4>
-                  <button type="button" onclick="siteData.models[${selectedModelIdx}].trims.push({id:'trim-'+Date.now(),name:'รุ่นย่อยใหม่',engine:'ดีเซล 2.2 Ddi MAXFORCE',transmission:'เกียร์อัตโนมัติ',drivetrain:'ขับเคลื่อน 2 ล้อ',price:800000});markDirty();renderTab();" class="btn btn-navy btn-sm">+ เพิ่มรุ่นย่อย</button>
+                  <div>
+                    <h4 class="font-heading font-bold text-base">รุ่นย่อยและราคา (Trims: ${(m.trims || []).length})</h4>
+                    <p class="text-[11px] text-gray-500">ใส่รูปประจำรุ่นย่อยได้ (วางรูปแคป Ctrl+V หรืออัปโหลด) เพื่อให้ลูกค้ากดสลับรุ่นย่อยในหน้า ABSOLUTE CHOICE แล้วรูปเปลี่ยนทันที</p>
+                  </div>
+                  <button type="button" onclick="siteData.models[${selectedModelIdx}].trims.push({id:'trim-'+Date.now(),name:'รุ่นย่อยใหม่',engine:'ดีเซล 2.2 Ddi MAXFORCE',transmission:'เกียร์อัตโนมัติ',drivetrain:'ขับเคลื่อน 2 ล้อ',price:800000,image:''});markDirty();renderTab();" class="btn btn-navy btn-sm">+ เพิ่มรุ่นย่อย</button>
                 </div>
                 <div class="space-y-2.5">
                   ${(m.trims || []).map((t, ti) => `
-                    <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
-                      <div class="md:col-span-3"><label class="label">ชื่อรุ่นย่อย</label><input class="input text-xs" value="${esc(t.name)}" oninput="setByPath('models.${selectedModelIdx}.trims.${ti}.name', this.value)" /></div>
-                      <div class="md:col-span-3"><label class="label">เครื่องยนต์</label><input class="input text-xs" value="${esc(t.engine)}" oninput="setByPath('models.${selectedModelIdx}.trims.${ti}.engine', this.value)" /></div>
-                      <div class="md:col-span-2"><label class="label">เกียร์</label><input class="input text-xs" value="${esc(t.transmission)}" oninput="setByPath('models.${selectedModelIdx}.trims.${ti}.transmission', this.value)" /></div>
-                      <div class="md:col-span-2"><label class="label">ราคา (บาท)</label><input type="number" class="input text-xs font-bold" value="${esc(t.price)}" oninput="setByPath('models.${selectedModelIdx}.trims.${ti}.price', Number(this.value))" /></div>
-                      <div class="md:col-span-1 flex items-center gap-1 pb-1.5">
-                        <input type="checkbox" ${t.isPopular ? "checked" : ""} onchange="setByPath('models.${selectedModelIdx}.trims.${ti}.isPopular', this.checked)" />
-                        <span class="text-[11px]">ยอดนิยม</span>
+                    <div class="p-3 rounded-lg border border-gray-200 bg-gray-50 space-y-2.5">
+                      <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
+                        <div class="md:col-span-3"><label class="label">ชื่อรุ่นย่อย</label><input class="input text-xs" value="${esc(t.name)}" oninput="setByPath('models.${selectedModelIdx}.trims.${ti}.name', this.value)" /></div>
+                        <div class="md:col-span-3"><label class="label">เครื่องยนต์</label><input class="input text-xs" value="${esc(t.engine)}" oninput="setByPath('models.${selectedModelIdx}.trims.${ti}.engine', this.value)" /></div>
+                        <div class="md:col-span-2"><label class="label">เกียร์</label><input class="input text-xs" value="${esc(t.transmission)}" oninput="setByPath('models.${selectedModelIdx}.trims.${ti}.transmission', this.value)" /></div>
+                        <div class="md:col-span-2"><label class="label">ราคา (บาท)</label><input type="number" class="input text-xs font-bold" value="${esc(t.price)}" oninput="setByPath('models.${selectedModelIdx}.trims.${ti}.price', Number(this.value))" /></div>
+                        <div class="md:col-span-1 flex items-center gap-1 pb-1.5">
+                          <input type="checkbox" ${t.isPopular ? "checked" : ""} onchange="setByPath('models.${selectedModelIdx}.trims.${ti}.isPopular', this.checked)" />
+                          <span class="text-[11px]">ยอดนิยม</span>
+                        </div>
+                        <div class="md:col-span-1"><button type="button" onclick="siteData.models[${selectedModelIdx}].trims.splice(${ti},1);markDirty();renderTab();" class="btn btn-danger btn-sm w-full">ลบ</button></div>
                       </div>
-                      <div class="md:col-span-1"><button type="button" onclick="siteData.models[${selectedModelIdx}].trims.splice(${ti},1);markDirty();renderTab();" class="btn btn-danger btn-sm w-full">ลบ</button></div>
+                      ${imageFieldHtml(`models.${selectedModelIdx}.trims.${ti}.image`, `รูปรุ่นย่อย ${t.name || ""} (กดสลับรุ่นย่อยแล้วรูปเปลี่ยนทันที)`)}
                     </div>
                   `).join("")}
                 </div>

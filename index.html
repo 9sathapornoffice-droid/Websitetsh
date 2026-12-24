@@ -1726,7 +1726,7 @@
     // =========================================================================
     // 3.5 ABSOLUTE CHOICE INTERACTIVE CONFIGURATOR
     // =========================================================================
-    let cfgState = { modelSlug: "dmax-vcross-4x4", trimIdx: 0, colorIdx: 0, viewIdx: 0 };
+    let cfgState = { modelSlug: "dmax-vcross-4x4", trimIdx: 0, colorIdx: 0, viewIdx: 0, lastPicked: "trim" };
 
     function getCfgModel() {
       const list = Array.isArray(DATA.models) ? DATA.models : [];
@@ -1734,9 +1734,14 @@
       return list.find((m) => m.slug === cfgState.modelSlug) || list[0];
     }
 
-    function getCfgGallery(m, color) {
+    function getCfgGallery(m, color, trim) {
       const base = [];
-      if (color && color.image) base.push(color.image);
+      const primary = cfgState.lastPicked === "color"
+        ? [color?.image, trim?.image]
+        : [trim?.image, color?.image];
+      primary.forEach((img) => {
+        if (img && !base.includes(img)) base.push(img);
+      });
       if (m.image && !base.includes(m.image)) base.push(m.image);
       (m.gallery || []).forEach((g) => {
         if (g && !base.includes(g)) base.push(g);
@@ -1745,17 +1750,34 @@
     }
 
     function cfgSelectModel(slug) {
-      cfgState = { modelSlug: slug, trimIdx: 0, colorIdx: 0, viewIdx: 0 };
+      cfgState = { modelSlug: slug, trimIdx: 0, colorIdx: 0, viewIdx: 0, lastPicked: "trim" };
       renderConfigurator();
     }
 
     function cfgSelectTrim(idx) {
       cfgState.trimIdx = idx;
+      cfgState.lastPicked = "trim";
+      const m = getCfgModel();
+      const trims = Array.isArray(m?.trims) ? m.trims : [];
+      const trim = trims[idx];
+      if (trim && trim.image) {
+        cfgState.viewIdx = 0;
+        renderConfigurator();
+        return;
+      }
+      // Fallback: if trim has no dedicated image, step to matching gallery image if available
+      const colors = Array.isArray(m?.colors) ? m.colors : [];
+      const color = colors[cfgState.colorIdx] || colors[0];
+      const gallery = getCfgGallery(m, color, trim);
+      if (gallery.length > 1) {
+        cfgState.viewIdx = idx % gallery.length;
+      }
       updateConfiguratorInPlace();
     }
 
     function cfgSelectColor(idx) {
       cfgState.colorIdx = idx;
+      cfgState.lastPicked = "color";
       cfgState.viewIdx = 0;
       renderConfigurator();
     }
@@ -1768,9 +1790,11 @@
     function cfgOpenLightbox() {
       const m = getCfgModel();
       if (!m) return;
+      const trims = Array.isArray(m.trims) ? m.trims : [];
+      const trim = trims[cfgState.trimIdx] || trims[0];
       const colors = Array.isArray(m.colors) ? m.colors : [];
       const color = colors[cfgState.colorIdx] || colors[0];
-      const gallery = getCfgGallery(m, color);
+      const gallery = getCfgGallery(m, color, trim);
       openLightbox(gallery, cfgState.viewIdx, m.nameTh);
     }
 
@@ -1793,7 +1817,7 @@
       const trim = trims[cfgState.trimIdx] || trims[0];
       const colors = Array.isArray(m.colors) ? m.colors : [];
       const color = colors[cfgState.colorIdx] || colors[0];
-      const gallery = getCfgGallery(m, color);
+      const gallery = getCfgGallery(m, color, trim);
       const safeViewIdx = Math.max(0, Math.min(gallery.length - 1, cfgState.viewIdx));
       const activeImg = gallery[safeViewIdx] || m.image;
       const isInterior = /interior/i.test(activeImg);
@@ -1859,7 +1883,7 @@
       const colors = Array.isArray(m.colors) ? m.colors : [];
       if (cfgState.colorIdx >= colors.length) cfgState.colorIdx = 0;
       const color = colors[cfgState.colorIdx] || colors[0];
-      const gallery = getCfgGallery(m, color);
+      const gallery = getCfgGallery(m, color, trim);
       const safeViewIdx = Math.max(0, Math.min(gallery.length - 1, cfgState.viewIdx));
       const activeImg = gallery[safeViewIdx] || m.image;
       const isInterior = /interior/i.test(activeImg);
